@@ -5,6 +5,7 @@ import { firestoreLeadsApi } from '../services/firestoreLeads';
 import { validatePhoneNumber } from '../services/phoneValidation';
 import PhoneInput from './ui/PhoneInput';
 import { collection, addDoc, Timestamp } from 'firebase/firestore';
+import { COLLECTIONS } from '@/services/collectionNames';
 import { db } from '../services/firebase';
 import { useFormTracking } from '@/hooks/useFormTracking';
 import { captureUTMParams } from '@/services/journeySession';
@@ -120,7 +121,7 @@ const ProgramLeadForm: React.FC<ProgramLeadFormProps> = ({
       // Create form submission record to trigger automations (email, etc.)
       if (db) {
         try {
-          await addDoc(collection(db, 'lifeline_form_submissions'), {
+          await addDoc(collection(db, COLLECTIONS.formSubmissions), {
             formId: `program-interest-${programId}`,
             formName: `Program Interest: ${programName}`,
             data: {
