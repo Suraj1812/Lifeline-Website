@@ -15,6 +15,7 @@ import StoryVideoTile from '@/components/StoryVideoTile';
 import SwipeDots from '@/components/common/SwipeDots';
 import { safeRating } from '@/utils/stories';
 import { trackTestimonialVideoClick } from '@/services/analytics';
+import { RESIDENTIAL_LOCATION } from '@/constants';
 
 const TestimonialsPage: React.FC = () => {
     // Use dynamic testimonials from CMS with fallback to constants
@@ -92,6 +93,10 @@ const TestimonialsPage: React.FC = () => {
                         <p className="text-brand-textLight dark:text-dark-textLight max-w-2xl mx-auto">
                             Watch how Lifeline programs have changed lives across the globe.
                         </p>
+                        <a className="google-rating" href={RESIDENTIAL_LOCATION.googleUrl} target="_blank" rel="noopener noreferrer">
+                            <Star size={18} aria-hidden="true" />
+                            <span><strong>{RESIDENTIAL_LOCATION.rating}</strong> on Google</span>
+                        </a>
                     </AnimatedSection>
 
                     <div className={`swipe-row grid grid-cols-1 gap-8 ${videoTestimonials.length <= 2 ? 'md:grid-cols-2 max-w-4xl mx-auto' : 'md:grid-cols-2 lg:grid-cols-3'}`}>

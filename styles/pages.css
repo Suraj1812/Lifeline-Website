@@ -201,6 +201,10 @@ html.site .event-when small { display: inline; margin-left: .3em; }
 html.site main .stories-page section .justify-center:has(> button + button) { justify-content: flex-start; }
 html.site main .stories-page section .text-center:has(> h2) { text-align: left; }
 html.site main .stories-page section .text-center:has(> h2) > * { margin-inline: 0; }
+html.site .google-rating { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 14px; color: var(--ink); font-size: 1.06rem; text-decoration: none; }
+html.site .google-rating > svg { flex: none; color: var(--gold); fill: var(--gold); }
+html.site .google-rating > span { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
+html.site .google-rating:hover > span { text-decoration-color: currentColor; }
 
 @media (max-width: 767px) {
   /* Program calendar: each date is a short row */

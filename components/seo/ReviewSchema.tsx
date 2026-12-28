@@ -15,24 +15,15 @@ interface Props {
   reviews: Review[];
 }
 
+/** The stories on the page, for search engines. No overall rating: Google wants a review count with it, and the site gives none. */
 export default function ReviewSchema({ reviews }: Props) {
   if (!reviews.length) return null;
-
-  const totalRating = reviews.reduce((sum, r) => sum + r.rating, 0);
-  const avgRating = Math.round((totalRating / reviews.length) * 10) / 10;
 
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: seoConfig.organization.name,
     url: seoConfig.siteUrl,
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: avgRating,
-      bestRating: 5,
-      worstRating: 1,
-      ratingCount: reviews.length,
-    },
     review: reviews.slice(0, 10).map((r) => ({
       '@type': 'Review',
       author: {

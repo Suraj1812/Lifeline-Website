@@ -678,7 +678,9 @@ export const RESIDENTIAL_LOCATION = {
   state: "IL",
   zip: "61448",
   fullAddress: "407 N Hebard St, Knoxville, IL 61448",
+  // The stars on the Google profile (checked December 28, 2026). Shown without the number of reviews.
   rating: 4.9,
+  googleUrl: "https://www.google.com/maps?cid=7514430684425783540",
   mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d24121.02409365531!2d-90.281533!3d40.91293900000001!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87e1c08c978d8879%3A0x68489ee4f27e88f4!2sLifeline%20Wellness%20Institute%20places%20to%20visit!5e0!3m2!1sen!2sus!4v1768401290561!5m2!1sen!2sus",
   directionsUrl: "https://www.google.com/maps/dir//Lifeline+Wellness+Institute,+407+N+Hebard+St,+Knoxville,+IL+61448",
   description: "Our peaceful campus in Knoxville, Illinois provides the perfect environment for your health transformation journey."
