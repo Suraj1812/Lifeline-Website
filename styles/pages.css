@@ -1,0 +1,451 @@
+/* Program pages and health pages, on the public website only (html.site). Their markup keeps its Tailwind classes;
+   the rules here give every block the same left edge, one accent colour and plain ruled lists in place of boxes. */
+
+/* ---------- Program pages ---------- */
+html.site main .program-page section:not(.page-hero) { padding-inline: 20px; }
+html.site main .program-page section:not(.page-hero) > :is(.max-w-7xl, .max-w-6xl, .max-w-5xl) { max-width: 1240px; padding-inline: 0; }
+html.site main .program-page .bg-brand-primary > .max-w-6xl { max-width: none; padding: 16px var(--pad); }
+/* Offer strip under the hero */
+html.site main .program-page .bg-brand-primary > .max-w-6xl .rounded-full.w-10 { width: auto; height: auto; background: none; }
+html.site main .program-page .bg-brand-primary > .max-w-6xl .rounded-full.w-10 > svg { width: 26px; height: 26px; }
+html.site main .program-page .bg-brand-primary > .max-w-6xl p { color: #DCEBE5; font-size: 1rem; }
+
+/* Numbers */
+html.site main .program-page section:has(> .max-w-6xl > .grid-cols-2.lg\:grid-cols-4):not(:has(h3)) { padding-block: 40px; }
+html.site main .program-page section > .max-w-6xl > .grid-cols-2.lg\:grid-cols-4 > .text-center { text-align: left; }
+html.site main .program-page section > .max-w-6xl > .grid-cols-2.lg\:grid-cols-4 .font-serif { margin-bottom: 4px; font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 600; line-height: 1.1; }
+html.site main .program-page section > .max-w-6xl > .grid-cols-2.lg\:grid-cols-4 .uppercase { font-size: 1rem; letter-spacing: 0; text-transform: none; }
+
+/* Photo and words, step by step */
+html.site main .program-page .absolute.-bottom-4.-right-4 { right: 0; bottom: 0; padding: 12px 4px 0 18px; border-radius: 8px 0 0 0; background: var(--paper); box-shadow: none; }
+html.site main .program-page .bg-white .absolute.-bottom-4.-right-4 { background: var(--white); }
+html.site main .program-page .bg-brand-primaryLight .absolute.-bottom-4.-right-4 { background: var(--mist); }
+html.site main .program-page .absolute.-bottom-4.-right-4 > div { font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+html.site main .program-page .w-8.h-px { display: none; }
+html.site main .program-page section .max-w-lg:has(> h3) { max-width: 34rem; }
+html.site main .program-page section h3:is(.text-2xl) { font-size: clamp(1.4rem, 2.2vw, 1.875rem); }
+
+/* What is included: a ruled list, not boxes */
+html.site main .program-page .lg\:grid-cols-3:has(> .group) { gap: 0 40px; }
+html.site main .program-page .lg\:grid-cols-3 > .group > .relative { display: grid; grid-template-columns: 28px 1fr; align-content: start; column-gap: 16px; padding: 22px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+html.site main .program-page .lg\:grid-cols-3 > .group > .relative > * { grid-column: 2; }
+html.site main .program-page .lg\:grid-cols-3 > .group > .relative > .w-10 { grid-column: 1; grid-row: 1 / span 3; width: 26px; height: 26px; margin: 1px 0 0; background: none; transform: none; }
+html.site main .program-page .lg\:grid-cols-3 > .group > .relative > .w-10 > svg { width: 24px; height: 24px; }
+html.site main .program-page .lg\:grid-cols-3 > .group > .relative > h3 { font-size: 1.125rem; }
+html.site main .program-page .lg\:grid-cols-3 > .group > .relative > p { font-size: 1rem; }
+
+/* Results */
+html.site main .program-page :is(.text-brand-secondary, .text-brand-primaryDark).uppercase { color: var(--link) !important; font-size: 1rem; font-weight: 600; }
+html.site main .program-page .flex:has(> svg + .uppercase) > svg { display: none; }
+html.site main .program-page .space-y-3 > .group > .flex { gap: 14px; padding: 15px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+html.site main .program-page .space-y-3:has(> .group > .flex) > * { margin-top: 0; }
+html.site main .program-page .space-y-3 > .group > .flex > .w-8 { width: 24px; height: 28px; background: none; transform: none; }
+html.site main .program-page .space-y-3 > .group > .flex > .w-8 > svg { width: 22px; height: 22px; color: var(--link); stroke-width: 2.4; }
+html.site main .program-page .space-y-3 > .group > .flex > span { padding-top: 0; font-size: 1.0938rem; }
+
+/* Stories fill the column */
+html.site main .program-page section .lg\:max-w-4xl { max-width: none; }
+html.site main .program-page section > .max-w-6xl > .max-w-md.mx-auto { margin-inline: 0; }
+html.site main .program-page section > .max-w-6xl > p.text-center { max-width: 44em; margin-inline: 0; text-align: left; }
+
+/* Offers */
+html.site main .program-page section .max-w-lg.mx-auto { max-width: 720px; margin-inline: 0; }
+html.site main .program-page .overflow-hidden > .absolute.opacity-10 { display: none; }
+html.site main .program-page :is(.bg-emerald-50, .bg-blue-50, .bg-amber-50).border { border-color: var(--line); background: var(--card); }
+html.site main .program-page :is(.bg-emerald-50, .bg-blue-50, .bg-amber-50).border .bg-white.p-4 { padding: 16px 0 0; border-top: 1px solid var(--line); border-radius: 0; }
+html.site main .program-page .bg-emerald-50 .truncate { overflow: visible; white-space: normal; }
+
+/* Questions: the heading beside the list */
+html.site main .program-page section:has(> .max-w-3xl > .space-y-4) { padding-inline: 20px; }
+html.site main .program-page section > .max-w-3xl:has(> .space-y-4) { max-width: 1240px; }
+html.site main .program-page section > .max-w-3xl:has(> .space-y-4) > .text-center { margin-bottom: 28px; text-align: left; }
+html.site main .program-page section > .max-w-3xl > .space-y-4 { border-bottom: 1px solid var(--line); }
+html.site main .program-page section > .max-w-3xl > .space-y-4 > * { margin-top: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+html.site main .program-page section > .max-w-3xl > .space-y-4 button { min-height: 60px; padding: 16px 0; font-size: 1.0938rem; }
+html.site main .program-page section > .max-w-3xl > .space-y-4 .px-6.pb-6 { padding: 0 44px 22px 0; }
+@media (min-width: 1024px) {
+  html.site main .program-page section > .max-w-3xl:has(> .space-y-4) { display: grid; grid-template-columns: 4fr 7fr; gap: 64px; }
+}
+
+/* Closing band */
+html.site main .program-page section > .max-w-4xl:not(.relative) { max-width: 1240px; }
+html.site main .program-page section > .max-w-4xl:not(.relative) .text-center { text-align: left; }
+html.site main .program-page section > .max-w-4xl:not(.relative) .mx-auto { margin-inline: 0; }
+html.site main .program-page section > .max-w-4xl:not(.relative) :is(.justify-center) { justify-content: flex-start; }
+html.site main .program-page section > .max-w-4xl:not(.relative) .items-center.flex-col { align-items: flex-start; }
+html.site main .program-page section > .max-w-4xl:not(.relative) .max-w-xl { max-width: 720px; }
+html.site main .program-page section > .max-w-4xl:not(.relative) h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+
+/* ---------- Health pages ---------- */
+html.site main .health-page section > .max-w-5xl { padding-inline: 0; }
+html.site main .health-page section.py-16 { padding-inline: 20px; }
+/* Labels: words only */
+html.site main .health-page section :is(div, span).inline-flex.rounded-full.px-4 { background: none !important; box-shadow: none; }
+html.site main .health-page section div.inline-flex.rounded-full.px-4 > :is(svg, .w-2) { display: none; }
+html.site main .health-page section div.inline-flex.rounded-full.px-4 > span { color: var(--link) !important; font-size: 1rem; }
+/* Soft circles and shines */
+html.site main .health-page section :is(.blur-xl, .blur-2xl, .blur-3xl) { display: none; }
+html.site main .health-page section.overflow-hidden > .absolute.inset-0:has(> .rounded-full) { display: none; }
+html.site main .health-page section .absolute.bg-gradient-to-br { display: none; }
+html.site main .health-page .inline-flex.w-16.h-16.rounded-full { display: none; }
+/* Ticks */
+html.site main .health-page section :is(.w-5.h-5, .w-6.h-6).rounded-full:has(> svg:only-child) { width: 22px; height: 24px; margin-top: 1px; background: none !important; }
+html.site main .health-page section :is(.w-5.h-5, .w-6.h-6).rounded-full:has(> svg:only-child) > svg { width: 20px; height: 20px; stroke-width: 2.3; }
+/* What we help address: a ruled list */
+html.site main .health-page .md\:grid-cols-3.lg\:grid-cols-4 { gap: 0 32px; }
+html.site main .health-page .md\:grid-cols-3.lg\:grid-cols-4 > .bg-white { padding: 20px 0 24px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; transform: none !important; }
+html.site main .health-page .md\:grid-cols-3.lg\:grid-cols-4 > .bg-white > .w-12 { justify-content: flex-start; width: auto; height: auto; margin-bottom: 12px; background: none !important; transform: none; }
+html.site main .health-page .md\:grid-cols-3.lg\:grid-cols-4 > .bg-white > .w-12 svg { width: 26px; height: 26px; stroke-width: 1.8; }
+html.site main .health-page .md\:grid-cols-3.lg\:grid-cols-4 h3 { font-size: 1.125rem; text-wrap: wrap; }
+html.site main .health-page section > .max-w-7xl > p.text-center { max-width: 44em; margin-top: 28px; text-align: left; }
+/* The number in front of a program */
+html.site main .health-page section .w-8.h-8.rounded-full { background: none !important; width: auto; height: auto; color: inherit; font-size: 1.125rem; }
+html.site main .health-page section .border-2 .w-8.h-8.rounded-full { color: var(--link); }
+html.site main .health-page section .border-2 { border-width: 1px; border-color: var(--line) !important; }
+html.site main .health-page section .border-2 span.rounded-full.px-3 { padding: 0; background: none !important; color: var(--link) !important; font-size: 1rem; }
+html.site main .health-page section .border-2 .rounded-xl.p-4 { padding: 0 0 0 28px; border-left: 1px solid var(--line); border-radius: 0; background: none !important; }
+html.site main .health-page section .border-2 .rounded-xl.p-4 h5 { color: var(--ink) !important; font-size: 1rem; }
+/* Questions */
+html.site main .health-page .lg\:col-span-3.space-y-4 { border-bottom: 1px solid var(--line); }
+html.site main .health-page .lg\:col-span-3.space-y-4 > * { margin-top: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+html.site main .health-page .lg\:col-span-3.space-y-4 button { min-height: 60px; padding: 16px 0; transform: none !important; }
+html.site main .health-page .lg\:col-span-3.space-y-4 button > span:first-child { color: var(--ink) !important; font-size: 1.0938rem; }
+html.site main .health-page .lg\:col-span-3.space-y-4 button > span:last-child { padding: 6px; background: none !important; color: var(--link); }
+html.site main .health-page .lg\:col-span-3.space-y-4 .px-6.pb-6 { padding: 0 44px 22px 0; border: 0; }
+html.site main .health-page .rounded-\[2\.5rem\] .p-8 { padding: 28px; }
+/* Closing band */
+html.site main .health-page section > .max-w-4xl .text-white\/50 { margin-top: 32px; gap: 10px 28px; }
+html.site main .health-page section > .max-w-4xl .text-white\/50 .w-2 { background: var(--mint); }
+
+@media (max-width: 1023px) {
+  html.site main .health-page section .border-2 .rounded-xl.p-4 { padding: 20px 0 0; border-top: 1px solid var(--line); border-left: 0; }
+}
+html.site main .health-page section > .max-w-4xl a.text-white:not(.bg-white\/10) { background: #fff !important; color: #14352C; }
+html.site main .health-page section > .max-w-4xl a.text-white:not(.bg-white\/10):hover { background: #E2EFE9 !important; }
+html.site main .health-page section .max-w-4xl.mx-auto:not(section > *) { max-width: none; }
+html.site main .health-page .lg\:col-span-3.space-y-4 { align-self: start; }
+html.site main .health-page section .snap-x > * { border-radius: var(--r); }
+html.site main .health-page section .snap-x [class*="rounded-t"] { border-radius: var(--r) var(--r) 0 0; }
+html.site main .program-page section .inline-flex.px-3.rounded-full:has(> svg + span):not(.bg-white *) { padding: 0; background: none; }
+html.site main .program-page section .inline-flex.px-3.rounded-full:has(> svg + span):not(.bg-white *) > svg { display: none; }
+html.site main .program-page section .inline-flex.px-3.rounded-full:has(> svg + span):not(.bg-white *) > span { color: var(--link); font-size: 1rem; font-weight: 600; }
+
+/* ---------- App page ---------- */
+html.site main .app-page .grid-cols-3 > .text-center { text-align: left; }
+html.site main .app-page .grid-cols-3 > .text-center > .text-brand-accent { color: var(--gold); }
+html.site main .app-page .grid-cols-3:has(> .text-center) { margin-top: 28px; }
+html.site main .app-page .md\:grid-cols-3.gap-8 > .text-center { display: grid; grid-template-columns: auto 1fr; align-content: start; column-gap: 18px; padding-top: 22px; border-top: 1px solid var(--line); text-align: left; }
+html.site main .app-page .md\:grid-cols-3.gap-8 > .text-center > * { grid-column: 2; }
+html.site main .app-page .md\:grid-cols-3.gap-8 > .text-center > .w-16 { grid-column: 1; grid-row: 1 / span 2; width: auto; height: auto; margin: -5px 0 0; background: none; color: var(--link); font-size: 2.25rem; font-weight: 600; line-height: 1.1; box-shadow: none; align-items: flex-start; transform: none !important; }
+
+/* ---------- Other pages ---------- */
+/* Questions: the heading beside a ruled list (pricing, care partners) */
+html.site main section > :is(.max-w-3xl, .max-w-4xl):has(> .text-center + :is(.space-y-3, .space-y-4) button) { max-width: 1240px; }
+html.site main section > :is(.max-w-3xl, .max-w-4xl) > .text-center:has(+ :is(.space-y-3, .space-y-4) button) { margin-bottom: 28px; text-align: left; }
+html.site main section > :is(.max-w-3xl, .max-w-4xl) > .text-center + :is(.space-y-3, .space-y-4):has(button) { align-self: start; border-bottom: 1px solid var(--line); }
+html.site main section > :is(.max-w-3xl, .max-w-4xl) > .text-center + :is(.space-y-3, .space-y-4):has(button) > * { margin-top: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+html.site main section > :is(.max-w-3xl, .max-w-4xl) > .text-center + :is(.space-y-3, .space-y-4) > * > button { min-height: 60px; padding: 16px 0; }
+html.site main section > :is(.max-w-3xl, .max-w-4xl) > .text-center + :is(.space-y-3, .space-y-4) > * > button > span { font-size: 1.0938rem; }
+html.site main section > :is(.max-w-3xl, .max-w-4xl) > .text-center + :is(.space-y-3, .space-y-4) > * > button > span.rounded-full { padding: 6px; background: none; color: var(--link); }
+html.site main section > :is(.max-w-3xl, .max-w-4xl) > .text-center + :is(.space-y-3, .space-y-4) > * > button ~ * :is(.px-5, .px-6):is(.pb-5, .pb-6, .pt-0) { padding: 0 44px 22px 0; border: 0; }
+@media (min-width: 1024px) {
+  html.site main section > :is(.max-w-3xl, .max-w-4xl):has(> .text-center + :is(.space-y-3, .space-y-4) button) { display: grid; grid-template-columns: 4fr 7fr; gap: 64px; }
+}
+/* Notes and buttons under a list start where the list starts */
+html.site main section > :is(.max-w-7xl, .max-w-6xl, .max-w-5xl) > .text-center:is(.mt-8, .mt-10, .mt-12) { margin-top: 32px; text-align: left; }
+html.site main section > :is(.max-w-7xl, .max-w-6xl, .max-w-5xl) > .text-center:is(.mt-8, .mt-10, .mt-12) :is(p, .mx-auto) { margin-inline: 0; }
+/* Numbered steps in a row */
+html.site main section > .max-w-6xl > .md\:grid-cols-4 > .text-center:has(> .w-16.bg-brand-primary) { padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
+html.site main section > .max-w-6xl > .md\:grid-cols-4 > .text-center > .w-16.bg-brand-primary { justify-content: flex-start; width: auto; height: auto; margin: 0 0 12px; background: none; color: var(--link); font-size: 2.25rem; font-weight: 600; line-height: 1; box-shadow: none; transform: none !important; }
+html.site main section > .max-w-6xl > .md\:grid-cols-4 > .text-center h3 { font-size: 1.125rem; }
+/* Numbers in a green band */
+html.site main section > .max-w-5xl.text-center:has(> .sm\:grid-cols-3) { text-align: left; }
+html.site main section > .max-w-5xl.text-center:has(> .sm\:grid-cols-3) > p { margin-inline: 0; }
+html.site main section > .max-w-5xl.text-center > .sm\:grid-cols-3 .text-5xl { font-size: clamp(2.4rem, 4.4vw, 3.5rem); font-weight: 600; line-height: 1.1; }
+/* The calendar fills its column */
+html.site main .program-calendar { padding-inline: 20px; }
+html.site main .program-calendar > .max-w-5xl { padding-inline: 0; }
+html.site main .program-calendar .max-w-4xl { max-width: none; }
+/* Amber buttons: dark words on gold, never white on amber */
+html.site main :is(a, button):is(.bg-amber-500, .bg-amber-600) { background: var(--gold); color: #1A2F35; }
+html.site main :is(a, button):is(.bg-amber-500, .bg-amber-600):hover { background: #F3CB74; }
+
+/* How it works: the chosen program */
+html.site main .how-page section .text-center.mb-10 { margin-bottom: 28px; text-align: left; }
+html.site main .how-page section .text-center.mt-10 { margin-top: 28px; text-align: left; }
+html.site main .how-page section .grid.mx-auto:is(.max-w-3xl, .max-w-5xl) { max-width: none; }
+/* Assessments: the score fills the last row */
+@media (min-width: 1024px) { html.site main .assess-page .lg\:grid-cols-3 > .bg-gradient-to-br:last-child { grid-column: span 2; } }
+/* Laws: one colour for the numbers */
+html.site main .laws-page section [style*="background-color"]:not(img) { background-color: var(--pine) !important; }
+html.site main .assess-page section > .max-w-4xl:has(> .grid, > .flex) { max-width: 1240px; }
+/* App preview: the words beside the two phones */
+html.site main .app-page .blur-2xl { display: none; }
+@media (min-width: 1024px) {
+  html.site main .app-page section > .max-w-6xl:has(> .md\:flex-row) { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 64px; }
+  html.site main .app-page section > .max-w-6xl > .md\:flex-row { justify-content: center; }
+}
+/* Icons in a row never get squeezed by the words beside them */
+html.site main :is(a, p, li, div, span, button):is(.flex, .inline-flex) > svg { flex-shrink: 0; }
+html.site main .program-page :is(.w-8.h-8, .w-9.h-9, .w-10.h-10, .w-12.h-12) { flex-shrink: 0; }
+/* One icon colour where the data gives every item its own */
+html.site main .assess-page section [style*="color"]:not([style*="background"]) { color: var(--link) !important; }
+html.site main .about-page section [style*="background-color"][style*=" color"] { background: none !important; color: var(--mint) !important; }
+/* Photo tags sit on the photo, not outside it */
+html.site main .how-page .relative > .absolute.-bottom-4.-right-4 { right: 0; bottom: 0; width: auto; height: auto; padding: 8px 4px 0 16px; border-radius: 8px 0 0 0; background: var(--paper); color: var(--link); font-size: 1.5rem; font-weight: 600; box-shadow: none; }
+html.site main .how-page .relative:has(> .absolute.-bottom-4.-right-4) > .rounded-3xl { box-shadow: none; }
+/* Dates: "Starts … · ends …" reads as one line */
+html.site .event-when small { display: inline; margin-left: .3em; }
+
+/* Lists on the testimonials page */
+html.site main .stories-page section .justify-center:has(> button + button) { justify-content: flex-start; }
+html.site main .stories-page section .text-center:has(> h2) { text-align: left; }
+html.site main .stories-page section .text-center:has(> h2) > * { margin-inline: 0; }
+
+@media (max-width: 767px) {
+  /* Program calendar: each date is a short row */
+  html.site main .program-calendar .cursor-pointer.rounded-2xl { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+  html.site main .program-calendar .cursor-pointer.rounded-2xl > .p-4 { padding: 26px 0 28px; }
+  html.site main .program-calendar .cursor-pointer.rounded-2xl .mb-3:has(> .rounded-full) { align-items: center; margin-bottom: 8px; }
+  html.site main .program-calendar .cursor-pointer.rounded-2xl .rounded-full.px-2\.5 { padding: 0; background: none; color: var(--link); font-size: .95rem; font-weight: 600; }
+  html.site main .program-calendar .cursor-pointer.rounded-2xl h4 { margin-bottom: 8px; }
+  html.site main .program-calendar .cursor-pointer.rounded-2xl .space-y-2 { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-bottom: 0; }
+  html.site main .program-calendar .cursor-pointer.rounded-2xl .space-y-2 > * { margin: 0; }
+  html.site main .program-calendar .cursor-pointer.rounded-2xl .space-y-2 svg { display: none; }
+  html.site main .program-calendar .cursor-pointer.rounded-2xl .mb-4:has(> .h-1\.5) { margin: 10px 0 0; }
+  html.site main .program-calendar .space-y-4 > * + * { margin-top: 0; }
+  /* Tabs say what they are */
+  html.site main .program-calendar .inline-flex > button > .hidden.sm\:inline, html.site main .how-page button > .hidden.sm\:inline { display: inline; }
+  html.site main .how-page button > .sm\:hidden { display: none; }
+  html.site main .program-calendar .inline-flex > button { padding-inline: 9px; }
+  html.site main .program-calendar .inline-flex > button > svg { display: none; }
+  html.site main .program-calendar .inline-flex > button > span + span { margin-left: 0; }
+  /* Buttons under a left heading start on the left */
+  html.site main section > .text-center .flex-col.items-center:has(> a, > button) { align-items: flex-start; }
+  html.site main .about-page .relative > .absolute.-bottom-8.-left-8 { left: 0; bottom: 0; padding: 14px 18px 0 0; border-radius: 0 8px 0 0; background: var(--paper); box-shadow: none; }
+}
+html.site main .about-page section h3.text-center.uppercase { text-align: left; }
+@media (max-width: 639px) { html.site main .program-page #enrollment .flex.gap-3.p-4:has(> span) { flex-wrap: wrap; gap: 8px; padding: 12px; } }
+
+/* Phones: long lists of cards become rows to swipe (.swipe-row in styles/home.css), and the workshops start with the first six. */
+@media (max-width: 640px) {
+  /* Room for the "Most Popular" tab, which stands half above its card. */
+  html.site main .swipe-row:not(.space-y-4) { margin-top: -16px; padding-top: 16px; }
+  html.site main .program-calendar .swipe-row > .cursor-pointer.rounded-2xl { display: flex; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+  html.site main .program-calendar .swipe-row > .cursor-pointer.rounded-2xl > .p-4 { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 20px 18px; }
+  html.site main .program-calendar .swipe-row > .cursor-pointer.rounded-2xl > .p-4 > :last-child { margin-top: auto !important; padding-top: 18px; }
+  html.site main section.from-brand-text .swipe-dots > span { background: #fff; }
+  html.site main section.from-brand-text .swipe-dots > [data-on] { background: var(--mint); }
+}
+@media (max-width: 639px) { html.site .phone-fold > :nth-child(n + 7) { display: none; } }
+@media (min-width: 640px) { html.site .phone-fold + .btn { display: none; } }
+
+/* Calendar buttons: one colour, with room above */
+html.site main .program-calendar .cursor-pointer.rounded-2xl .space-y-2 + .flex.gap-2, html.site main .program-calendar .cursor-pointer.rounded-2xl .space-y-2 + .mb-4 + .flex.gap-2 { margin-top: 20px; }
+html.site main .program-calendar .cursor-pointer button.bg-brand-accent { background: var(--pine); color: #fff; }
+html.site main .program-calendar .cursor-pointer a.text-brand-accent { border-color: var(--line); color: var(--link); }
+html.site main .program-calendar h3.sticky { background: transparent; position: static; }
+
+/* Care partners */
+html.site main .partner-page .relative > .absolute.-bottom-6.-left-6 { left: 0; bottom: 0; padding: 14px 20px 0 0; border: 0; border-radius: 0 8px 0 0; background: var(--paper); box-shadow: none; }
+html.site main .partner-page .justify-center.md\:justify-start { justify-content: flex-start; }
+html.site main .partner-page span.rounded-full[class*="text-brand-secondary"] { padding: 0; background: none; color: var(--ink-soft); }
+
+/* Shipping and returns: three plain facts, then the policy at full width */
+html.site main .shipping-page .grid.md\:grid-cols-3 > * { border: 0; border-top: 2px solid var(--pine); border-radius: 0; background: none; color: var(--ink); padding: 16px 0 0; text-align: left; }
+html.site main .shipping-page .grid.md\:grid-cols-3 > * :is(h3, p, svg) { color: inherit; }
+html.site main .shipping-page .grid.md\:grid-cols-3 > * svg { color: var(--link); }
+html.site main .shipping-page .grid.md\:grid-cols-3 > * .w-12 { width: auto; height: auto; margin: 0 0 8px; background: none; justify-content: flex-start; }
+html.site main .shipping-page > section > .max-w-4xl { max-width: 1240px; }
+
+/* Enrol form */
+html.site main .enroll-page span.rounded-full { flex-shrink: 0; white-space: nowrap; }
+
+@media (max-width: 767px) {
+  html.site main .shipping-page .pl-16 { padding-left: 0; }
+  html.site main .shipping-page section .rounded-2xl.p-8 { padding: 22px 18px; }
+  html.site main .shipping-page .grid.md\:grid-cols-3 { gap: 18px; }
+  html.site main .shipping-page .flex-col.items-center, html.site main .shipping-page .justify-center:has(> a) { align-items: flex-start; justify-content: flex-start; }
+}
+html.site main .enroll-page .bg-blue-50 { background: var(--mint); border-color: transparent; }
+html.site main .enroll-page .bg-blue-50 * { color: var(--ink); }
+html.site main .enroll-page .-mx-4, html.site main .enroll-page .-mx-6 { margin-inline: 0; }
+html.site main a[href^="mailto:"] { overflow-wrap: anywhere; }
+html.site main .enroll-page .border.rounded-xl.border-t.bg-amber-50\/30 { background: none; border-color: var(--line); border-width: 1px 0 0; border-radius: 0; margin-inline: 0; padding-inline: 0; }
+@media (max-width: 639px) {
+  html.site main .facility-page .text-center > .flex-col.sm\:flex-row.items-center { align-items: flex-start; }
+}
+/* Dark theme: dark words on the light green pieces */
+html.dark.site main .how-page button.bg-brand-accent, html.dark.site main .how-page .bg-brand-accent { color: #10231D; }
+html.dark.site main .how-page button.bg-brand-accent * { color: inherit; }
+
+/* Same rule on wide screens: tags on the photo, buttons under their heading */
+html.site main .about-page .relative > .absolute.-bottom-8.-left-8 { left: 0; bottom: 0; padding: 16px 22px 0 0; border: 0; border-radius: 0 8px 0 0; background: var(--paper); box-shadow: none; }
+html.site main .shipping-page .justify-center:has(> a) { justify-content: flex-start; }
+html.site main .stories-page section > .max-w-4xl { max-width: 1240px; }
+
+/* ---------- One workshop (/workshops/:id) ----------
+   Its own look lives in styles/workshopLanding.css; the class names are shared with the page server's quick first
+   copy and the tests, so the markup stays and only the look is set here. Pages an admin uploads (iframes) keep theirs. */
+html.site .wk-page {
+  --wk-turquoise: var(--link);
+  --wk-turquoise-soft: var(--mist);
+  --wk-leaf: #7FB59C;
+  --wk-leaf-soft: var(--mist);
+  --wk-yellow: var(--gold);
+  --wk-yellow-soft: #F6EFDD;
+  --wk-sky: var(--mist);
+  --wk-cream: var(--paper);
+  --wk-surface: var(--card);
+  --wk-ink: var(--ink);
+  --wk-ink-soft: var(--ink-soft);
+  --wk-line: var(--line);
+  --wk-accent-deep: var(--link);
+  --wk-cta: var(--pine);
+  --wk-cta-hover: var(--pine-dark);
+  --wk-cta-ink: #fff;
+  background: var(--white);
+  font-family: var(--font-sans);
+}
+html.dark.site .wk-page { --wk-yellow-soft: #3D3A28; }
+html.site .wk-page :is(h1, h2, h3, h4, .wk-display, .wk-body) { font-family: var(--font-sans); font-weight: 600; letter-spacing: -.012em; }
+html.site .wk-page .wk-italic { font-style: normal; }
+html.site .wk-page .wk-wrap, html.site .wk-page .wk-hero .wk-wrap { max-width: none; padding-inline: var(--pad); }
+html.site .wk-page .wk-section { padding: var(--gap-section) 0; }
+html.site .wk-page .wk-section > .wk-wrap { text-align: left; }
+html.site .wk-page .wk-section h2 { max-width: 24em; margin-inline: 0; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.16; letter-spacing: -.018em; text-align: left; text-wrap: balance; }
+
+/* The top: dark side with the words, the poster whole beside it */
+html.site .wk-page .wk-hero {
+  --wk-ink: #fff;
+  --wk-ink-soft: #DCEAE4;
+  --wk-line: rgba(255, 255, 255, .3);
+  --wk-turquoise-soft: rgba(255, 255, 255, .1);
+  --wk-surface: rgba(255, 255, 255, .14);
+  background: #12332B;
+  color: #fff;
+}
+html.site .wk-page .wk-hero :is(.wk-hero-scrim, .wk-hero-rule) { display: none; }
+html.site .wk-page .wk-hero .wk-wrap { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 60px; }
+html.site .wk-page .wk-hero nav { margin-bottom: 26px; font-size: 1rem; color: #BCD3CA; }
+html.site .wk-page .wk-hero nav a { color: inherit; }
+html.site .wk-page .wk-hero nav a:hover { color: #fff; }
+html.site .wk-page .wk-hero nav a + svg + span { max-width: 44ch; }
+html.site .wk-page .wk-hero h1 { color: #fff; font-size: clamp(2.1rem, 3.7vw, 3.25rem); line-height: 1.08; letter-spacing: -.024em; text-wrap: balance; }
+html.site .wk-page .wk-hero-copy > p { font-size: 1.1875rem; line-height: 1.6; text-wrap: pretty; }
+html.site .wk-page .wk-free-badge { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--gold); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+html.site .wk-page .wk-free-badge::before { content: none; }
+html.site .wk-page .wk-hero-badges > :is(.bg-blue-100, .bg-gray-100) { padding: 3px 10px; border-radius: 6px; background: rgba(255, 255, 255, .14); color: #fff; font-size: .9375rem; }
+html.site .wk-page .wk-hero-badges .bg-blue-500 { background: var(--mint); }
+html.site .wk-page .wk-hero-copy > ul { gap: 6px 28px; }
+html.site .wk-page .wk-hero-copy > ul > li { padding: 2px 0; border: 0; border-radius: 0; background: none; font-size: 1.0625rem; }
+html.site .wk-page .wk-hero-copy > div { gap: 12px; }
+html.site main .wk-page .wk-hero-copy > div > :is(a, button) { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 54px; padding: 10px 26px; border: 1px solid #fff; border-radius: var(--r); background: #fff; box-shadow: none; color: #12332B; font-size: 1.0625rem; font-weight: 600; }
+html.site main .wk-page .wk-hero-copy > div > :is(a, button):hover { background: #E2EFE9; }
+html.site main .wk-page .wk-hero-copy > div > a.bg-red-600 { border-color: #C93636; background: #C93636; color: #fff; }
+html.site main .wk-page .wk-hero-copy > div > a[href^="#"] { border-color: rgba(255, 255, 255, .6); background: none; color: #fff; }
+html.site main .wk-page .wk-hero-copy > div > a[href^="#"]:hover { border-color: #fff; background: rgba(255, 255, 255, .12); }
+html.site .wk-page .wk-hero-media :is(img, button) { border-radius: var(--r); box-shadow: none; }
+
+/* Save your seat: the words on the left, the form (or the button) beside them */
+html.site .wk-page #wk-register { background: var(--mist) !important; }
+html.site .wk-page #wk-register > .wk-wrap { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+html.site .wk-page #wk-register > .wk-wrap > p { margin: 12px 0 0; font-size: 1.125rem; }
+html.site main .wk-page #wk-register > .wk-wrap > a { min-height: 54px; margin-top: 26px; padding: 10px 26px; border: 1px solid transparent; border-radius: var(--r); font-size: 1.0625rem; font-weight: 600; }
+html.site main .wk-page #wk-register > .wk-wrap > a[href^="/"] { display: inline-flex; align-items: center; border-color: var(--ink-soft); }
+html.site .wk-page .wk-register-card { width: 100%; max-width: none; margin: 28px 0 0; padding: 32px; border-radius: var(--r); }
+html.site .wk-page .wk-register-card h3 { font-size: 1.375rem; }
+html.site .wk-page .wk-register-card .w-9.h-9 { width: auto; height: auto; background: none; }
+html.site .wk-page .wk-register-card .w-9.h-9 svg { width: 24px; height: 24px; color: var(--link); }
+html.site .wk-page .wk-register-card form { margin-top: 18px; }
+html.site main .wk-page .wk-register-card :is(input:not([type="checkbox"]), select) { min-height: 50px; border-radius: var(--r); font-size: 1rem; }
+html.site main .wk-page .wk-register-card select.appearance-none { padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236B8580' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: right 12px center; background-repeat: no-repeat; }
+html.site .wk-page .wk-register-card label { font-size: 1rem; }
+html.site .wk-page .wk-register-card p.text-xs { font-size: .9375rem; }
+html.site main .wk-page .wk-register-card button[type="submit"] { min-height: 54px; margin-top: 18px; border-radius: var(--r); background: var(--pine); color: #fff; font-size: 1.0625rem; }
+html.site main .wk-page .wk-register-card button[type="submit"]:hover:not(:disabled) { background: var(--pine-dark); }
+
+/* The sections an admin fills in: headings on the left edge, plain lines in place of coloured cards */
+html.site .wk-page .wk-section .wk-wrap :is(.text-center, .mx-auto) { margin-inline: 0; text-align: left; }
+html.site .wk-page .wk-section .wk-wrap > .text-center:is(.max-w-\[720px\], .max-w-\[760px\]) { max-width: none; }
+html.site .wk-page .wk-section :is(p, li, dd) { font-size: 1.0625rem; line-height: 1.65; }
+html.site .wk-page .wk-section h3 { font-size: 1.25rem; }
+html.site main .wk-page .wk-section .wk-agenda-item { padding: 22px 0; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0; background: none; }
+html.site .wk-page .wk-section ol:has(> .wk-agenda-item) { gap: 0; margin-top: 36px; border-bottom: 1px solid var(--line); }
+html.site .wk-page .wk-agenda-item > .wk-display { color: var(--link); font-size: 1.0625rem; }
+html.site .wk-page .wk-section .wk-duo { max-width: none; gap: 24px 56px; margin-top: 40px; }
+html.site .wk-page .wk-section .wk-duo > li { padding: 22px 0 0; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0; background: none; }
+html.site .wk-page .wk-section .wk-trio { max-width: none; margin-top: 40px; border-radius: var(--r); }
+html.site .wk-page .wk-section .wk-trio span.wk-display { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.15; }
+html.site .wk-page .wk-section .wk-trio dd > span:last-child { font-size: 1.0625rem; }
+html.site .wk-page .wk-section figure { max-width: 860px; margin-top: 40px; padding: 28px 32px; border-radius: var(--r); }
+html.site .wk-page .wk-section dl:not(.wk-trio) { max-width: 860px; margin-top: 36px; }
+html.site .wk-page .wk-section dt { font-size: 1.1875rem; }
+html.site .wk-page .wk-fit-list { max-width: 860px; margin-top: 32px; padding-left: 0; }
+html.site .wk-page .wk-fit-list::before { content: none; }
+html.site .wk-page .wk-fit-list > li { margin: 0; padding: 16px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+html.site .wk-page .wk-fit-list > li:last-child { border-bottom: 1px solid var(--line); }
+html.site .wk-page .wk-fit-check { width: 10px; height: 10px; margin: 9px 2px 0; box-shadow: none; background: var(--link) !important; }
+html.site .wk-page .wk-highlight { padding: 0; background: none; color: var(--link); }
+html.site .wk-page .wk-journey-path { padding-left: 4px; }
+html.site .wk-page .wk-dotline { left: 8px; }
+html.site .wk-page .wk-dot-lg { box-shadow: 0 0 0 5px var(--mist); }
+
+/* The host: photo on the left, words beside it */
+html.site .wk-page .wk-section .wk-wrap > p.wk-display, html.site .wk-page .wk-section .wk-host-label { margin: 0 0 22px; color: var(--link); font-size: 1rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+html.site .wk-page .wk-section .wk-host-list { width: 100%; max-width: 980px; margin-inline: 0; }
+html.site .wk-page .wk-host-photo { border: 0; border-radius: var(--r); }
+html.site .wk-page .wk-section :is(.wk-host-initial, .wk-display.h-\[120px\]) { background: var(--pine); color: #fff; }
+html.site .wk-page .wk-section .wk-host-name { font-size: clamp(1.625rem, 2.6vw, 2.125rem); }
+html.site .wk-page .wk-section .wk-wrap > .h-\[3px\] { display: none; }
+html.site .wk-page .wk-wrap > div > div:has(> :is(img, .wk-display).h-\[120px\]) { display: grid; grid-template-columns: 140px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 32px; max-width: 980px; }
+html.site .wk-page .wk-wrap > div > div > :is(img, .wk-display).h-\[120px\] { grid-row: 1 / span 3; width: 140px; height: 140px; margin: 0; border: 0; border-radius: var(--r); }
+html.site .wk-page .wk-wrap > div > div:has(> .h-\[120px\]) > :is(h2, p) { grid-column: 2; }
+html.site .wk-page .wk-section .wk-wrap > div > div > .h-\[120px\] + h2 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); }
+
+/* Tags, share, all workshops */
+html.site .wk-page .wk-section > .wk-wrap.flex { flex-flow: row wrap; justify-content: space-between; gap: 24px 40px; }
+html.site .wk-page .wk-section > .wk-wrap.flex > ul { justify-content: flex-start; }
+html.site .wk-page .wk-section > .wk-wrap.flex > ul > li { padding: 6px 12px; border-radius: 6px; background: none; font-size: 1rem; line-height: 1.4; }
+html.site .wk-page .wk-section > .wk-wrap.flex :is(button, a) { min-height: 46px; font-size: 1rem; font-weight: 600; color: var(--ink); }
+html.site .wk-page .wk-section > .wk-wrap.flex button { padding: 8px 18px; border-color: var(--ink-soft); border-radius: var(--r); }
+
+/* The register bar that follows on phones and long pages */
+html.site .wk-page [data-testid="wk-sticky-cta"] { padding-inline: 0; box-shadow: none; }
+html.site main .wk-page [data-testid="wk-sticky-cta"] .wk-wrap > :is(a, button) { min-height: 48px; border-radius: var(--r); font-size: 1rem; font-weight: 600; }
+html.site .wk-page [data-testid="wk-sticky-cta"] p { font-size: 1rem; }
+html.site .wk-page [data-testid="wk-sticky-cta"] p + p { font-size: .9375rem; }
+
+@media (min-width: 900px) {
+  html.site .wk-page #wk-register > .wk-wrap:has(> .wk-register-card) { grid-template: auto 1fr / 5fr 7fr; column-gap: 72px; }
+  html.site .wk-page #wk-register .wk-register-card { grid-area: 1 / 2 / span 2; margin: 0; }
+  html.site .wk-page #wk-register > .wk-wrap:not(:has(> .wk-register-card)) { grid-template-columns: 1fr auto; align-items: center; column-gap: 40px; }
+  html.site main .wk-page #wk-register > .wk-wrap > a { grid-area: 1 / 2 / span 2; margin: 0; }
+  html.site .wk-page .wk-section .wk-wrap > .max-w-\[720px\].text-center { display: grid; grid-template-columns: 5fr 7fr; column-gap: 72px; }
+  html.site .wk-page .wk-section .wk-wrap > .max-w-\[720px\].text-center > p { grid-column: 2; margin-top: 4px; }
+}
+@media (max-width: 899px) {
+  html.site .wk-page .wk-hero .wk-wrap { padding-top: calc(var(--nav-h) + 12px); padding-bottom: 40px; }
+  html.site .wk-page .wk-hero nav { margin-bottom: 18px; }
+  html.site .wk-page .wk-hero nav a + svg + span { max-width: 180px; }
+  html.site .wk-page .wk-hero-grid { gap: 18px; }
+  html.site .wk-page .wk-hero-media, html.site .wk-page .wk-hero-media :is(img, button) { justify-content: flex-start; max-width: 560px; }
+}
+@media (max-width: 639px) {
+  html.site .wk-page .wk-hero-copy > ul { flex-direction: column; }
+  html.site main .wk-page .wk-hero-copy > div > :is(a, button) { flex: 1 1 100%; }
+  html.site main .wk-page #wk-register > .wk-wrap > a { width: 100%; justify-content: center; }
+  html.site .wk-page .wk-register-card { padding: 22px 18px; }
+  html.site .wk-page .wk-section figure { padding: 22px 18px; }
+  html.site .wk-page .wk-wrap > div > div:has(> :is(img, .wk-display).h-\[120px\]) { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 18px; }
+  html.site .wk-page .wk-wrap > div > div > :is(img, .wk-display).h-\[120px\] { grid-row: 1 / span 2; width: 96px; height: 96px; }
+  html.site .wk-page .wk-wrap > div > div:has(> .h-\[120px\]) > p:nth-of-type(2) { grid-column: 1 / -1; }
+}
+
+/* Phone number field: its country box had dark words on a dark box, and a border unlike the other boxes */
+html.site main .flex.gap-2.min-w-0:has(> select + input[type="tel"]) > :is(select, input):not(.border-red-500) { border-color: var(--line); color: var(--ink); }
+html.site main .flex.gap-2.min-w-0:has(> select + input[type="tel"]) > select option { background: var(--white); color: var(--ink); }
+
+/* An address the site does not have (pages/NotFoundPage.tsx) */
+html.site .lost { display: grid; place-content: center; justify-items: center; gap: 28px; min-height: 78vh; padding: 140px 20px 80px; text-align: center; }
+html.site .lost-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }

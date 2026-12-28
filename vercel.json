@@ -1,0 +1,103 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/programs/tyh-at-home",
+      "destination": "/programs/tyh",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/backend?__path=/api/$1"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/backend?__path=/blog"
+    },
+    {
+      "source": "/blog/(.*)",
+      "destination": "/api/backend?__path=/blog/$1"
+    },
+    {
+      "source": "/(blog-feed|blog-sitemap|sitemap).xml",
+      "destination": "/api/backend?__path=/$1.xml"
+    },
+    {
+      "source": "/admin/blog",
+      "destination": "/blog-studio/index.html"
+    },
+    {
+      "source": "/admin/blog/(.*)",
+      "destination": "/blog-studio/index.html"
+    },
+    {
+      "source": "/((?!api/|assets/|site-chrome/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/site-chrome/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/i/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ]
+}

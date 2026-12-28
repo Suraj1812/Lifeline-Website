@@ -1,0 +1,136 @@
+/* Inner pages. Their markup keeps its Tailwind classes; this sheet gives those classes the same plain look as the home
+   page, on the public website only (html.site). Tailwind adds its own styles later on the page, so every rule here is
+   one step stronger. */
+
+/* ---------- Corners, lines, colours ---------- */
+html.site main :is(.rounded-xl, .rounded-2xl, .rounded-3xl, [class*="rounded-["]):not(.site-foot *, .phone *, .app-mock, .app-mock *) { border-radius: var(--r); }
+html.site main :is(a, button, span, p, div, input).rounded-full[class*="px-"]:not(.site-foot *, .phone *, .app-mock *) { border-radius: 6px; }
+html.site main :is(.shadow, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl):not(.site-foot *, .phone *, .app-mock, .app-mock *) { box-shadow: 0 0 0 1px var(--line); }
+html.site main :is(a, button, img):is(.shadow, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl):not(.bg-white) { box-shadow: none; }
+html.site main [class*="hover:shadow-"]:not(.site-foot *, .phone *, .bg-white):hover { box-shadow: none; }
+html.site main :is([class*="hover:-translate-y"], [class*="hover:scale-1"]):not(.site-foot *, .phone *):hover { transform: none; }
+html.site main .gradient-text { background: none; color: inherit; -webkit-text-fill-color: currentColor; }
+html.site main .bg-white { background-color: var(--card); }
+/* A white band across the page is a ground, not a card. */
+html.site main :is(section, .scroll-mt-28).bg-white { background-color: var(--white); }
+html.site main :is(.bg-brand-bg, .bg-gray-50) { background-color: var(--paper); }
+html.site main .bg-brand-primaryLight { background-color: var(--mist); }
+/* Dark mode's own Tailwind greys are blue: on the website they join the greens. */
+html.site.dark main :is([class*="dark:bg-dark-bgTertiary"], [class*="dark:bg-gray-"], [class~="dark:bg-dark-card"]):not(.bg-white, .bg-brand-bg, .bg-gray-50, .phone *, .app-mock *) { background-color: var(--mist); }
+html.site.dark main :is([class*="dark:border-dark-border"], [class*="dark:border-gray-"], .border-gray-100, .border-gray-200, .border-gray-300):not(.phone *, .app-mock *, .border-brand-primary, input, select, textarea) { border-color: var(--line); }
+html.site main .bg-brand-primary { background-color: var(--pine); }
+html.site main [class~="hover:bg-brand-primaryDark"]:hover { background-color: var(--pine-dark); }
+html.site main [class*="bg-gradient"]:is([class*="from-brand-primaryLight"], [class*="from-green-50"], [class*="from-teal-50"], [class*="from-brand-bg"]) { background-image: none; background-color: var(--mist); }
+html.site:not(.dark) main [class*="bg-gradient"][class*="from-amber-50"] { background-image: none; background-color: #FBF1DA; }
+html.site main [class*="bg-gradient"]:is([class~="from-brand-primary"], [class*="from-teal-"], [class*="from-green-6"]):not(.site-foot *, .phone *, .app-mock *) { background-image: none; background-color: var(--pine); }
+html.site main [class*="bg-gradient"][class~="from-brand-text"] { background-image: none; background-color: #12332B; }
+html.site main section.bg-brand-text { background-color: #12332B; }
+html.site main .text-brand-primary { color: var(--link); }
+html.site main .text-brand-text { color: var(--ink); }
+html.site main .text-brand-textLight { color: var(--ink-soft); }
+/* Grey words are the same two inks as the rest of the page. */
+html.site main :is(.text-gray-400, .text-gray-500, .text-gray-600):not(svg, .app-mock *, .phone *, .bg-brand-text *) { color: var(--ink-soft); }
+html.site main :is(.text-gray-700, .text-gray-800, .text-gray-900):not(svg, .app-mock *, .phone *) { color: var(--ink); }
+/* Labels inside dark sections turn light; light cards inside them turn them back. */
+html.site main section:is([class~="from-brand-primary"], [class~="from-brand-text"], .bg-brand-primary, .bg-brand-text) { --link: var(--mint); }
+html.site:not(.dark) main section:is([class~="from-brand-primary"], [class~="from-brand-text"], .bg-brand-primary, .bg-brand-text) .bg-white { --link: var(--pine); }
+
+/* ---------- Type ---------- */
+html.site main :is(h1, h2, h3, h4) { letter-spacing: -.012em; text-wrap: balance; }
+html.site main :is(h1, h2, h3, h4):is(.font-bold, .font-serif, .font-semibold) { font-weight: 600; }
+html.site main section h2:is(.text-3xl, .text-4xl, .text-5xl) { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.16; }
+html.site main .text-sm { font-size: .95rem; line-height: 1.55; }
+html.site main .text-xs { font-size: .875rem; line-height: 1.45; }
+html.site main .uppercase[class*="tracking-"] { letter-spacing: .02em; text-transform: none; }
+html.site main .italic { font-style: normal; }
+/* Small labels above headings: words, not badges. */
+html.site main section :is(span.inline-block, span.inline-flex, div.inline-flex).rounded-full:is(.px-4, .px-5):is(.py-1, .py-1\.5, .py-2):not(a *, button *) { padding: 0; border: 0; background: none; color: var(--link); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+html.site main section :is(span.inline-block, span.inline-flex, div.inline-flex).rounded-full:is(.px-4, .px-5):is(.py-1, .py-1\.5, .py-2):not(a *, button *) > svg:first-child { display: none; }
+
+/* ---------- Page width and rhythm ---------- */
+html.site main section:is(.px-4, .px-6) { padding-inline: 20px; }
+html.site main section:is(.py-16, .py-20, .py-24) { padding-block: var(--gap-section); }
+html.site main section > :is(.max-w-7xl, .max-w-6xl, .max-w-5xl) { max-width: 1240px; }
+html.site main section > :is(.max-w-7xl, .max-w-6xl, .max-w-5xl) > .text-center:is(.mb-8, .mb-10, .mb-12, .mb-16) { margin-bottom: var(--gap-head); text-align: left; }
+html.site main section > :is(.max-w-7xl, .max-w-6xl, .max-w-5xl) > .text-center:is(.mb-8, .mb-10, .mb-12, .mb-16) > .mx-auto { margin-inline: 0; }
+html.site main section > :is(.max-w-7xl, .max-w-6xl, .max-w-5xl) > .text-center:is(.mb-8, .mb-10, .mb-12, .mb-16) .justify-center { justify-content: flex-start; }
+html.site main section > :is(.max-w-4xl, .max-w-3xl).text-center:not(:has(form, input)) { max-width: 1240px; text-align: left; }
+html.site main section > :is(.max-w-4xl, .max-w-3xl).text-center:not(:has(form, input)) :is(p, h2, .mx-auto) { margin-inline: 0; }
+html.site main section > :is(.max-w-4xl, .max-w-3xl).text-center:not(:has(form, input)) p { max-width: 40em; }
+html.site main section > :is(.max-w-4xl, .max-w-3xl).text-center:not(:has(form, input)) .justify-center { justify-content: flex-start; }
+
+/* Room between cards, inside them, and between the lines of a list. */
+html.site main section .grid:is(.gap-4, .gap-5, .gap-6):not(form *, .app-mock *, .phone *) { gap: var(--gap-card); }
+html.site main section .grid:is(.gap-8, .gap-10):not(form *, .app-mock *, .phone *) { gap: clamp(24px, 2.6vw, 38px); }
+html.site main section :is(.rounded-xl, .rounded-2xl, .rounded-3xl):is(.p-5, .p-6, .p-7):not(.app-mock *, .phone *, :has(> [class*="-mx-"])),
+html.site main section :is(.rounded-xl, .rounded-2xl, .rounded-3xl) > :is(.p-5, .p-6):not(.app-mock *, .phone *, :has(> [class*="-mx-"])) { padding: var(--in-card); }
+html.site main section :is(.rounded-2xl, .rounded-3xl) > .p-6 > :is(.mb-2, .mb-3, .mb-4, .mb-5) { margin-bottom: 20px; }
+html.site main section ul:is(.space-y-1, .space-y-2, .space-y-2\.5, .space-y-3):not(.app-mock *, .phone *) > li + li { margin-top: 14px; }
+
+/* Icon tiles: the icon on its own, without a tinted box. */
+html.site main section :is(div, span):is([class*="w-12"], [class*="w-14"], [class*="w-16"], [class*="w-20"]):is(.rounded-xl, .rounded-2xl, .rounded-full, .rounded-lg):has(> svg:only-child):not(a *, button *, .phone *, .app-mock *, .bg-white) { justify-content: flex-start; width: auto; height: auto; padding: 0; margin-inline: 0; background: none !important; color: var(--link); }
+html.site main section :is(div, span):is([class*="w-12"], [class*="w-14"], [class*="w-16"], [class*="w-20"]):is(.rounded-xl, .rounded-2xl, .rounded-full, .rounded-lg):has(> svg:only-child):not(a *, button *, .phone *, .app-mock *, .bg-white) > svg { width: 28px; height: 28px; stroke-width: 1.7; color: inherit; }
+html.site main section .text-center:has(> [class*="w-1"] > svg:only-child) { text-align: left; }
+
+/* Closing bands */
+html.site main section:is([class~="from-brand-primary"], .bg-brand-primary, .bg-brand-text):not(:has(.grid)) { padding-block: clamp(60px, 7vw, 104px); background: var(--pine); }
+html.site main section:is([class~="from-brand-primary"], .bg-brand-primary, .bg-brand-text):not(:has(.grid)) > div { max-width: 1240px; text-align: left; }
+html.site main section:is([class~="from-brand-primary"], .bg-brand-primary, .bg-brand-text):not(:has(.grid)) p { max-width: 40em; margin-inline: 0; }
+html.site main section:is([class~="from-brand-primary"], .bg-brand-primary, .bg-brand-text):not(:has(.grid)) .justify-center { justify-content: flex-start; }
+html.site main section:is([class~="from-brand-primary"], .bg-brand-primary, .bg-brand-text) :is([class*="text-white/"], [class*="text-gray-"]):not(.app-mock *, .phone *) { color: #F0F7F4; }
+html.site main section:is([class~="from-brand-primary"], .bg-brand-primary, .bg-brand-text):not(:has(.grid)) :is(a, button).bg-brand-accent { background: #fff; color: #14352C; }
+
+/* ---------- Buttons and fields ---------- */
+html.site main :is(a, button):is(.px-5, .px-6, .px-8, .px-10):is(.py-2\.5, .py-3, .py-3\.5, .py-4, .py-5) { min-height: 50px; padding: 10px 22px; border-radius: var(--r); font-size: 1rem; font-weight: 600; }
+html.site main section :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea):not(.sr-only) { font-size: 1.0625rem; }
+html.site main section :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea):focus-visible { outline: 2px solid var(--leaf); outline-offset: 0; box-shadow: none; }
+
+/* Switches and tabs start where the heading starts. */
+html.site main section > :is(.max-w-7xl, .max-w-6xl, .max-w-5xl) > .flex.justify-center { justify-content: flex-start; }
+html.site main section .rounded-full:is(.p-1, .p-1\.5, .p-2):has(> button + button) { border-radius: var(--r); }
+html.site main section .rounded-full:is(.p-1, .p-1\.5, .p-2) > button { border-radius: 6px; }
+/* Amber words on white need a darker amber to be read. */
+html.site:not(.dark) main :is(.text-brand-accent, .text-amber-500, .text-amber-600, .text-yellow-600):not(svg, svg *, .phone *, .app-mock *) { color: #8A5A0B; }
+html.site:not(.dark) main section:is([class~="from-brand-text"], [class~="from-brand-primary"], .bg-brand-text, .bg-brand-primary) .text-brand-accent:not(.bg-white *) { color: var(--gold); }
+
+/* The label on the edge of a price card */
+html.site main section .absolute.-top-3 > span.inline-flex.rounded-full.text-sm.font-semibold { padding: 6px 14px; border: 0; border-radius: 6px; background: var(--gold); color: #1A2F35; font-size: .94rem; line-height: 1.3; box-shadow: none; white-space: nowrap; }
+html.site main .absolute.-top-3 { z-index: 1; }
+
+/* The play mark on videos: small, white in both modes, in the corner, so it never lies on a face or on words. */
+html.site main .play-mark.bg-white { flex: none; border-radius: 50%; background: #fff; color: #1F6B55; box-shadow: 0 2px 10px rgba(10, 30, 25, .35); }
+html.site main .play-mark > svg { color: #1F6B55; fill: #1F6B55; }
+
+/* App screens inside drawn phones are pictures of the app: they keep the app's own colours in both modes. */
+html.site :is(.app-mock, .phone) { --card: #FFFFFF; --white: #FFFFFF; --paper: #F9FAFB; --mist: #E8F5F0; --ink: #1A2F35; --ink-soft: #5F7A7D; --line: #E5E7EB; --link: #2D8B6F; --pine: #2D8B6F; }
+
+/* What fades in by script must not be faded a second time by the browser: that is seen as a blink. */
+html.site main [style*="opacity"].transition-all { transition-property: color, background-color, border-color, box-shadow; }
+
+/* Words on a photo stand on a dark fade. */
+html.site main .photo-shade { background: linear-gradient(to top, rgba(10, 30, 25, .82), rgba(10, 30, 25, .38) 34%, transparent 62%); }
+
+/* Dark mode: words and icons in a page's own colour turn to the light green, and white buttons stay white. */
+html.site.dark main .health-page :is([style^="color:"], [style*="; color:"]) { color: var(--mint) !important; }
+html.site.dark main :is(a, button).bg-white.text-brand-primary { background-color: #F0F5F2; color: #14352C; }
+
+/* Words that were too pale, or too bright, for what is behind them. */
+html.site main [class*="text-white/"]:not(.app-mock *, .phone *) { color: rgba(255, 255, 255, .94); }
+html.site main :is(.bg-brand-primary, [class~="from-brand-primary"]) [class*="bg-white/"]:not(.bg-white, .app-mock *, .phone *) { background-color: rgba(8, 30, 24, .2); }
+html.site main :is(.bg-brand-secondary, .bg-brand-accent, .bg-amber-500):not(.app-mock *, .phone *) { color: #1A2F35; }
+html.site main .bg-emerald-600:not(.app-mock *, .phone *) { background-color: var(--pine); }
+html.site:not(.dark) main :is(.text-red-500, .text-red-600):not(.app-mock *, .phone *) { color: #B42318; }
+html.site.dark main .text-red-500:not(.app-mock *, .phone *) { color: #F8A79B; }
+html.site.dark main .bg-red-100:is(.text-red-500, :has(.text-red-500)), html.site.dark main .bg-red-100 .text-red-500 { color: #B42318; }
+html.site:not(.dark) main :is(.text-amber-700, .text-amber-800, [class*="text-amber-800/"]) { color: #7C3A0B; }
+html.site:not(.dark) main .bg-white .text-brand-secondary:not(svg, svg *) { color: #8A5A0B; }
+html.site main section:is([class~="from-brand-text"], [class~="from-brand-primary"], .bg-brand-text, .bg-brand-primary) .text-brand-accent.text-xs:not(.bg-white *) { color: #FFEFCB; }
+html.site main .program-page :is(.bg-brand-primary, [class~="from-brand-primary"]) .text-brand-secondary.font-bold:not(.bg-white *) { color: #FBE0A6; }
+
+/* Every text field looks the same: a clear box, on any ground. */
+html.site main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"]), select, textarea):not(.sr-only, .app-mock *, .phone *, .wk-page *, .welly *, footer *, .border-red-500) { background-color: var(--field); border: 1px solid var(--field-line); color: var(--ink); }
+html.site main :is(input, textarea):not(.app-mock *, .phone *, .wk-page *, footer *)::placeholder { color: var(--ink-soft); opacity: .85; }
+/* The phone number and its country stand as tall as the fields around them. */
+html.site main form :is(select, input[type="tel"]).border.border-gray-300:not(.wk-page *, .border-red-500) { min-height: 52px; border-color: var(--field-line) !important; }
+html.site main input:is([type="radio"], [type="checkbox"]) { accent-color: var(--pine); }
+html.site.dark main input:is([type="radio"], [type="checkbox"]) { accent-color: var(--mint); }

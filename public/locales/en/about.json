@@ -1,0 +1,35 @@
+{
+    "title": "About Us",
+    "subtitle": "Two decades of transforming lives through natural wellness",
+    "sections": {
+        "origins": {
+            "title": "Our Origins",
+            "content": "Founded over two decades ago, Lifeline Wellness Institute began with a simple vision: to help people reclaim their health through the timeless wisdom of nature."
+        },
+        "philosophy": {
+            "title": "Our Philosophy",
+            "content": "We believe that true wellness comes from understanding and working with your body's natural processes, not against them."
+        },
+        "impact": {
+            "title": "Our Impact",
+            "content": "Thousands of lives transformed through our evidence-based, compassionate approach to wellness."
+        },
+        "digitisation": {
+            "title": "Digital Transformation",
+            "content": "Bringing our proven methods to you wherever you are, through our innovative digital platform."
+        }
+    },
+    "facilities": {
+        "title": "Our Facilities",
+        "subtitle": "World-class wellness centers designed for your transformation"
+    },
+    "carePartners": {
+        "title": "Care Partners",
+        "subtitle": "Join our network of wellness advocates",
+        "cta": "Become a Care Partner"
+    },
+    "lawsOfNature": {
+        "title": "Laws of Nature",
+        "subtitle": "Timeless principles for optimal wellness"
+    }
+}

@@ -1,0 +1,9 @@
+/* The placeholder for blog articles without a cover, identical to the server-rendered blog pages
+   (public/styles/blog-article.css; a test keeps the two blocks in step). */
+/* cover placeholder */
+.lb-cover--placeholder{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;aspect-ratio:5/3;padding:16px;background:#D6EAE1 linear-gradient(135deg,#E8F5F0 0%,#D6EAE1 100%);color:#1F6B55;text-align:center}
+.lb-cover--placeholder .lb-cover-mark{flex:none;width:36px;height:36px;fill:currentColor;opacity:.35}
+.lb-cover--placeholder .lb-cover-label{display:block;max-width:20ch;margin:0;font:600 18px/1.3 'Playfair Display',serif;letter-spacing:normal;text-transform:none;color:#1F6B55}
+html.dark .lb-cover--placeholder{background:#1F3D35 linear-gradient(135deg,#1F3D35 0%,#16302A 100%);color:#A8D5C7}
+html.dark .lb-cover--placeholder .lb-cover-label{color:#A8D5C7}
+/* end cover placeholder */

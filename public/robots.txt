@@ -1,0 +1,20 @@
+# Robots.txt for Lifeline Wellness Institute
+# https://www.atlifeline.org
+#
+# One group for every crawler. Search engines and AI assistants (search and training) are all
+# welcome on public pages. A crawler follows only its most specific group, so any bot-specific
+# group added later must repeat every Disallow below.
+
+User-agent: *
+Allow: /api/blog/articles
+Disallow: /admin
+Disallow: /pos
+Disallow: /account
+Disallow: /api/
+Disallow: /forms/
+Disallow: /book/confirm/
+Disallow: /book/reschedule/
+Disallow: /book/cancel/
+
+Sitemap: https://www.atlifeline.org/sitemap.xml
+Sitemap: https://www.atlifeline.org/blog-sitemap.xml

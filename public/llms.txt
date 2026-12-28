@@ -1,0 +1,49 @@
+# Lifeline Wellness Institute
+
+> A natural wellness center in Knoxville, Illinois, founded in 2002. It runs whole-food, plant-based wellness programs that people follow at home or during a residential stay. The programs are educational and do not replace medical care.
+
+## Programs
+| Program | Format | Duration | Price |
+|---|---|---|---|
+| [Know Your Health (KYH)](https://www.atlifeline.org/programs/kyh) | Assessment session with a Care Partner | 60-75 minutes | $250 |
+| [Detox Your Health (DYH)](https://www.atlifeline.org/programs/dyh) | At home (digital program) | 1 week | $600 |
+| [Transform Your Health (TYH)](https://www.atlifeline.org/programs/tyh) | At home (digital program) | 14 days | $975 |
+| [Sustain Your Health (SYH)](https://www.atlifeline.org/programs/syh) | At home (digital program) | 12 weeks | $149 |
+| [Life Transformation Program](https://www.atlifeline.org/programs/tyh-residential) | Residential stay in Knoxville, Illinois | 14 days | $3,450 |
+| [4-Day Boost](https://www.atlifeline.org/programs/4-day-boost) | Residential stay in Knoxville, Illinois | 4 days (Friday to Monday) | $995 |
+| [Cancer Wellness Package](https://www.atlifeline.org/programs/cancer-wellness) | Residential stay in Knoxville, Illinois | 14 days | $4,050 |
+| [Life Refresh Program](https://www.atlifeline.org/programs/life-refresh) | Residential stay in Knoxville, Illinois | 7 days | $1,929 |
+
+- [All programs](https://www.atlifeline.org/programs)
+
+## Health topics
+- [Digestive & Gut Health](https://www.atlifeline.org/health/digestive-gut-health): Acidity and heartburn, IBS, bloating, constipation, food sensitivities
+- [Metabolic & Heart Health](https://www.atlifeline.org/health/metabolic-heart-health): Diabetes, prediabetes, high blood pressure, high cholesterol, obesity, metabolic syndrome
+- [Hormonal & Reproductive Health](https://www.atlifeline.org/health/hormonal-reproductive): PCOS/PCOD, irregular periods, fertility concerns, menopause, hormonal imbalance
+- [Emotional Well-Being](https://www.atlifeline.org/health/emotional-wellbeing): Stress, anxiety, burnout, low mood, sleep issues
+- [Liver, Kidney & Detox](https://www.atlifeline.org/health/liver-kidney-detox): Fatty liver, sluggish metabolism, brain fog, skin issues
+- [Cancer Care & Recovery](https://www.atlifeline.org/health/cancer-care): Lifestyle support in treatment, recovery or prevention, alongside medical care
+
+## More pages
+- [How It Works](https://www.atlifeline.org/how-it-works): the four steps, from first assessment to lasting habits
+- [Health Assessments](https://www.atlifeline.org/assessments): the four pillars, Self Care, Joy Care, Haemo Care and Fit Care
+- [The 12 Laws of Wellness](https://www.atlifeline.org/laws-of-nature): the principles behind every program
+- [Workshops](https://www.atlifeline.org/workshops): live and past wellness workshops
+- [Blog](https://www.atlifeline.org/blog): articles on food, sleep, movement and natural health
+- [Lifeline Wellness App](https://www.atlifeline.org/app): daily guidance and tracking, on iOS and Android
+- [Store](https://www.atlifeline.org/store): wellness products
+- [Pricing](https://www.atlifeline.org/pricing)
+- [Testimonials](https://www.atlifeline.org/testimonials)
+- [Our Facilities](https://www.atlifeline.org/facilities): the Knoxville campus
+- [Become a Care Partner](https://www.atlifeline.org/care-partners): for practitioners who want to deliver the programs
+- [About Us](https://www.atlifeline.org/about)
+
+## Contact
+- Phone: +1-309-289-2150
+- Email: cs@atlifeline.org
+- Address: 407 N Hebard St, Knoxville, IL 61448, United States
+- Hours: Monday to Friday, 9 AM to 5 PM Central Time
+- Contact page: https://www.atlifeline.org/contact
+
+## Full reference
+- [llms-full.txt](https://www.atlifeline.org/llms-full.txt)

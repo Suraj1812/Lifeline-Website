@@ -1,0 +1,109 @@
+{
+    "title": "Our Programs",
+    "subtitle": "Transformative wellness experiences designed for lasting change",
+    "tabs": {
+        "residential": "Residential Programs",
+        "digital": "At Home Programs"
+    },
+    "kyh": {
+        "name": "Know Your Health",
+        "shortName": "KYH",
+        "tagline": "A clear snapshot of your health.",
+        "cta": "Book KYH",
+        "features": [
+            "Full-Circle Care Assessments at a Camp",
+            "Self Care | Joy Care | Haemo Care | Fit Care",
+            "Instant baseline wellness report",
+            "One-on-one consultation",
+            "Personalized plan delivered in-app"
+        ],
+        "outcomes": [
+            "Early imbalance detection",
+            "Wellness Balance Score",
+            "Clear targets and next steps"
+        ]
+    },
+    "tyh": {
+        "name": "Transform Your Health",
+        "shortName": "TYH at home",
+        "tagline": "Focused action. Real momentum.",
+        "cta": "Begin Transformation",
+        "features": [
+            "Pre & post wellness assessments",
+            "Daily guided rituals",
+            "Personalized wellness kit",
+            "Daily Care Partner support",
+            "Full Lifeline App access + webinars"
+        ],
+        "outcomes": [
+            "Relief from lifestyle-related imbalances",
+            "Clear understanding of root causes",
+            "Visible shifts in mind, body, and habits"
+        ]
+    },
+    "syh": {
+        "name": "Sustain Your Health",
+        "shortName": "SYH",
+        "tagline": "Habits that last.",
+        "cta": "Enroll in SYH",
+        "features": [
+            "12 weekly lifestyle themes",
+            "Daily gamified actions",
+            "Weekly masterclasses",
+            "Cue cards & community challenges",
+            "Progress tracking & reassessments"
+        ],
+        "outcomes": [
+            "Long-term energy and balance",
+            "Consistent habits",
+            "Measurable progress dashboards"
+        ]
+    },
+    "dyh": {
+        "name": "Detox Your Health",
+        "shortName": "DYH",
+        "tagline": "A safe, seasonal reset.",
+        "cta": "Start Your Detox",
+        "features": [
+            "Expert-designed liver, gut & gallbladder detox",
+            "Personalized wellness kit",
+            "Daily cleansing rituals",
+            "Care Partner + AI support",
+            "Post-detox integration plan"
+        ],
+        "outcomes": [
+            "Deeper energy",
+            "Clearer digestion",
+            "Seasonal restoration"
+        ]
+    },
+    "faqs": {
+        "title": "Frequently Asked Questions",
+        "items": {
+            "0": {
+                "question": "Who is this program for?",
+                "answer": "This program is ideal for anyone seeking to prevent disease, overcome health challenges (like blood pressure, diabetes, arthritis, acidity, insomnia, thyroid, etc.) or adopt a healthier lifestyle. It's suitable for self-caring individuals who want to take control of their well-being."
+            },
+            "1": {
+                "question": "What can I expect during the program?",
+                "answer": "Expect a daily routine filled with educational content, guided activities, and app-based reminders. Local expert support is available for assessments and additional guidance. Your Care Partner will check in regularly to support your journey."
+            },
+            "2": {
+                "question": "How do I prepare for the program?",
+                "answer": "Register on the Lifeline Wellness App, complete initial health assessments, and follow preparation guidelines provided in your welcome kit. Your Care Partner will guide you through every step."
+            },
+            "3": {
+                "question": "Is this a treatment program?",
+                "answer": "No, this is an educational and lifestyle transformation program focused on prevention and holistic wellness. It supports natural healing through lifestyle change but does not replace medical treatment for diagnosed conditions."
+            },
+            "4": {
+                "question": "How much does Know Your Health (KYH) cost?",
+                "answer": "$250 for a comprehensive assessment + personalized report. Your data is secure in the Lifeline App, visible only to you and your chosen Care Partner."
+            },
+            "5": {
+                "question": "Is my data private?",
+                "answer": "Yes. Your results are secure in the Lifeline App, visible only to you and your chosen Care Partner. We take data privacy very seriously."
+            }
+        }
+    }
+}

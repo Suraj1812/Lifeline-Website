@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifeline Wellness</title>
+  <meta name="description" content="Open this post in the Lifeline Wellness app">
+  <meta property="og:title" content="Lifeline Wellness Community">
+  <meta property="og:description" content="Found this gem on Lifeline Wellness. Sometimes the right words find you at the right time.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://atlifeline.org/post/">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #f0f9ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a1a2e;
+    }
+    .container {
+      text-align: center;
+      padding: 2rem;
+      max-width: 400px;
+    }
+    .logo {
+      width: 200px;
+      height: auto;
+      margin: 0 auto 1.5rem;
+    }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #16a34a;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      font-size: 0.95rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    .fallback {
+      display: none;
+      margin-top: 1.5rem;
+    }
+    .fallback.show { display: block; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #15803d; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="/logo-dark.png" alt="Lifeline Wellness Institute" class="logo">
+    <div class="spinner" id="spinner"></div>
+    <h1 id="heading">Opening in Lifeline...</h1>
+    <p id="subtitle">Redirecting you to the app</p>
+    <div class="fallback" id="fallback">
+      <p style="margin-bottom: 1rem;">Don't have the app yet?</p>
+      <a id="store-link" href="#" class="btn">Download Lifeline</a>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      var isAndroid = /Android/.test(navigator.userAgent);
+      var iosStore = 'https://apps.apple.com/in/app/lifeline-wellness/id6741750886';
+      var androidStore = 'https://play.google.com/store/apps/details?id=com.wellm.lifeline';
+      var storeUrl = isIOS ? iosStore : androidStore;
+
+      document.getElementById('store-link').href = storeUrl;
+
+      // Android: use intent URL to force app open from Chrome Custom Tabs / in-app browsers
+      if (isAndroid) {
+        var intentUrl = 'intent://atlifeline.org' + window.location.pathname
+          + '#Intent;scheme=https;package=com.wellm.lifeline;S.browser_fallback_url='
+          + encodeURIComponent(androidStore) + ';end';
+        window.location.href = intentUrl;
+      }
+
+      // After 1.5s show the fallback download button
+      setTimeout(function() {
+        document.getElementById('spinner').style.display = 'none';
+        document.getElementById('heading').textContent = 'Lifeline Wellness';
+        document.getElementById('subtitle').textContent = 'View this post in the app';
+        document.getElementById('fallback').classList.add('show');
+      }, 1500);
+
+      // After 3s auto-redirect to the store (only fires if still on this page)
+      setTimeout(function() {
+        window.location.href = storeUrl;
+      }, 3000);
+    })();
+  </script>
+</body>
+</html>

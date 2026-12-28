@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lifeline Wellness Institute — HIPAA Security Awareness Training</title>
+<meta name="description" content="Lifeline Wellness Institute workforce HIPAA security awareness training." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🛡️</text></svg>" />
+<style>
+  :root {
+    --bg: #f4f6f5; --surface: #ffffff; --ink: #1d2b2a; --muted: #5e716f; --line: #e2e8e6;
+    --teal: #0f6b5f; --teal-dark: #0a4a42; --teal-soft: #e6f1ef; --gold: #b9892f; --gold-ink: #8a6417;
+    --danger: #b3261e; --ok: #2e7d52; --radius: 16px;
+    --shadow: 0 1px 2px rgba(16,40,38,.06), 0 10px 34px rgba(16,40,38,.09);
+    --maxw: 760px; font-synthesis: none;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  /* Keeps a focused control clear of the sticky header. Set on the content, not as scroll-padding on html,
+     because scroll-padding also makes the page jump when a control inside the sticky header takes focus. */
+  #app a, #app button, #app input, #app select, #app [tabindex] { scroll-margin-top: 112px; }
+  [hidden] { display: none !important; }
+  body {
+    background: radial-gradient(1200px 400px at 50% -120px, #ffffff 0%, var(--bg) 60%), var(--bg);
+    background-repeat: no-repeat;   /* short screens (resume card, error card) would otherwise repeat the glow below the footer */
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 8px 20px 80px; }
+  header.topbar {
+    position: sticky; top: 0; z-index: 20; background: rgba(244,246,245,.82);
+    backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--line);
+  }
+  .stagingbanner { background: var(--teal-dark); color: #fff; text-align: center; font-size: 13px; font-weight: 700; padding: 6px 12px; }
+  .topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 11px 20px; display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+  .pbarwrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 10px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand img.logo { height: 34px; width: auto; display: block; }
+  .brand .subt { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; border-left: 1px solid var(--line); padding-left: 12px; white-space: nowrap; }
+  .topright { display:flex; align-items:center; gap:10px; }
+  .langtoggle { display:inline-flex; border:1px solid var(--line); border-radius: 999px; overflow:hidden; background:#fff; }
+  .langtoggle button { appearance:none; border:none; background:transparent; cursor:pointer; font:inherit; font-size:12px; font-weight:700; padding:5px 11px; color:var(--muted); }
+  .langtoggle button.active { background: var(--teal); color:#fff; }
+  .langtoggle button:focus-visible { outline: 2px solid #0a4a42; outline-offset: -2px; }
+  .langtoggle button:disabled { cursor: not-allowed; opacity: .6; }
+  @media (pointer:coarse){ .langtoggle button { min-height: 36px; padding: 8px 14px; } }
+  .pill { font-size: 11px; font-weight: 700; color: var(--teal-dark); background: var(--teal-soft); border:1px solid #cfe5e0; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+  @media (max-width:560px){ .brand .subt, .pill { display:none; } }
+  .progresswrap { height: 4px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .progressbar { height: 100%; width: 0%; background: linear-gradient(90deg,var(--teal),var(--gold)); transition: width .35s ease; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px; margin-top: 22px; overflow-wrap: anywhere; }
+  .welcome-logo { display:block; height: 52px; width:auto; margin: 4px auto 18px; }
+  h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 6px; }
+  h1[tabindex="-1"]:focus { outline: none; }
+  #app p[tabindex="-1"]:focus { outline: 2px solid #0a4a42; outline-offset: 2px; }   /* a message that receives focus: palette green, not the browser's blue */
+  h2 { font-size: 20px; letter-spacing: -.01em; margin: 0 0 4px; }
+  h3 { font-size: 13.5px; margin: 22px 0 8px; color: var(--teal-dark); text-transform: uppercase; letter-spacing: .07em; }
+  p { margin: 0 0 14px; }
+  .lead { color: var(--muted); font-size: 16px; }
+  ul.clean { margin: 0 0 14px; padding-left: 4px; list-style: none; }
+  ul.clean li { margin: 9px 0; padding-left: 26px; position: relative; }
+  ul.clean li::before { content: ""; position:absolute; left: 4px; top: 10px; width: 7px; height: 7px; border-radius: 2px; background: var(--teal); transform: rotate(45deg); }
+  /* stage indicator */
+  .stages { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin: 16px 0 0; padding: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .stages li { display: flex; align-items: center; gap: 7px; }
+  .stages .sn { width: 20px; height: 20px; border-radius: 999px; border: 1.5px solid #94a5a2; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; line-height: 1; }
+  .stages li.done .sn { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .stages li.now { color: var(--ink); }
+  .stages li.now .sn { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
+  .stages .sof { display: none; }
+  .stages + .card { margin-top: 14px; }
+  @media (max-width:480px){
+    .stages { justify-content: flex-start; }
+    .stages li:not(.now), .stages li.now .sn { display: none; }
+    .stages .sof { display: inline; }
+  }
+  /* welcome */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 6px 14px; font-size: 13px; margin: 18px 0 8px; }
+  .facts span { position: relative; padding-left: 16px; }
+  .facts span::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 2px; background: var(--gold); transform: rotate(45deg); }
+  .field { display:block; margin: 16px 0; }
+  .field label { display:block; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+  input[type=text], input[type=email], select { width: 100%; padding: 12px 14px; border: 1px solid #7d8c89; border-radius: 11px; font-family: inherit; font-size: 16px; background: #fbfcfc; color: var(--ink); }
+  input:focus, select:focus { border-color: var(--teal); }
+  input:focus-visible, select:focus-visible, .btn:focus-visible { outline: 2px solid #0a4a42; outline-offset: 2px; }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); }
+  .ferr { color: var(--danger); font-size: 13px; font-weight: 600; margin: 6px 0 0; }
+  .ferr:empty { display: none; }
+  .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .linkbtn { appearance: none; background: none; border: none; margin: 0; padding: 4px 0; font: inherit; font-size: 14px; color: var(--teal-dark); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+  .linkbtn:focus-visible { outline: 2px solid #0a4a42; outline-offset: 2px; border-radius: 4px; }
+  .resend { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .resend .btn { margin-top: 2px; }
+  .resend .small { margin: 12px 0 0; }
+  .resume { border: 1px solid #cfe5e0; background: var(--teal-soft); border-radius: 12px; padding: 18px; margin-top: 20px; }
+  .resume-msg { font-size: 16px; margin: 0; }
+  .resume .btnrow { margin-top: 18px; }
+  .btn { appearance:none; border: none; cursor: pointer; font: inherit; font-weight: 650; padding: 13px 22px; border-radius: 12px; background: var(--teal); color: #fff; transition: transform .05s ease, background .15s ease; font-size: 15px; box-shadow: 0 1px 2px rgba(10,74,66,.25); }
+  .btn:hover { background: var(--teal-dark); }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary { background: #fff; color: var(--teal-dark); border: 1px solid var(--line); box-shadow:none; }
+  .btn.secondary:hover { background: var(--teal-soft); }
+  .btn.ghost { background: transparent; color: var(--muted); border:1px solid transparent; padding-left:0; box-shadow:none; }
+  .btn.danger { background: var(--danger); }
+  .btn.danger:hover { background: #8f1e18; }
+  .btn:disabled, .btn.secondary:disabled { opacity: 1; background: #dfe7e5; color: #4f6361; cursor: not-allowed; box-shadow: none; }
+  .btnrow { display:flex; gap: 12px; align-items:center; justify-content: space-between; margin-top: 26px; flex-wrap: wrap; }
+  .btnrow.mid { justify-content: center; }
+  .btnrow .left { display:flex; gap: 10px; }
+  .btnrow > .small { flex: 1 1 240px; }
+  .modtag { font-size: 12px; font-weight: 700; color: var(--gold-ink); letter-spacing: .08em; text-transform: uppercase; }
+  .callout { background: var(--teal-soft); border:1px solid #cfe5e0; border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
+  .callout b { color: var(--teal-dark); }
+  .callout.warn { background: #fdf3ec; border-color:#f0d8c4; }
+  .callout.warn b { color: #9a5a14; }
+  .callout p:last-child { margin-bottom: 0; }
+  /* worked-example components */
+  .example { border:1px solid var(--line); border-radius:13px; overflow:hidden; margin:16px 0; box-shadow: 0 1px 2px rgba(16,40,38,.04); }
+  .example .ex-label { font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; padding:9px 14px; background:#f1f5f4; color:var(--muted); border-bottom:1px solid var(--line); }
+  .email { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; }
+  .email .hdr { padding:10px 14px; background:#fbfcfc; border-bottom:1px solid var(--line); }
+  .email .hdr .row { display:flex; gap:8px; margin:2px 0; align-items:baseline; }
+  .email .hdr .k { color:var(--muted); min-width:62px; flex:0 0 auto; }
+  .email .bod { padding:13px 15px; white-space:pre-wrap; line-height:1.6; color:var(--ink); }
+  .email .bad { color:var(--danger); font-weight:700; }
+  .email .bad-domain { color:var(--danger); font-weight:700; text-decoration: underline wavy var(--danger); text-underline-offset: 3px; }
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+  .compare .col { border:1px solid var(--line); border-radius:13px; padding:14px 16px; min-width: 0; }
+  .compare .col.good { border-color:#bfe0d5; background:#f1f8f5; }
+  .compare .col.bad { border-color:#f0c9c4; background:#fcf2f0; }
+  .compare .col h4 { margin:0 0 9px; font-size:13px; display:flex; align-items:center; gap:6px; }
+  .compare .col.good h4 { color:var(--ok); }
+  .compare .col.bad h4 { color:var(--danger); }
+  .compare ul { margin:0; padding-left:18px; }
+  .compare li { margin:6px 0; font-size:13.5px; line-height:1.45; }
+  .compare code, .email code { background:rgba(0,0,0,.05); padding:1px 5px; border-radius:5px; font-size:.92em; }
+  @media (max-width:560px){ .compare { grid-template-columns:1fr; } }
+  .quiz { margin-top: 8px; }
+  .q { border:1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; background:#fcfdfd; }
+  .q .qtext { font-weight: 600; margin-bottom: 10px; }
+  .opt { display:flex; gap: 10px; align-items:flex-start; padding: 10px 12px; border:1px solid var(--line); border-radius: 10px; margin: 7px 0; cursor: pointer; background:#fff; transition: border-color .12s, background .12s; }
+  .opt:hover { border-color: var(--teal); }
+  .opt:focus-within { outline: 2px solid #0a4a42; outline-offset: 2px; }
+  .opt input { margin-top: 3px; }
+  .opt input, .checkrow input { width: 20px; height: 20px; accent-color: #0f6b5f; flex: 0 0 auto; }
+  .opt.correct { border-color: var(--ok); background:#eef7f1; }
+  .opt.wrong { border-color: var(--danger); background:#fcefee; }
+  .graded .opt { cursor: default; }
+  .graded .opt:hover { border-color: var(--line); }
+  .graded .opt.correct:hover { border-color: var(--ok); }
+  .graded .opt.wrong:hover { border-color: var(--danger); }
+  .otag { display: block; font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-top: 2px; }
+  .opt.correct .otag { color: var(--ok); }
+  .opt.wrong .otag { color: var(--danger); }
+  .feedback { font-size: 13px; margin-top: 8px; padding: 8px 10px; border-radius: 8px; display:none; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#eef7f1; color: var(--ok); }
+  .feedback.bad { background:#fcefee; color: var(--danger); }
+  .scorebig { font-size: 48px; font-weight: 800; letter-spacing: -.02em; }
+  .center { text-align:center; }
+  .stepdots { display:flex; gap:6px; flex-wrap:wrap; margin: 10px 0 0; }
+  .stepdots i { width:8px; height:8px; border-radius:999px; background:var(--line); display:inline-block; }
+  .stepdots i.done { background: var(--teal); }
+  .stepdots i.now { background: var(--gold); transform: scale(1.25); }
+  .ack { border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fcfdfd; margin:16px 0; font-size:14px; }
+  .ackmail { font-size: 14px; margin: 0 0 4px; }
+  .checkrow { display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:14px; }
+  .small { font-size: 12px; color: var(--muted); }
+  a { color: var(--teal-dark); }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin-top: 30px; line-height:1.7; padding: 0 20px 30px; }
+  /* recording + error */
+  .spinner { width: 38px; height: 38px; border-radius: 50%; border: 4px solid var(--teal-soft); border-top-color: var(--teal); margin: 8px auto 18px; animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1.rec { font-size: 19px; line-height: 1.45; letter-spacing: 0; font-weight: 650; margin: 0 auto 6px; max-width: 520px; }
+  .errcard { border-top: 4px solid var(--danger); }
+  .errcard .btnrow { justify-content: flex-end; }
+  /* certificate preview (the official certificate is the PDF) */
+  .certbox { border: 3px solid var(--teal); padding: 5px; background: #fff; margin: 20px 0 8px; text-align: center; }
+  .certbox-in { border: 1px solid var(--gold); padding: 24px 18px; }
+  .certbox img { height: 46px; width:auto; margin-bottom: 12px; }
+  .cert-eyebrow { font-size: 12px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  .cert-name { font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; margin: 8px 0 4px; }
+  .cert-track { font-size: 13px; color: var(--muted); margin: 0; }
+  .cert-meta { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px 16px; margin: 18px 0 0; }
+  .cert-meta dt { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .cert-meta dd { margin: 2px 0 0; font-weight: 600; font-size: 14px; }
+  .cert-meta .wide { grid-column: 1 / -1; }
+  .hint { margin-top: 12px; }
+  #emailActions:empty { display: none; }
+  #emailActions { margin: 0 0 6px; }
+  .print-note { display: none; }
+  @media (max-width:480px){
+    .card { padding: 20px; }
+    .btnrow { flex-direction: column-reverse; align-items: stretch; }
+    .btnrow .btn { width: 100%; }
+    .btnrow > .small { flex: 0 0 auto; }
+    .btnrow .left:empty { display: none; }
+    .btnrow .linkbtn { text-align: center; padding: 8px 0; }
+    .btn.ghost { padding-left: 22px; }
+    .scorebig { font-size: 42px; }
+  }
+  @media (prefers-reduced-motion:reduce){ * { transition: none !important; animation: none !important; } }
+  @media print {
+    header.topbar, footer, .btnrow, .noprint, .stages { display: none !important; }
+    body { background: #fff; } .card { box-shadow: none; border: none; }
+    .print-note { display: block; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="stagingbanner" id="stagingBanner" hidden></div>
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="logo" src="lifeline_logo.png" alt="Lifeline Wellness Institute" />
+      <span class="subt" id="subt"></span>
+    </div>
+    <div class="topright">
+      <span class="langtoggle" id="langGroup" role="group" aria-label="Language">
+        <button type="button" data-lang="en" id="langEn" aria-label="English" aria-pressed="false">EN</button>
+        <button type="button" data-lang="es" id="langEs" aria-label="Español" lang="es" aria-pressed="false">ES</button>
+      </span>
+      <span class="pill" id="pill"></span>
+    </div>
+  </div>
+  <div class="pbarwrap">
+    <div class="progresswrap"><div class="progressbar" id="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Training progress"></div></div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+<footer id="foot"></footer>
+
+<script>
+/* ============================================================
+   Lifeline HIPAA Workforce Training — bilingual (EN/ES).
+   Progress is kept in this browser. Completions are recorded by the
+   server, which grades the answers, draws the certificate PDF and
+   emails it to the trainee and the Security Officer.
+   ============================================================ */
+const TRAINING_VERSION = "v8";
+const API_URL = "/api/forms/hipaa-training";
+const STORAGE_KEY = "lwi_hipaa_training_v1";
+const LAUNCH_DATE = "2026-09-30";
+const IS_STAGING = /(^|\.)lifelineinstitute-staging\.|staging--|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const SO_EMAIL = "aditya@wellm.co";
+const ORG = "Lifeline Wellness Institute";
+
+/* Saved progress is per host, so the www host is sent to the apex before storage is read. */
+const REDIRECTING = location.hostname === 'www.atlifeline.org';
+if (REDIRECTING) location.replace('https://atlifeline.org' + location.pathname + location.search + location.hash);
+
+/* ---------- UI string table ---------- */
+const T = {
+  en: {
+    subt:"Security Awareness Training", pill:"HIPAA Compliant",
+    docTitle:"Lifeline Wellness Institute — HIPAA Security Awareness Training",
+    langGroup:"Language", progressLabel:"Training progress", stagesLabel:"Progress",
+    stageNames:["Your details","Training","Assessment","Certificate"],
+    stageOf:(i,n)=>`${i} of ${n}`,
+    months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+    dateFmt:(d,mo,y)=>`${mo} ${d}, ${y}`,
+    staging:"Staging test. Emails are not delivered.",
+    welcomeTitle:"HIPAA Security Awareness Training",
+    welcomeLead:"Lifeline Wellness Institute's workforce training on the HIPAA Security Rule.",
+    factMin:(n)=>`About ${n} min`, factModules:(m)=>`${m} short modules`,
+    factPass:"Pass mark 80%, retakes allowed", factCert:"Certificate by email and download",
+    nameLabel:"Your full name (as it should appear on the certificate)", namePh:"e.g. Jane Doe",
+    emailLabel:"Your email address (your certificate is sent here)", email2Label:"Confirm your email address",
+    roleLabel:"Your role",
+    errName:"Enter your full name.",
+    errNameLatin:"Please use Latin letters, A to Z. Accents are fine. The certificate cannot print other alphabets or emoji yet.",
+    errNameDots:"Put a space after each period in your name, for example “St. John”. Web addresses are not accepted.",
+    errEmail:"Enter a valid email address, like name@example.org.",
+    errEmailMatch:"The two email addresses don't match.",
+    errRole:"Choose your role.",
+    trackDefault:"Choose your role to see which training track you'll take.",
+    trackHandler:"<b>Extended track.</b> You'll complete the core modules <b>and</b> additional modules for people who work directly with client health data, then a combined assessment.",
+    trackCore:"<b>Core track.</b> You'll complete the core modules, then a short assessment.",
+    privacy:"Your progress is saved in this browser so you can pause and come back. When you finish, your completion is recorded and the certificate is emailed to you and to the Security Officer.",
+    begin:"Begin training →",
+    storageNote:"This browser can't save your progress. Keep this tab open until you finish.",
+    updatedNote:"The training was updated since you started. Your details are saved. Please go through the updated modules.",
+    resumeModule:(nm,i,n)=>`Welcome back, ${nm}. You're on module ${i} of ${n}.`,
+    resumeAssess:(nm)=>`Welcome back, ${nm}. You've finished the modules. The assessment is next.`,
+    resumePassed:(nm)=>`Welcome back, ${nm}. You passed. One step left: sign the acknowledgment to get your certificate.`,
+    resumeFailed:(nm)=>`Welcome back, ${nm}. You haven't passed the assessment yet. You can try again.`,
+    resumeContinue:"Continue", resumeNotMe:(nm)=>`Not ${nm}? Start a new training`,
+    resumeAsk:(nm)=>`Erase ${nm}'s progress on this device and start a new training?`,
+    resumeErase:"Erase and start new", cancel:"Cancel",
+    certIssued:(nm,date)=>`A certificate for ${nm} was issued on this device on ${date}.`,
+    showCert:"Show my certificate", someoneElse:"I'm someone else. Start a new training",
+    fixName:"The certificate can't print some characters in your name. Please retype it using Latin letters.",
+    fixKept:"Your assessment result is kept.",
+    fixSave:"Save and return to sign", roleRestart:"Changing your role restarts the training.",
+    resendToggle:"Already completed the training? Resend my certificate",
+    resendLabel:"Email you used for the training", resendBtn:"Send my certificate",
+    resendNote:(date)=>`Works for trainings completed on or after ${date}. Earlier completions were not saved and need to be retaken.`,
+    sending:"Sending…",
+    resendDone:(em)=>`If a completed training is on record for ${em}, we have emailed the latest certificate there. It can take a few minutes. Check your spam folder. Nothing after 10 minutes? Write to aditya@wellm.co.`,
+    resendBusy:"Too many requests from this network. Please wait 15 minutes and try again.",
+    netError:"We couldn't reach the server. Check your connection and try again.",
+    modTag:(i,n,m)=>`Module ${i} of ${n} · about ${m} min`,
+    back:"← Back", next:"Next module →", toAssessment:"Go to assessment →",
+    assessTag:"Final assessment", assessTitle:"Knowledge check",
+    assessLead:(n)=>`Answer all ${n} questions. You need <b>80%</b> to pass. You can retake it if needed.`,
+    answered:(a,t)=>`${a} of ${t} answered`, submit:"Submit assessment",
+    correct:"Correct. ", wrong:"Not quite. ",
+    tagCorrect:"Correct answer", tagYours:"Your answer",
+    passedTag:"Passed", passedLead:(s,t,nm)=>`${s} of ${t} correct. Nicely done, ${nm}.`,
+    oneLast:"One step left: read and sign the acknowledgment. Then we record your completion and email your certificate.",
+    continueAck:"Continue to acknowledgment →",
+    failTag:"Not passed yet", failLead:(s,t)=>`${s} of ${t} correct. You need 80%. Review your answers below, then try again.`,
+    yourAnswers:"Your answers",
+    reviewModules:"Review modules", retake:"Retake assessment",
+    ackTag:"Acknowledgment", ackTitle:"Sign your completion",
+    ackTrackHandler:"the core modules and the additional client-data modules", ackTrackCore:"the core modules",
+    ackStmt:(nm,role,track)=>`I, <b>${nm}</b>${role?` (${role})`:''}, confirm that I have completed the Lifeline Wellness Institute HIPAA Security Awareness Training — ${track} — and the assessment.`,
+    ackStmt2:"I understand my responsibilities for protecting client health information, the rules on passwords and unique identity, how to recognize and report phishing and security incidents, and the consequences of not following these rules.",
+    ackStmt3:"I understand that knowingly providing a false acknowledgment is itself a sanctionable violation.",
+    ackConfirm:"I confirm the statement above is true and I am the person named.",
+    ackEmail:(em)=>`Your certificate will be emailed to <b>${em}</b>.`, editDetails:"Edit details",
+    scoreRecorded:"Score recorded:", issue:"Issue my certificate →",
+    recording:"Recording your completion…",
+    recSlow:"Still working. We're creating your certificate and sending the emails. This can take up to a minute. Please keep this page open.",
+    errTitle:"Not recorded yet",
+    errOffline:"You're offline. Your progress is saved on this device. Reconnect and we'll try again.",
+    errRetry:"We couldn't record your completion yet. Nothing is lost. Your answers are saved on this device.",
+    errStill:(ref)=>`Still failing? Email aditya@wellm.co and include reference <b id="errRef">${ref}</b>.`,
+    errVersion:"This training was updated while you were working. Select Reload to open the new version. Your details are saved, but the modules and assessment start again.",
+    errRate:"Too many attempts from this network. Wait 15 minutes, then select Try again. Your progress is saved.",
+    errCap:"This email address has already received 3 certificates in the last 24 hours, so we can't issue another one today. Use Resend my certificate on the first screen, or write to aditya@wellm.co.",
+    errDetails:(ref)=>`We couldn't record your completion because some details were not accepted. Select Edit details to check your name and email. If it still fails, email aditya@wellm.co with reference <b id="errRef">${ref}</b>.`,
+    tryAgain:"Try again", reload:"Reload", capResend:"Resend my certificate",
+    certTag:"Completed", certTitle:"Training complete",
+    certBoth:(em)=>`Your completion is recorded. We sent the certificate to ${em} and to the Security Officer. It can take a few minutes. Check spam if you don't see it.`,
+    certTraineeOnly:(em)=>`Your completion is recorded. We sent the certificate to ${em}. It can take a few minutes. Check spam if you don't see it.`,
+    certOfficerOnly:(em)=>`Your completion is recorded and the Security Officer has your certificate. We couldn't email your copy to ${em}. Download it now.`,
+    certNoOfficer:(em)=>`Your completion is recorded and your copy was sent to ${em}. We couldn't notify the Security Officer by email. Please forward your certificate email to aditya@wellm.co.`,
+    certNone:"Your completion is recorded, but we couldn't send the emails. Download your certificate now and email it to aditya@wellm.co.",
+    retryEmail:"Try emailing again",
+    certNoPdf:(date)=>`Your certificate was issued on ${date}. This device no longer holds the PDF.`,
+    emailAgain:"Email it to me again",
+    pdfInEn:"Your PDF certificate is in English.", pdfInEs:"Your PDF certificate is in Spanish.",
+    certOfCompletion:"Certificate of Completion",
+    certTrackHandler:"Core + Client-Data Modules", certTrackCore:"Core Modules",
+    previewNote:"Preview. Your official certificate is the PDF.",
+    fScore:"Assessment score", fCompleted:"Completed", fValid:"Valid through", fVerify:"Verification ID", fVersion:"Training version",
+    dl:"Download PDF certificate", printCert:"Print certificate",
+    phoneHint:"On a phone, choose Save to Files or Print from the share menu. The same PDF is in your email.",
+    sharedHint:"On a shared computer? Select Train another person when you are done.",
+    printNote:"This page is a summary, not the certificate. Print the PDF file named HIPAA_Certificate_….pdf.",
+    again:"Train another person on this device",
+    againAsk:"You haven't downloaded your certificate and we couldn't email it. Download it before clearing this device.",
+    againDownload:"Download first", againClear:"Clear anyway",
+    footer:`Lifeline Wellness Institute · 407 N Hebard Street, Knoxville, IL<br/>Security & Privacy Officer: Aditya Sankhla (aditya@wellm.co)`
+  },
+  es: {
+    subt:"Capacitación en seguridad", pill:"Cumple con HIPAA",
+    docTitle:"Lifeline Wellness Institute — Capacitación en seguridad de HIPAA",
+    langGroup:"Idioma", progressLabel:"Progreso de la capacitación", stagesLabel:"Progreso",
+    stageNames:["Tus datos","Capacitación","Evaluación","Certificado"],
+    stageOf:(i,n)=>`${i} de ${n}`,
+    months:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+    dateFmt:(d,mo,y)=>`${d} de ${mo} de ${y}`,
+    staging:"Prueba de staging. Los correos no se entregan.",
+    welcomeTitle:"Capacitación en concientización sobre seguridad de HIPAA",
+    welcomeLead:"Capacitación del personal de Lifeline Wellness Institute sobre la Regla de Seguridad de HIPAA.",
+    factMin:(n)=>`Unos ${n} min`, factModules:(m)=>`${m} módulos cortos`,
+    factPass:"Nota mínima 80%, puedes repetirla", factCert:"Certificado por correo y descarga",
+    nameLabel:"Tu nombre completo (como debe aparecer en el certificado)", namePh:"ej. Juan Pérez",
+    emailLabel:"Tu correo electrónico (aquí se envía tu certificado)", email2Label:"Confirma tu correo electrónico",
+    roleLabel:"Tu función",
+    errName:"Escribe tu nombre completo.",
+    errNameLatin:"Usa letras latinas, de la A a la Z. Los acentos están bien. El certificado aún no puede imprimir otros alfabetos ni emojis.",
+    errNameDots:"Deja un espacio después de cada punto en tu nombre, por ejemplo «St. John». No se aceptan direcciones web.",
+    errEmail:"Escribe un correo válido, como nombre@ejemplo.org.",
+    errEmailMatch:"Los dos correos no coinciden.",
+    errRole:"Elige tu función.",
+    trackDefault:"Elige tu función para ver qué ruta de capacitación tomarás.",
+    trackHandler:"<b>Ruta extendida.</b> Completarás los módulos básicos <b>y</b> módulos adicionales para quienes trabajan directamente con datos de salud de clientes, y luego una evaluación combinada.",
+    trackCore:"<b>Ruta básica.</b> Completarás los módulos básicos y luego una breve evaluación.",
+    privacy:"Tu progreso se guarda en este navegador para que puedas pausar y volver. Al terminar, tu finalización queda registrada y el certificado se envía por correo a ti y al Oficial de Seguridad.",
+    begin:"Comenzar la capacitación →",
+    storageNote:"Este navegador no puede guardar tu progreso. Mantén esta pestaña abierta hasta terminar.",
+    updatedNote:"La capacitación se actualizó desde que empezaste. Tus datos están guardados. Por favor repasa los módulos actualizados.",
+    resumeModule:(nm,i,n)=>`Hola de nuevo, ${nm}. Vas en el módulo ${i} de ${n}.`,
+    resumeAssess:(nm)=>`Hola de nuevo, ${nm}. Terminaste los módulos. Sigue la evaluación.`,
+    resumePassed:(nm)=>`Hola de nuevo, ${nm}. Aprobaste. Falta un paso: firma el reconocimiento para recibir tu certificado.`,
+    resumeFailed:(nm)=>`Hola de nuevo, ${nm}. Aún no apruebas la evaluación. Puedes intentarlo de nuevo.`,
+    resumeContinue:"Continuar", resumeNotMe:(nm)=>`¿No eres ${nm}? Comenzar una capacitación nueva`,
+    resumeAsk:(nm)=>`¿Borrar el progreso de ${nm} en este dispositivo y comenzar una capacitación nueva?`,
+    resumeErase:"Borrar y comenzar", cancel:"Cancelar",
+    certIssued:(nm,date)=>`En este dispositivo se emitió un certificado para ${nm} el ${date}.`,
+    showCert:"Ver mi certificado", someoneElse:"Soy otra persona. Comenzar una capacitación nueva",
+    fixName:"El certificado no puede imprimir algunos caracteres de tu nombre. Escríbelo de nuevo con letras latinas.",
+    fixKept:"El resultado de tu evaluación se conserva.",
+    fixSave:"Guardar y volver a firmar", roleRestart:"Cambiar tu función reinicia la capacitación.",
+    resendToggle:"¿Ya completaste la capacitación? Reenviar mi certificado",
+    resendLabel:"Correo que usaste en la capacitación", resendBtn:"Enviar mi certificado",
+    resendNote:(date)=>`Funciona para capacitaciones completadas desde el ${date}. Las anteriores no se guardaron y deben repetirse.`,
+    sending:"Enviando…",
+    resendDone:(em)=>`Si hay una capacitación completada registrada para ${em}, enviamos el certificado más reciente a ese correo. Puede tardar unos minutos. Revisa tu carpeta de spam. ¿Nada después de 10 minutos? Escribe a aditya@wellm.co.`,
+    resendBusy:"Demasiadas solicitudes desde esta red. Espera 15 minutos e inténtalo de nuevo.",
+    netError:"No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+    modTag:(i,n,m)=>`Módulo ${i} de ${n} · unos ${m} min`,
+    back:"← Atrás", next:"Siguiente módulo →", toAssessment:"Ir a la evaluación →",
+    assessTag:"Evaluación final", assessTitle:"Verificación de conocimientos",
+    assessLead:(n)=>`Responde las ${n} preguntas. Necesitas <b>80%</b> para aprobar. Puedes repetirla si es necesario.`,
+    answered:(a,t)=>`${a} de ${t} respondidas`, submit:"Enviar evaluación",
+    correct:"Correcto. ", wrong:"No exactamente. ",
+    tagCorrect:"Respuesta correcta", tagYours:"Tu respuesta",
+    passedTag:"Aprobado", passedLead:(s,t,nm)=>`${s} de ${t} correctas. ¡Bien hecho, ${nm}!`,
+    oneLast:"Falta un paso: lee y firma el reconocimiento. Luego registramos tu finalización y te enviamos el certificado por correo.",
+    continueAck:"Continuar al reconocimiento →",
+    failTag:"Aún no aprobado", failLead:(s,t)=>`${s} de ${t} correctas. Necesitas 80%. Revisa tus respuestas abajo e inténtalo de nuevo.`,
+    yourAnswers:"Tus respuestas",
+    reviewModules:"Revisar módulos", retake:"Repetir evaluación",
+    ackTag:"Reconocimiento", ackTitle:"Firma tu finalización",
+    ackTrackHandler:"los módulos básicos y los módulos adicionales sobre datos de clientes", ackTrackCore:"los módulos básicos",
+    ackStmt:(nm,role,track)=>`Yo, <b>${nm}</b>${role?` (${role})`:''}, confirmo que he completado la Capacitación en concientización sobre seguridad de HIPAA de Lifeline Wellness Institute — ${track} — y la evaluación.`,
+    ackStmt2:"Entiendo mis responsabilidades para proteger la información de salud de los clientes, las reglas sobre contraseñas e identidad única, cómo reconocer y reportar phishing e incidentes de seguridad, y las consecuencias de no seguir estas reglas.",
+    ackStmt3:"Entiendo que proporcionar a sabiendas un reconocimiento falso es en sí mismo una violación sancionable.",
+    ackConfirm:"Confirmo que la declaración anterior es verdadera y que soy la persona nombrada.",
+    ackEmail:(em)=>`Tu certificado se enviará a <b>${em}</b>.`, editDetails:"Editar datos",
+    scoreRecorded:"Puntaje registrado:", issue:"Emitir mi certificado →",
+    recording:"Registrando tu finalización…",
+    recSlow:"Seguimos trabajando. Estamos creando tu certificado y enviando los correos. Puede tardar hasta un minuto. Mantén esta página abierta.",
+    errTitle:"Aún no registrado",
+    errOffline:"No tienes conexión. Tu progreso está guardado en este dispositivo. Reconéctate y lo intentaremos de nuevo.",
+    errRetry:"Aún no pudimos registrar tu finalización. No se perdió nada. Tus respuestas están guardadas en este dispositivo.",
+    errStill:(ref)=>`¿Sigue fallando? Escribe a aditya@wellm.co e incluye la referencia <b id="errRef">${ref}</b>.`,
+    errVersion:"Esta capacitación se actualizó mientras trabajabas. Selecciona Recargar para abrir la versión nueva. Tus datos están guardados, pero los módulos y la evaluación comienzan de nuevo.",
+    errRate:"Demasiados intentos desde esta red. Espera 15 minutos y selecciona Intentar de nuevo. Tu progreso está guardado.",
+    errCap:"Este correo ya recibió 3 certificados en las últimas 24 horas, así que hoy no podemos emitir otro. Usa Reenviar mi certificado en la primera pantalla o escribe a aditya@wellm.co.",
+    errDetails:(ref)=>`No pudimos registrar tu finalización porque algunos datos no fueron aceptados. Selecciona Editar datos para revisar tu nombre y correo. Si sigue fallando, escribe a aditya@wellm.co con la referencia <b id="errRef">${ref}</b>.`,
+    tryAgain:"Intentar de nuevo", reload:"Recargar", capResend:"Reenviar mi certificado",
+    certTag:"Finalizado", certTitle:"Capacitación completada",
+    certBoth:(em)=>`Tu finalización está registrada. Enviamos el certificado a ${em} y al Oficial de Seguridad. Puede tardar unos minutos. Revisa el spam si no lo ves.`,
+    certTraineeOnly:(em)=>`Tu finalización está registrada. Enviamos el certificado a ${em}. Puede tardar unos minutos. Revisa el spam si no lo ves.`,
+    certOfficerOnly:(em)=>`Tu finalización está registrada y el Oficial de Seguridad tiene tu certificado. No pudimos enviar tu copia a ${em}. Descárgala ahora.`,
+    certNoOfficer:(em)=>`Tu finalización está registrada y tu copia se envió a ${em}. No pudimos avisar por correo al Oficial de Seguridad. Reenvía el correo de tu certificado a aditya@wellm.co.`,
+    certNone:"Tu finalización está registrada, pero no pudimos enviar los correos. Descarga tu certificado ahora y envíalo a aditya@wellm.co.",
+    retryEmail:"Intentar enviar de nuevo",
+    certNoPdf:(date)=>`Tu certificado se emitió el ${date}. Este dispositivo ya no guarda el PDF.`,
+    emailAgain:"Enviármelo de nuevo por correo",
+    pdfInEn:"Tu certificado PDF está en inglés.", pdfInEs:"Tu certificado PDF está en español.",
+    certOfCompletion:"Certificado de finalización",
+    certTrackHandler:"Módulos básicos y de datos de clientes", certTrackCore:"Módulos básicos",
+    previewNote:"Vista previa. Tu certificado oficial es el PDF.",
+    fScore:"Puntaje de evaluación", fCompleted:"Finalizado", fValid:"Válido hasta", fVerify:"ID de verificación", fVersion:"Versión de la capacitación",
+    dl:"Descargar certificado PDF", printCert:"Imprimir certificado",
+    phoneHint:"En el teléfono, elige Guardar en Archivos o Imprimir en el menú de compartir. El mismo PDF está en tu correo.",
+    sharedHint:"¿Usas una computadora compartida? Selecciona Capacitar a otra persona al terminar.",
+    printNote:"Esta página es un resumen, no el certificado. Imprime el archivo PDF llamado HIPAA_Certificate_….pdf.",
+    again:"Capacitar a otra persona en este dispositivo",
+    againAsk:"No has descargado tu certificado y no pudimos enviarlo por correo. Descárgalo antes de borrar este dispositivo.",
+    againDownload:"Descargar primero", againClear:"Borrar de todos modos",
+    footer:`Lifeline Wellness Institute · 407 N Hebard Street, Knoxville, IL<br/>Oficial de Seguridad y Privacidad: Aditya Sankhla (aditya@wellm.co)`
+  }
+};
+
+/* ---------- Module content (EN + ES) ---------- */
+const GENERAL_EN = [
+  { title:"Why HIPAA Matters at Lifeline", mins:8, body:[
+    {p:"Lifeline Wellness Institute handles real health information about real people — intake answers, mood logs, blood analysis, and assessments. We hold ourselves to HIPAA Security Rule standards to keep that information safe and private."},
+    {p:"Protecting this data is a <b>personal duty of care</b> for every one of us. Every person who works here plays a part in keeping our clients' trust."},
+    {h:"Who to know"},
+    {ul:["<b>Aditya Sankhla</b> — Security Officer & Privacy Officer. Reach out at aditya@wellm.co for anything related to security or privacy.","<b>Ramon Irizarry</b> — Director. Approves policy and budget."]},
+  ]},
+  { title:"What Counts as PHI", mins:9, body:[
+    {p:"<b>PHI</b> = Protected Health Information: health information tied to a specific person. <b>ePHI</b> is the same thing in electronic form."},
+    {h:"At Lifeline, PHI includes"},
+    {ul:["Intake questionnaire responses","Mood logs and journal entries","Blood analysis data and assessment scores","Program enrollment paired with a name, email, or phone number"]},
+    {h:"Examples"},
+    {compare:{
+      good:{label:"This IS PHI", items:["“Maria's anxiety assessment score is 18/21.”","“Client #4 enrolled in the sleep program; her blood pressure log shows…”","A voicemail describing a client's symptoms"]},
+      bad:{label:"This is NOT PHI", items:["“142 people completed the program this month.” (no names)","A new lead's name + email, before any health info is attached","The office's public phone number"]}
+    }},
+    {callout:"<b>Rule of thumb:</b> if it tells you something about a specific person's health, treat it as PHI and protect it."},
+  ]},
+  { title:"Passwords & Unique Identity", mins:9, body:[
+    {p:"Strong, individual logins are how we keep client data safe and know who did what."},
+    {h:"The rules"},
+    {ul:["Use a unique, strong password for every service — a password manager is required.","Never share passwords. <b>Shared or group accounts are not allowed.</b>","Turn on multi-factor authentication (MFA) wherever it's offered.","Login attempts are logged. If you get an unrecognized-login alert, report it immediately."]},
+    {h:"Examples"},
+    {compare:{
+      good:{label:"Strong", items:["A unique 16+ character passphrase per site: <code>purple-otter-Garden-92!</code>","Stored in a password manager","Protected with MFA (a one-time code from your phone)"]},
+      bad:{label:"Weak / risky", items:["<code>Lifeline123</code> reused on five different sites","One team password everyone shares","Written on a sticky note stuck to the monitor"]}
+    }},
+  ]},
+  { title:"Phishing & Suspicious Activity", mins:14, body:[
+    {h:"Four phishing red flags"},
+    {ul:["<b>Urgency</b> — “act now or else”.","<b>Mismatched sender domain</b> — looks official but the address is slightly off.","<b>Unexpected attachment</b> — a file you didn't ask for.","<b>Request to bypass procedure</b> — “skip the usual steps, just send it”."]},
+    {h:"Example: spot the phishing email"},
+    {emailEg:{
+      label:"Example — a phishing email",
+      from:"Account Billing &lt;no-reply@<span class=\"bad-domain\">g00gle-cloud-support.com</span>&gt;",
+      subject:"⚠️ URGENT: your account will be suspended in 24 hours",
+      body:"Dear Customer,\n\nWe found a billing problem. Your account will be <span class=\"bad\">suspended within 24 hours</span> unless you verify right now.\n\n👉 Verify here: <span class=\"bad-domain\">http://g00gle-cloud-support.com/verify</span>\n\nDo not reply. Act immediately."
+    }},
+    {warn:"<b>Red flags in this email:</b> (1) the sender domain is <code>g00gle-cloud-support.com</code> — zeros instead of “o”, not a real address; (2) urgent threat of suspension; (3) it tells you to act immediately and skip normal steps; (4) a link to an unfamiliar domain. <b>Don't click — forward it to aditya@wellm.co.</b>"},
+    {h:"Real vs. lookalike domains"},
+    {compare:{
+      good:{label:"Real (safe)", items:["<code>google.com</code>","<code>microsoft.com</code>","<code>yourbank.com</code>"]},
+      bad:{label:"Lookalike (fake)", items:["<code>g00gle.com</code> — zeros for “o”","<code>micros0ft-support.com</code> — extra words + a zero","<code>yourbank-secure-login.com</code> — extra words tacked on"]}
+    }},
+    {callout:"<b>If you suspect phishing:</b> do NOT click. Forward the message to aditya@wellm.co. Do NOT delete it until told. Any surprise software, browser extension, or unknown USB device is also worth reporting."},
+  ]},
+  { title:"Incident Reporting", mins:9, body:[
+    {h:"What is an incident?"},
+    {ul:["A lost or stolen device","A suspected phishing click","A password or login that may be exposed","Suspected unauthorized access","Anything that just looks wrong"]},
+    {h:"How to report"},
+    {ul:["Email <b>aditya@wellm.co</b> with a subject starting <b>[INCIDENT]</b>.","For an after-hours emergency, also message Ramon.","Report <b>immediately on suspicion</b> — do not try to investigate it yourself first."]},
+    {h:"Example: what a good report looks like"},
+    {emailEg:{
+      label:"Example — a good incident report",
+      from:"(you) — staff member",
+      subject:"[INCIDENT] Possible phishing email — I clicked a link",
+      body:"Hi Aditya,\n\nAround 9:15am I clicked a link in an email that now looks like phishing (sender: g00gle-cloud-support.com). I typed my email but closed the page before entering any password.\n\nI have NOT deleted the email. I'm on the front-desk laptop.\n\nReporting right away, as trained.\n\nThank you"
+    }},
+    {callout:"Why this is good: reported <b>immediately</b>, didn't investigate alone, <b>kept the evidence</b>, and gave clear specifics (time, what happened, which device)."},
+  ]},
+  { title:"Keeping PHI Out of Email & Chat Apps", mins:10, body:[
+    {p:"Regular email, text messages, and chat apps are not safe places for health information."},
+    {ul:["<b>Never put PHI in:</b> regular email, SMS/text, WhatsApp, Slack, Messenger, or any personal messaging app.","<b>These are OK only for:</b> a first name, a generic reminder, and a link to secure content — nothing more."]},
+    {h:"So where DO you reach a client?"},
+    {ul:["For anything with health details: the <b>Lifeline app's secure messaging</b> — that's the approved channel.","A direct <b>phone call</b> is fine for discussing details out loud.","Email / text / WhatsApp: only a friendly nudge + a secure link that opens the app."]},
+    {h:"Examples"},
+    {compare:{
+      good:{label:"OK by email / text / chat", items:["“Hi Maria — a reminder your session is tomorrow at 10am. Open the app for details: [link]”","A first name + a generic reminder + a secure link"]},
+      bad:{label:"NEVER by email / text / WhatsApp / Slack", items:["“Maria, your anxiety score was 18/21 and your blood pressure is…”","Assessment scores, lab results, mood logs, or intake answers","A screenshot of a client's record"]}
+    }},
+    {callout:"<b>Bottom line:</b> the health detail stays inside the secure app (or a phone call). Outside channels only carry a nudge + a link."},
+  ]},
+  { title:"Sharing Client Data Internally", mins:9, body:[
+    {p:"Sometimes a client's information needs to move between coworkers. Most staff rarely handle health data — but everyone should know the rule so it never ends up in the wrong place."},
+    {h:"The rule"},
+    {ul:["Share client data only with coworkers who genuinely need it for their job (minimum necessary).","Use the <b>approved secure system</b> (in-app messaging or an authorized export) — never copy PHI into Slack, WhatsApp, text, or personal email.","Don't print client records or take screenshots to pass around.","If you're not sure you should even have the data, ask the Security Officer before sharing it."]},
+    {h:"Examples"},
+    {compare:{
+      good:{label:"Right way to share with a coworker", items:["A message inside the approved system: “Client #4 — see the secure record”","An authorized export sent through the secure system","A quick phone call to discuss it verbally"]},
+      bad:{label:"Wrong way (never)", items:["Forwarding a client's intake form to a colleague's Gmail","Pasting assessment scores into the team Slack or WhatsApp","Texting a screenshot of a client's record","Printing a record to hand to someone"]}
+    }},
+    {callout:"<b>Ask first:</b> does this coworker actually need this to do their job? If not, don't share it. If yes, use the secure system — never a chat app or personal email."},
+  ]},
+  { title:"Sanctions Awareness", mins:8, body:[
+    {p:"Breaking these rules has consequences. Sanctions are <b>graduated</b>:"},
+    {ul:["Verbal warning","Written warning","Access suspension","Termination","— plus mandatory retraining where appropriate."]},
+    {callout:"<b>Important:</b> knowingly signing a <b>false training acknowledgment</b> is itself a violation. The Security Officer enforces policy; the Director and Finance Director hold HR authority."},
+  ]},
+];
+const HANDLER_EN = [
+  { title:"Minimum Necessary in Practice", mins:12, body:[
+    {p:"<b>Minimum necessary</b> means you should only have access to the health information your role actually requires — no more."},
+    {ul:["Know what you have access to, and use only what your work needs.","If you can see data you don't need, report it so it can be removed.","Access is reviewed regularly."]},
+  ]},
+  { title:"Working with PHI Day to Day", mins:12, body:[
+    {h:"Safe handling"},
+    {ul:["Lock your screen whenever you step away.","Don't leave systems with client data open in a shared browser.","Never copy PHI into personal email or chat apps."]},
+    {h:"Sharing PHI: right vs wrong"},
+    {compare:{
+      good:{label:"Right way", items:["Named, user-to-user, inside an approved system","An authorized export from the dashboard"]},
+      bad:{label:"Wrong way (never)", items:["WhatsApp or a text message","Personal Gmail or Slack","A printout left on a desk"]}
+    }},
+    {callout:"<b>No printing.</b> Printing client health information is not allowed unless the Security Officer approves a documented exception."},
+  ]},
+  { title:"Spotting Trouble Early", mins:9, body:[
+    {p:"As someone who works with client data, you're often the first to notice when something is off. Watch for:"},
+    {ul:["A login or password that may have been exposed","A suspicious login alert","An unexpected or unusually large data export","A security-warning email from a tool we use"]},
+    {h:"Example: a suspicious login alert"},
+    {emailEg:{
+      label:"Example — a suspicious login alert",
+      from:"Account Security &lt;security@accounts-system.com&gt;",
+      subject:"New sign-in to your account",
+      body:"New sign-in detected:\n\nLocation: Lagos, Nigeria\nDevice: Windows PC\nTime: 3:42 AM\n\nIf this wasn't you, secure your account now."
+    }},
+    {warn:"If you never signed in from there, that's the warning sign. <b>Don't click links inside the alert</b> — instead, report it to aditya@wellm.co and change your password directly from the app."},
+    {callout:"Spotted something? Report it right away to <b>aditya@wellm.co</b> — fast reporting is what makes a good response possible."},
+  ]},
+];
+const GENERAL_ES = [
+  { title:"Por qué HIPAA es importante en Lifeline", mins:8, body:[
+    {p:"Lifeline Wellness Institute maneja información de salud real sobre personas reales: respuestas de admisión, registros de estado de ánimo, análisis de sangre y evaluaciones. Nos exigimos cumplir con los estándares de la Regla de Seguridad de HIPAA para mantener esa información segura y privada."},
+    {p:"Proteger estos datos es un <b>deber personal de cuidado</b> para cada uno de nosotros. Cada persona que trabaja aquí cumple un papel en mantener la confianza de nuestros clientes."},
+    {h:"A quién conocer"},
+    {ul:["<b>Aditya Sankhla</b> — Oficial de Seguridad y Privacidad. Escríbele a aditya@wellm.co para cualquier tema de seguridad o privacidad.","<b>Ramon Irizarry</b> — Director. Aprueba políticas y presupuesto."]},
+  ]},
+  { title:"Qué se considera PHI", mins:9, body:[
+    {p:"<b>PHI</b> = Información Médica Protegida: información de salud vinculada a una persona específica. <b>ePHI</b> es lo mismo en formato electrónico."},
+    {h:"En Lifeline, la PHI incluye"},
+    {ul:["Respuestas del cuestionario de admisión","Registros de estado de ánimo y entradas de diario","Datos de análisis de sangre y puntajes de evaluaciones","Inscripción a un programa junto con un nombre, correo o teléfono"]},
+    {h:"Ejemplos"},
+    {compare:{
+      good:{label:"Esto SÍ es PHI", items:["“El puntaje de la evaluación de ansiedad de María es 18/21.”","“El cliente #4 se inscribió en el programa de sueño; su registro de presión arterial muestra…”","Un mensaje de voz que describe los síntomas de un cliente"]},
+      bad:{label:"Esto NO es PHI", items:["“142 personas completaron el programa este mes.” (sin nombres)","El nombre y correo de un nuevo prospecto, antes de adjuntar información de salud","El número de teléfono público de la oficina"]}
+    }},
+    {callout:"<b>Regla práctica:</b> si revela algo sobre la salud de una persona específica, trátalo como PHI y protégelo."},
+  ]},
+  { title:"Contraseñas e identidad única", mins:9, body:[
+    {p:"Los inicios de sesión fuertes e individuales son la forma de mantener seguros los datos de los clientes y saber quién hizo qué."},
+    {h:"Las reglas"},
+    {ul:["Usa una contraseña única y fuerte para cada servicio; se requiere un gestor de contraseñas.","Nunca compartas contraseñas. <b>No se permiten cuentas compartidas o grupales.</b>","Activa la autenticación de múltiples factores (MFA) donde esté disponible.","Los intentos de inicio de sesión se registran. Si recibes una alerta de inicio de sesión no reconocido, repórtalo de inmediato."]},
+    {h:"Ejemplos"},
+    {compare:{
+      good:{label:"Fuerte", items:["Una frase de contraseña única de 16+ caracteres por sitio: <code>nutria-morada-Jardin-92!</code>","Guardada en un gestor de contraseñas","Protegida con MFA (un código de un solo uso desde tu teléfono)"]},
+      bad:{label:"Débil / riesgosa", items:["<code>Lifeline123</code> reutilizada en cinco sitios distintos","Una sola contraseña que todo el equipo comparte","Escrita en una nota adhesiva pegada al monitor"]}
+    }},
+  ]},
+  { title:"Phishing y actividad sospechosa", mins:14, body:[
+    {h:"Cuatro señales de alerta de phishing"},
+    {ul:["<b>Urgencia</b> — “actúa ya o habrá consecuencias”.","<b>Dominio del remitente que no coincide</b> — parece oficial pero la dirección es ligeramente distinta.","<b>Archivo adjunto inesperado</b> — un archivo que no pediste.","<b>Solicitud de saltarse el procedimiento</b> — “omite los pasos habituales, solo envíalo”."]},
+    {h:"Ejemplo: detecta el correo de phishing"},
+    {emailEg:{
+      label:"Ejemplo — un correo de phishing", fromK:"De", subjK:"Asunto",
+      from:"Facturación de la cuenta &lt;no-reply@<span class=\"bad-domain\">g00gle-cloud-support.com</span>&gt;",
+      subject:"⚠️ URGENTE: tu cuenta será suspendida en 24 horas",
+      body:"Estimado cliente:\n\nDetectamos un problema de facturación. Tu cuenta será <span class=\"bad\">suspendida en 24 horas</span> a menos que verifiques ahora mismo.\n\n👉 Verifica aquí: <span class=\"bad-domain\">http://g00gle-cloud-support.com/verify</span>\n\nNo respondas. Actúa de inmediato."
+    }},
+    {warn:"<b>Señales de alerta en este correo:</b> (1) el dominio del remitente es <code>g00gle-cloud-support.com</code> — ceros en vez de “o”, no es una dirección real; (2) amenaza urgente de suspensión; (3) te dice que actúes de inmediato y te saltes los pasos normales; (4) un enlace a un dominio desconocido. <b>No hagas clic; reenvíalo a aditya@wellm.co.</b>"},
+    {h:"Dominios reales vs. imitaciones"},
+    {compare:{
+      good:{label:"Real (seguro)", items:["<code>google.com</code>","<code>microsoft.com</code>","<code>tubanco.com</code>"]},
+      bad:{label:"Imitación (falso)", items:["<code>g00gle.com</code> — ceros en vez de “o”","<code>micros0ft-support.com</code> — palabras extra + un cero","<code>tubanco-acceso-seguro.com</code> — palabras extra añadidas"]}
+    }},
+    {callout:"<b>Si sospechas de phishing:</b> NO hagas clic. Reenvía el mensaje a aditya@wellm.co. NO lo borres hasta que te lo indiquen. Cualquier software inesperado, extensión del navegador o memoria USB desconocida también vale la pena reportarlo."},
+  ]},
+  { title:"Reporte de incidentes", mins:9, body:[
+    {h:"¿Qué es un incidente?"},
+    {ul:["Un dispositivo perdido o robado","Una posible apertura de un enlace de phishing","Una contraseña o inicio de sesión que podría estar expuesto","Sospecha de acceso no autorizado","Cualquier cosa que simplemente se vea mal"]},
+    {h:"Cómo reportar"},
+    {ul:["Envía un correo a <b>aditya@wellm.co</b> con el asunto comenzando con <b>[INCIDENT]</b>.","Para una emergencia fuera de horario, también escríbele a Ramon.","Reporta <b>de inmediato ante la sospecha</b>; no intentes investigarlo tú mismo primero."]},
+    {h:"Ejemplo: cómo se ve un buen reporte"},
+    {emailEg:{
+      label:"Ejemplo — un buen reporte de incidente", fromK:"De", subjK:"Asunto",
+      from:"(tú) — miembro del personal",
+      subject:"[INCIDENT] Posible correo de phishing — hice clic en un enlace",
+      body:"Hola Aditya:\n\nAlrededor de las 9:15am hice clic en un enlace de un correo que ahora parece phishing (remitente: g00gle-cloud-support.com). Escribí mi correo pero cerré la página antes de poner ninguna contraseña.\n\nNO he borrado el correo. Estoy en la laptop de la recepción.\n\nReportando de inmediato, como me capacitaron.\n\nGracias"
+    }},
+    {callout:"Por qué es bueno: reportó <b>de inmediato</b>, no investigó solo, <b>conservó la evidencia</b> y dio detalles claros (hora, qué pasó, qué dispositivo)."},
+  ]},
+  { title:"Mantener la PHI fuera del correo y apps de mensajería", mins:10, body:[
+    {p:"El correo común, los mensajes de texto y las apps de mensajería no son lugares seguros para la información de salud."},
+    {ul:["<b>Nunca pongas PHI en:</b> correo común, SMS/texto, WhatsApp, Slack, Messenger ni ninguna app de mensajería personal.","<b>Solo están bien para:</b> un nombre de pila, un recordatorio genérico y un enlace a contenido seguro, nada más."]},
+    {h:"Entonces, ¿dónde contactas al cliente?"},
+    {ul:["Para cualquier cosa con detalles de salud: la <b>mensajería segura de la app de Lifeline</b> — ese es el canal aprobado.","Una <b>llamada telefónica</b> directa está bien para hablar de los detalles de viva voz.","Correo / texto / WhatsApp: solo un recordatorio amistoso + un enlace seguro que abra la app."]},
+    {h:"Ejemplos"},
+    {compare:{
+      good:{label:"Bien por correo / texto / chat", items:["“Hola María — te recuerdo que tu sesión es mañana a las 10am. Abre la app para ver los detalles: [enlace]”","Un nombre de pila + un recordatorio genérico + un enlace seguro"]},
+      bad:{label:"NUNCA por correo / texto / WhatsApp / Slack", items:["“María, tu puntaje de ansiedad fue 18/21 y tu presión arterial es…”","Puntajes de evaluaciones, resultados de laboratorio, registros de ánimo o respuestas de admisión","Una captura de pantalla del expediente de un cliente"]}
+    }},
+    {callout:"<b>En resumen:</b> el detalle de salud se queda dentro de la app segura (o en una llamada). Los canales externos solo llevan un recordatorio + un enlace."},
+  ]},
+  { title:"Compartir datos de clientes internamente", mins:9, body:[
+    {p:"A veces la información de un cliente debe pasar de un compañero a otro. La mayoría del personal casi no maneja datos de salud, pero todos deben conocer la regla para que nunca terminen en el lugar equivocado."},
+    {h:"La regla"},
+    {ul:["Comparte datos de clientes solo con compañeros que realmente los necesiten para su trabajo (lo mínimo necesario).","Usa el <b>sistema seguro aprobado</b> (mensajería en la app o una exportación autorizada); nunca copies PHI en Slack, WhatsApp, texto o correo personal.","No imprimas expedientes de clientes ni tomes capturas de pantalla para repartir.","Si no estás seguro de que debas tener los datos, pregunta al Oficial de Seguridad antes de compartirlos."]},
+    {h:"Ejemplos"},
+    {compare:{
+      good:{label:"Forma correcta de compartir con un compañero", items:["Un mensaje dentro del sistema aprobado: “Cliente #4 — ver el expediente seguro”","Una exportación autorizada enviada por el sistema seguro","Una llamada telefónica rápida para hablarlo de viva voz"]},
+      bad:{label:"Forma incorrecta (nunca)", items:["Reenviar el formulario de admisión de un cliente al Gmail de un colega","Pegar puntajes de evaluación en el Slack o WhatsApp del equipo","Enviar por texto una captura del expediente de un cliente","Imprimir un expediente para entregárselo a alguien"]}
+    }},
+    {callout:"<b>Pregunta primero:</b> ¿este compañero realmente necesita esto para su trabajo? Si no, no lo compartas. Si sí, usa el sistema seguro; nunca una app de chat o correo personal."},
+  ]},
+  { title:"Conocimiento de sanciones", mins:8, body:[
+    {p:"Romper estas reglas tiene consecuencias. Las sanciones son <b>graduales</b>:"},
+    {ul:["Advertencia verbal","Advertencia escrita","Suspensión de acceso","Despido","— además de recapacitación obligatoria cuando corresponda."]},
+    {callout:"<b>Importante:</b> firmar a sabiendas un <b>reconocimiento de capacitación falso</b> es en sí mismo una violación. El Oficial de Seguridad hace cumplir la política; el Director y la Directora de Finanzas tienen la autoridad de RR. HH."},
+  ]},
+];
+const HANDLER_ES = [
+  { title:"Lo mínimo necesario en la práctica", mins:12, body:[
+    {p:"<b>Lo mínimo necesario</b> significa que solo debes tener acceso a la información de salud que tu función realmente requiere, nada más."},
+    {ul:["Conoce a qué tienes acceso y usa solo lo que tu trabajo necesita.","Si puedes ver datos que no necesitas, repórtalo para que se eliminen.","El acceso se revisa periódicamente."]},
+  ]},
+  { title:"Trabajar con PHI en el día a día", mins:12, body:[
+    {h:"Manejo seguro"},
+    {ul:["Bloquea tu pantalla cada vez que te alejes.","No dejes sistemas con datos de clientes abiertos en un navegador compartido.","Nunca copies PHI en correo o aplicaciones de chat personales."]},
+    {h:"Compartir PHI: correcto vs incorrecto"},
+    {compare:{
+      good:{label:"Forma correcta", items:["De forma nominal, de usuario a usuario, dentro de un sistema aprobado","Una exportación autorizada desde el panel"]},
+      bad:{label:"Forma incorrecta (nunca)", items:["WhatsApp o un mensaje de texto","Gmail personal o Slack","Una impresión dejada en un escritorio"]}
+    }},
+    {callout:"<b>No imprimir.</b> No se permite imprimir información de salud de clientes a menos que el Oficial de Seguridad apruebe una excepción documentada."},
+  ]},
+  { title:"Detectar problemas a tiempo", mins:9, body:[
+    {p:"Como alguien que trabaja con datos de clientes, a menudo eres la primera persona en notar cuando algo anda mal. Mantente atento a:"},
+    {ul:["Un inicio de sesión o contraseña que podría haber sido expuesto","Una alerta de inicio de sesión sospechoso","Una exportación de datos inesperada o inusualmente grande","Un correo de advertencia de seguridad de una herramienta que usamos"]},
+    {h:"Ejemplo: una alerta de inicio de sesión sospechoso"},
+    {emailEg:{
+      label:"Ejemplo — una alerta de inicio de sesión sospechoso", fromK:"De", subjK:"Asunto",
+      from:"Seguridad de la cuenta &lt;security@accounts-system.com&gt;",
+      subject:"Nuevo inicio de sesión en tu cuenta",
+      body:"Nuevo inicio de sesión detectado:\n\nUbicación: Lagos, Nigeria\nDispositivo: PC con Windows\nHora: 3:42 a. m.\n\nSi no fuiste tú, asegura tu cuenta ahora."
+    }},
+    {warn:"Si nunca iniciaste sesión desde ahí, esa es la señal de alerta. <b>No hagas clic en los enlaces de la alerta</b>; repórtalo a aditya@wellm.co y cambia tu contraseña directamente desde la app."},
+    {callout:"¿Notaste algo? Repórtalo de inmediato a <b>aditya@wellm.co</b>; reportar rápido es lo que hace posible una buena respuesta."},
+  ]},
+];
+
+/* ---------- Quizzes (EN + ES) ---------- */
+const QUIZ_GENERAL_EN = [
+  { q:"Who is Lifeline's Security & Privacy Officer, and your contact for anything security-related?", o:["Ramon Irizarry","Aditya Sankhla (aditya@wellm.co)","Your team lead","No one in particular"], a:1, e:"Aditya Sankhla is the Security & Privacy Officer — contact aditya@wellm.co." },
+  { q:"Which of these is PHI?", o:["An anonymous total count of users","A mood log entry tied to a client's name","The office street address","A public blog post"], a:1, e:"Health information tied to an identifiable person is PHI. De-identified, aggregate counts are not." },
+  { q:"What is required for passwords at Lifeline?", o:["One shared team password for convenience","A unique password per service + a password manager + MFA","Writing them on a sticky note","Changing them once a year only"], a:1, e:"Unique passwords, a password manager, MFA, and no sharing. Shared accounts are not allowed." },
+  { q:"You get an urgent email from “the Director” asking you to skip the usual approval and send data now. What's the biggest red flag?", o:["It was sent in the morning","Urgency combined with a request to bypass procedure","It has a company logo","It is addressed to you"], a:1, e:"Urgency plus a request to skip procedure are classic phishing signals — verify before acting." },
+  { q:"You suspect a phishing email. What do you do?", o:["Click the link to check if it's real","Delete it right away","Do not click; forward it to aditya@wellm.co; don't delete it","Reply asking if it's legitimate"], a:2, e:"Don't click, don't delete — forward it to the Security Officer." },
+  { q:"How quickly should you report a suspected security incident?", o:["Within 30 days","Immediately on suspicion, before investigating yourself","Only if you're certain it's real","At the next team meeting"], a:1, e:"Report immediately on suspicion — do not investigate it yourself first." },
+  { q:"Which is acceptable to send by email, text, or a chat app?", o:["A client's blood test results","A client's assessment score","A first name + a generic reminder + a secure link","Mood log content"], a:2, e:"No PHI in email/text/chat. A first name, a generic reminder, and a secure link are fine — the details stay in the secure app." },
+  { q:"A coworker asks you to send them a client's assessment results so they can help. What do you do?", o:["Email or WhatsApp it — they're a coworker","Share it through the approved secure system, and only if they truly need it","Print it and hand it over","Post it in the team chat"], a:1, e:"Share client data only via the approved secure system, and only with coworkers who genuinely need it. Never via chat apps, email, or printouts." },
+  { q:"Knowingly signing a false training acknowledgment is…", o:["Fine if you were busy","A violation that can be sanctioned","Encouraged to save time","Only an issue for managers"], a:1, e:"A false acknowledgment is itself a sanctionable violation." },
+];
+const QUIZ_HANDLER_EN = [
+  { q:"“Minimum necessary” means…", o:["You should have access to everything just in case","You should only access the health information your role needs","Only managers see client data","Data is deleted every month"], a:1, e:"Access is limited to what your role requires; report any access you don't need." },
+  { q:"You need to step away from your desk with a client-data system open. You should…", o:["Leave it — you'll be right back","Lock your screen","Ask a colleague to watch it","Email yourself the data first"], a:1, e:"Always lock your screen; never leave client data exposed." },
+  { q:"What's the correct way to share PHI with another authorized person?", o:["WhatsApp","Personal email","Named, user-to-user inside an approved system or an authorized export","A printout"], a:2, e:"Use named in-system sharing or an authorized export — never personal email, Slack, or WhatsApp; no printing." },
+  { q:"You notice an unexpected, unusually large data export. What should you do?", o:["Ignore it — probably fine","Report it right away to aditya@wellm.co","Wait a week to see if it repeats","Delete the export yourself"], a:1, e:"Report anything suspicious immediately — fast reporting enables a good response." },
+];
+const QUIZ_GENERAL_ES = [
+  { q:"¿Quién es el Oficial de Seguridad y Privacidad de Lifeline y tu contacto para cualquier tema de seguridad?", o:["Ramon Irizarry","Aditya Sankhla (aditya@wellm.co)","El líder de tu equipo","Nadie en particular"], a:1, e:"Aditya Sankhla es el Oficial de Seguridad y Privacidad; contacta aditya@wellm.co." },
+  { q:"¿Cuál de estos es PHI?", o:["Un conteo total anónimo de usuarios","Un registro de estado de ánimo vinculado al nombre de un cliente","La dirección de la oficina","Una publicación pública de blog"], a:1, e:"La información de salud vinculada a una persona identificable es PHI. Los conteos agregados y anónimos no lo son." },
+  { q:"¿Qué se requiere para las contraseñas en Lifeline?", o:["Una sola contraseña de equipo por comodidad","Una contraseña única por servicio + un gestor de contraseñas + MFA","Escribirlas en una nota adhesiva","Cambiarlas solo una vez al año"], a:1, e:"Contraseñas únicas, un gestor de contraseñas, MFA y nada de compartir. No se permiten cuentas compartidas." },
+  { q:"Recibes un correo urgente del “Director” pidiéndote saltarte la aprobación habitual y enviar datos ahora. ¿Cuál es la mayor señal de alerta?", o:["Se envió por la mañana","La urgencia combinada con la solicitud de saltarse el procedimiento","Tiene el logo de la empresa","Está dirigido a ti"], a:1, e:"La urgencia más la solicitud de saltarse el procedimiento son señales clásicas de phishing; verifica antes de actuar." },
+  { q:"Sospechas que un correo es phishing. ¿Qué haces?", o:["Hacer clic en el enlace para ver si es real","Borrarlo de inmediato","No hacer clic; reenviarlo a aditya@wellm.co; no borrarlo","Responder preguntando si es legítimo"], a:2, e:"No hagas clic ni lo borres; reenvíalo al Oficial de Seguridad." },
+  { q:"¿Qué tan rápido debes reportar un incidente de seguridad sospechoso?", o:["Dentro de 30 días","De inmediato ante la sospecha, antes de investigar por tu cuenta","Solo si estás seguro de que es real","En la próxima reunión de equipo"], a:1, e:"Reporta de inmediato ante la sospecha; no lo investigues tú primero." },
+  { q:"¿Qué es aceptable enviar por correo, texto o una app de chat?", o:["Resultados de análisis de sangre de un cliente","El puntaje de evaluación de un cliente","Un nombre de pila + un recordatorio genérico + un enlace seguro","Contenido de registros de ánimo"], a:2, e:"Nada de PHI por correo/texto/chat. Un nombre de pila, un recordatorio genérico y un enlace seguro están bien; los detalles se quedan en la app segura." },
+  { q:"Un compañero te pide que le envíes los resultados de evaluación de un cliente para ayudar. ¿Qué haces?", o:["Enviárselo por correo o WhatsApp — es un compañero","Compartirlo por el sistema seguro aprobado, y solo si realmente lo necesita","Imprimirlo y entregárselo","Publicarlo en el chat del equipo"], a:1, e:"Comparte datos de clientes solo por el sistema seguro aprobado, y solo con compañeros que realmente lo necesiten. Nunca por apps de chat, correo o impresiones." },
+  { q:"Firmar a sabiendas un reconocimiento de capacitación falso es…", o:["Está bien si estabas ocupado","Una violación que puede ser sancionada","Se recomienda para ahorrar tiempo","Solo es un problema para los gerentes"], a:1, e:"Un reconocimiento falso es en sí mismo una violación sancionable." },
+];
+const QUIZ_HANDLER_ES = [
+  { q:"“Lo mínimo necesario” significa…", o:["Deberías tener acceso a todo por si acaso","Solo deberías acceder a la información de salud que tu función necesita","Solo los gerentes ven datos de clientes","Los datos se borran cada mes"], a:1, e:"El acceso se limita a lo que tu función requiere; reporta cualquier acceso que no necesites." },
+  { q:"Necesitas alejarte de tu escritorio con un sistema de datos de clientes abierto. Deberías…", o:["Dejarlo; vuelves enseguida","Bloquear tu pantalla","Pedirle a un colega que lo vigile","Enviarte los datos por correo primero"], a:1, e:"Siempre bloquea tu pantalla; nunca dejes datos de clientes expuestos." },
+  { q:"¿Cuál es la forma correcta de compartir PHI con otra persona autorizada?", o:["WhatsApp","Correo personal","De forma nominal, de usuario a usuario, dentro de un sistema aprobado, o una exportación autorizada","Una impresión"], a:2, e:"Usa el intercambio nominal dentro del sistema o una exportación autorizada; nunca correo personal, Slack o WhatsApp; no imprimir." },
+  { q:"Notas una exportación de datos inesperada e inusualmente grande. ¿Qué debes hacer?", o:["Ignorarla; probablemente está bien","Reportarla de inmediato a aditya@wellm.co","Esperar una semana para ver si se repite","Borrar la exportación tú mismo"], a:1, e:"Reporta cualquier cosa sospechosa de inmediato; reportar rápido permite una buena respuesta." },
+];
+
+const ROLES = [
+  { v:"", en:"Select your role…", es:"Selecciona tu función…", handler:null },
+  { v:"Director", en:"Director", es:"Director", handler:true },
+  { v:"Finance Director", en:"Finance Director", es:"Directora de Finanzas", handler:true },
+  { v:"Client Success / CSM", en:"Client Success / CSM", es:"Éxito del Cliente / CSM", handler:true },
+  { v:"General staff / volunteer", en:"General staff / volunteer", es:"Personal general / voluntario", handler:false },
+  { v:"Other", en:"Other", es:"Otro", handler:false },
+];
+
+/* ---------- Rules (the server has the final say on every one of these) ---------- */
+const PHASES = ["welcome","module","assessment","result","ack","recording","cert"];
+const PERSIST_KEYS = ["lang","name","email","role","isHandler","step","phase","answers","score","pct","passed","acknowledged","submissionId","startedAt","trainingVersion","verifyId","completedAtIso","completedOn","validThroughOn","certLang","pdfBase64","emailStatus","downloaded","savedAt"];
+const KEEP_MS = 14 * 24 * 60 * 60 * 1000;
+const MIN_ELAPSED_MS = 61000;      // the server refuses a completion under 60 s; a fast trainee waits on the recording screen instead
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const VERIFY_RE = /^(TEST-)?LWI-\d{8}-[A-Z2-9]{6}$/;
+const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
+const B64_RE = /^[A-Za-z0-9+/]+={0,2}$/;
+const EMAIL_RE = /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/;
+const NAME_OK = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]{1,79}$/u;
+const NAME_DOMAIN_LIKE = /\.\p{L}{2,}/u;
+const NAME_LATIN = /^[\p{Script=Latin}\p{M} .'’-]+$/u;   // early hint; the server has the final say
+const RETRYABLE = new Set(['in_progress','rate_limited','temporarily_unavailable','paused','network','timeout']);
+const SERVER_CODES = new Set(['invalid_request','invalid_email','name_not_printable','unsupported_version','submission_conflict','in_progress','recipient_cap','rate_limited','paused','temporarily_unavailable']);
+const DETAIL_CODES = new Set(['invalid_request','invalid_email','submission_conflict']);
+
+/* ---------- State ---------- */
+function defaultLang(){ return (navigator.language||'').toLowerCase().startsWith('es') ? 'es' : 'en'; }
+/* Every field of S is listed here, and every reset goes through this one function. */
+function blankState(lang){
+  return {
+    lang: (lang==='es' || lang==='en') ? lang : defaultLang(),
+    name:"", email:"", email2:"", role:"", isHandler:false,
+    modules:[], step:0, phase:"welcome",
+    answers:{}, score:0, pct:0, passed:false, acknowledged:false,
+    submissionId:"", startedAt:0, trainingVersion:TRAINING_VERSION,
+    verifyId:"", completedAtIso:"", completedOn:"", validThroughOn:"",
+    certLang:"", pdfBase64:"", emailStatus:null, downloaded:false, savedAt:0
+  };
+}
+/* Screen-only state. Never saved. */
+function blankUI(){
+  return {
+    resume:"", resumeAsk:false, fix:"", draft:null, notice:"", errCode:"", failCount:0, inFlight:false,
+    resendOpen:false, resendEmail:"", resendBusy:false, resendDone:"", resendErr:"",
+    certResend:"", capResend:"", replayBusy:false, autoPending:false, autoReplayDone:false
+  };
+}
+const S = blankState();
+const UI = Object.assign(blankUI(), { storageOk:true });
+let RUN = 0;                       // bumped on every submit and every reset; stale responses compare against it
+const TIMERS = { slow:0, auto:0 };
+
+const app = document.getElementById('app');
+const pbar = document.getElementById('pbar');
+function el(id){ return document.getElementById(id); }
+function tt(){ return T[S.lang]; }
+function esc(s){ return String(s==null?'':s).replace(/[<>&"']/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])); }
+function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
+function setProgress(p){
+  const v = Math.round(Math.max(0,Math.min(100,p)));
+  pbar.style.width = v+'%'; pbar.setAttribute('aria-valuenow', String(v));
+}
+function roleOf(v){ return ROLES.find(r=>r.v && r.v===v) || null; }
+function modulesFor(isHandler){
+  const g = S.lang==='es'?GENERAL_ES:GENERAL_EN, h = S.lang==='es'?HANDLER_ES:HANDLER_EN;
+  return isHandler ? g.concat(h) : g.slice();
+}
+function quizFor(isHandler){
+  const g = S.lang==='es'?QUIZ_GENERAL_ES:QUIZ_GENERAL_EN, h = S.lang==='es'?QUIZ_HANDLER_ES:QUIZ_HANDLER_EN;
+  return isHandler ? g.concat(h) : g.slice();
+}
+function curModules(){ return modulesFor(S.isHandler); }
+function activeQuiz(){ return quizFor(S.isHandler); }
+function firstName(){ return (S.name||'').trim().split(/\s+/)[0] || ''; }
+function shortName(){
+  const p = (S.name||'').trim().split(/\s+/).filter(Boolean);
+  if(p.length < 2) return p[0] || '';
+  return p[0] + ' ' + Array.from(p[p.length-1])[0].toUpperCase() + '.';
+}
+function fmtDate(ymd){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||''); if(!m) return '';
+  const mo = tt().months[parseInt(m[2],10)-1]; if(!mo) return '';
+  return tt().dateFmt(parseInt(m[3],10), mo, m[1]);
+}
+function emailOk(e){
+  if(!EMAIL_RE.test(e)) return false;
+  const d = e.split('@')[1];
+  return !['test','invalid','localhost','example'].some(b=> d===b || d.endsWith('.'+b));
+}
+function newId(){
+  if(window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const b = new Uint8Array(16); crypto.getRandomValues(b);
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, x=>x.toString(16).padStart(2,'0'));
+  return h.slice(0,4).join('')+'-'+h.slice(4,6).join('')+'-'+h.slice(6,8).join('')+'-'+h.slice(8,10).join('')+'-'+h.slice(10).join('');
+}
+function refCode(){ return (S.submissionId||'').slice(0,8).toUpperCase(); }
+function cleanStatus(es){
+  const ok = v => (v==='sent' || v==='failed' || v==='skipped' || v==='pending') ? v : 'failed';
+  const o = (es && typeof es==='object') ? es : {};
+  return { officer: ok(o.officer), trainee: ok(o.trainee) };
+}
+function phaseProgress(){
+  if(S.phase==='module'){ const n = modulesFor(S.isHandler).length; return 4 + (S.step/(n+1))*88; }
+  return S.phase==='welcome' ? 2 : S.phase==='assessment' ? 94 : S.phase==='result' ? 97 : S.phase==='cert' ? 100 : 99;
+}
+function phaseStage(){ return S.phase==='welcome' ? 1 : S.phase==='module' ? 2 : (S.phase==='assessment' || S.phase==='result') ? 3 : 4; }
+
+/* ---------- Time labels, computed from the module text (200 words a minute) ---------- */
+function bodyText(v){
+  if(typeof v === 'string') return v + ' ';
+  if(Array.isArray(v)) return v.map(bodyText).join('');
+  if(v && typeof v === 'object') return Object.keys(v).map(k=>bodyText(v[k])).join('');
+  return '';
+}
+function wordCount(body){ return bodyText(body).replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length; }
+function moduleMinutes(m){ return Math.max(1, Math.ceil(wordCount(m.body) / 200)); }
+function trackMinutes(isHandler){
+  const raw = modulesFor(isHandler).reduce((a,m)=>a+moduleMinutes(m), 0) + Math.ceil(quizFor(isHandler).length * 0.5);
+  return Math.ceil(raw / 5) * 5;
+}
+
+/* ---------- Persistence (this browser only) ---------- */
+function storageWorks(){
+  try{ const k = STORAGE_KEY + '_probe'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; }catch(e){ return false; }
+}
+function persist(){
+  if(!UI.storageOk) return;
+  try{
+    if(S.phase==='welcome' && !S.name && !S.email && !S.role){ localStorage.removeItem(STORAGE_KEY); return; }
+    if(!S.savedAt) S.savedAt = Date.now();
+    const rec = {}; PERSIST_KEYS.forEach(k=>{ rec[k] = S[k]; });
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(rec)); }
+    catch(e){ rec.pdfBase64 = ''; localStorage.setItem(STORAGE_KEY, JSON.stringify(rec)); }   // quota: keep everything but the PDF
+  }catch(e){}
+}
+/* Reads saved progress into S. Returns 'none' | 'resume' | 'cert' | 'updated'. Nothing stored is trusted. */
+function restore(){
+  let raw = null;
+  try{ raw = localStorage.getItem(STORAGE_KEY); }catch(e){ return 'none'; }
+  if(!raw) return 'none';
+  const drop = ()=>{ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} return 'none'; };
+  let d = null;
+  try{ d = JSON.parse(raw); }catch(e){ return drop(); }
+  if(!d || typeof d !== 'object' || Array.isArray(d) || PHASES.indexOf(d.phase) < 0) return drop();
+  const now = Date.now();
+  const numOr = (v, fb)=> (Number.isFinite(v) && v > 0 && v <= now) ? v : fb;
+  const lang = (d.lang==='es' || d.lang==='en') ? d.lang : S.lang;
+  const name = typeof d.name==='string' ? d.name.normalize('NFC').trim() : '';
+  const email = typeof d.email==='string' ? d.email.trim().toLowerCase() : '';
+  const role = roleOf(d.role);
+  const nameOk = NAME_OK.test(name) && !NAME_DOMAIN_LIKE.test(name), mailOk = emailOk(email);
+  const savedAt = (Number.isFinite(d.savedAt) && d.savedAt > 0) ? Math.min(d.savedAt, now) : 0;   // a clock set back must not erase progress
+
+  if(d.phase === 'welcome'){
+    if(savedAt && now - savedAt > KEEP_MS) return drop();
+    Object.assign(S, blankState(lang), { name: nameOk?name:'', email: mailOk?email:'', email2: mailOk?email:'',
+      role: role?role.v:'', isHandler: !!(role && role.handler===true), savedAt: savedAt || now });
+    return 'none';
+  }
+  if(!nameOk || !mailOk || !role || !UUID_RE.test(String(d.submissionId||''))) return drop();
+  const isHandler = role.handler === true;
+  const quiz = isHandler ? QUIZ_GENERAL_EN.concat(QUIZ_HANDLER_EN) : QUIZ_GENERAL_EN;
+  const src = (d.answers && typeof d.answers==='object') ? d.answers : {};
+  const answers = {}; let answered = 0, score = 0;
+  quiz.forEach((item,i)=>{
+    const v = src['q'+i];
+    if(Number.isInteger(v) && v >= 0 && v < item.o.length){ answers['q'+i] = v; answered++; if(v===item.a) score++; }
+  });
+  const complete = answered === quiz.length;
+  const pct = complete ? Math.round((score/quiz.length)*100) : 0;
+  const passed = complete && pct >= 80;
+  const base = { name, email, email2:email, role:role.v, isHandler, answers, submissionId:String(d.submissionId), startedAt:numOr(d.startedAt, now) };
+
+  if(d.phase === 'cert'){
+    const issued = Date.parse(d.completedAtIso);
+    if(!passed || !VERIFY_RE.test(String(d.verifyId||'')) || !YMD_RE.test(String(d.completedOn||'')) || !YMD_RE.test(String(d.validThroughOn||''))
+       || !Number.isFinite(issued) || now - issued > KEEP_MS) return drop();
+    Object.assign(S, blankState(lang), base, { phase:'cert', score, pct, passed:true, acknowledged:true,
+      trainingVersion: /^v\d{1,4}$/.test(String(d.trainingVersion||'')) ? d.trainingVersion : TRAINING_VERSION,
+      verifyId:d.verifyId, completedAtIso:d.completedAtIso, completedOn:d.completedOn, validThroughOn:d.validThroughOn,
+      certLang: (d.certLang==='es' || d.certLang==='en') ? d.certLang : lang,
+      pdfBase64: (typeof d.pdfBase64==='string' && B64_RE.test(d.pdfBase64)) ? d.pdfBase64 : '',
+      emailStatus: cleanStatus(d.emailStatus), downloaded: d.downloaded===true, savedAt: savedAt || now });
+    return 'cert';
+  }
+  if(!savedAt || now - savedAt > KEEP_MS) return drop();
+  if(d.trainingVersion !== TRAINING_VERSION){
+    Object.assign(S, blankState(lang), { name, email, email2:email, role:role.v, isHandler, savedAt:now });
+    return 'updated';
+  }
+  const n = GENERAL_EN.length + (isHandler ? HANDLER_EN.length : 0);
+  let phase = d.phase;
+  if(phase==='result' && !complete) phase = 'assessment';
+  if((phase==='ack' || phase==='recording') && !passed) phase = complete ? 'result' : 'assessment';
+  if(phase==='recording' && d.acknowledged !== true) phase = 'ack';
+  const graded = phase==='result' || phase==='ack' || phase==='recording';
+  Object.assign(S, blankState(lang), base, { phase,
+    step: Number.isInteger(d.step) ? Math.min(Math.max(d.step,0), n-1) : 0,
+    score: graded ? score : 0, pct: graded ? pct : 0, passed: graded && passed,
+    acknowledged: phase==='recording', trainingVersion:TRAINING_VERSION, savedAt });
+  return 'resume';
+}
+/* "Start over" and "Train another person": forget everything on this device. */
+function startOver(){
+  RUN++; clearTimeout(TIMERS.slow); clearTimeout(TIMERS.auto); TIMERS.slow = 0; TIMERS.auto = 0;
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  const ok = UI.storageOk;
+  Object.assign(S, blankState(S.lang));
+  Object.assign(UI, blankUI(), { storageOk: ok });
+  viewWelcome();
+}
+
+/* ---------- Chrome, focus, announcements ---------- */
+function renderChrome(){
+  const t = tt(), busy = S.phase==='recording';
+  el('subt').textContent = t.subt;
+  el('pill').textContent = t.pill;
+  el('foot').innerHTML = t.footer;
+  document.documentElement.lang = S.lang;
+  document.title = t.docTitle;
+  [['langEn','en'],['langEs','es']].forEach(p=>{
+    const b = el(p[0]), on = S.lang===p[1];
+    b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.disabled = busy;
+  });
+  el('langGroup').setAttribute('aria-label', t.langGroup);
+  pbar.setAttribute('aria-label', t.progressLabel);
+  const sb = el('stagingBanner'); sb.textContent = t.staging; sb.hidden = !IS_STAGING;
+}
+function afterRender(o){
+  persist();
+  if(!(o && o.keepFocus)){ const h = app.querySelector('h1'); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } }
+  if(!(o && o.keepScroll)) window.scrollTo(0,0);
+}
+function announce(msg){ document.getElementById('live').textContent = msg; }
+function stagesHtml(cur){
+  const t = tt();
+  return `<ol class="stages" id="stages" aria-label="${t.stagesLabel}">` + t.stageNames.map((nm,i)=>{
+    const k = i+1, cls = k<cur ? 'done' : (k===cur ? 'now' : '');
+    return `<li class="${cls}"${k===cur?' aria-current="step"':''}><span class="sn" aria-hidden="true">${k<cur?'✓':k}</span><span class="sof">${t.stageOf(k, t.stageNames.length)} · </span><span class="sl">${nm}</span></li>`;
+  }).join('') + `</ol>`;
+}
+
+function renderModuleBody(body){
+  let h = "";
+  body.forEach(b=>{
+    if(b.h) h += `<h3>${b.h}</h3>`;
+    if(b.p) h += `<p>${b.p}</p>`;
+    if(b.ul) h += `<ul class="clean">${b.ul.map(li=>`<li>${li}</li>`).join('')}</ul>`;
+    if(b.callout) h += `<div class="callout">${b.callout}</div>`;
+    if(b.warn) h += `<div class="callout warn">${b.warn}</div>`;
+    if(b.emailEg){ const e=b.emailEg;
+      h += `<div class="example"><div class="ex-label">${e.label}</div><div class="email"><div class="hdr">`+
+           `<div class="row"><span class="k">${e.fromK||'From'}:</span><span>${e.from}</span></div>`+
+           `<div class="row"><span class="k">${e.subjK||'Subject'}:</span><span>${e.subject}</span></div></div>`+
+           `<div class="bod">${e.body}</div></div></div>`;
+    }
+    if(b.compare){ const c=b.compare;
+      h += `<div class="compare">`+
+           `<div class="col good"><h4>✓ ${c.good.label}</h4><ul>${c.good.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`+
+           `<div class="col bad"><h4>✕ ${c.bad.label}</h4><ul>${c.bad.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`;
+    }
+  });
+  return h;
+}
+
+/* ---------- WELCOME (also: fix-details mode, resume card, resend panel) ---------- */
+function validateDetails(v){
+  const t = tt(), errs = {};
+  const name = String(v.name||'').normalize('NFC').replace(/\s+/g,' ').trim();
+  /* Same order as the server: empty or too short, then the character rules, then a dot glued to a word
+     (a web address, or a name typed without the space after a period). */
+  if(Array.from(name).length < 2) errs.nm = t.errName;
+  else if(!NAME_OK.test(name) || !NAME_LATIN.test(name)) errs.nm = t.errNameLatin;
+  else if(NAME_DOMAIN_LIKE.test(name)) errs.nm = t.errNameDots;
+  const email = String(v.email||'').trim().toLowerCase(), email2 = String(v.email2||'').trim().toLowerCase();
+  if(!emailOk(email)) errs.em = t.errEmail;
+  if(email2 !== email) errs.em2 = t.errEmailMatch;
+  else if(!email2) errs.em2 = t.errEmail;
+  const role = roleOf(v.role);
+  if(!role) errs.rl = t.errRole;
+  return { name, email, role: role ? role.v : '', isHandler: !!(role && role.handler===true), errs };
+}
+function beginTraining(v){
+  Object.assign(S, blankState(S.lang), { name:v.name, email:v.email, email2:v.email, role:v.role, isHandler:v.isHandler,
+    submissionId:newId(), startedAt:Date.now(), trainingVersion:TRAINING_VERSION, phase:"module", step:0, savedAt:Date.now() });
+  S.modules = curModules();
+  Object.assign(UI, blankUI(), { storageOk: UI.storageOk });
+  renderModule();
+}
+function saveDetails(v){
+  const roleChanged = v.role !== S.role;
+  UI.fix = ""; UI.draft = null; UI.errCode = ""; UI.failCount = 0;
+  if(roleChanged){ beginTraining(v); return; }          // a different role means a different track
+  S.name = v.name; S.email = v.email; S.email2 = v.email;
+  S.submissionId = newId(); S.acknowledged = false; S.phase = "ack"; S.savedAt = Date.now();
+  renderAck();
+}
+function openFix(kind){
+  UI.fix = kind; UI.errCode = "";
+  UI.draft = { name:S.name, email:S.email, email2:S.email, role:S.role };
+  viewWelcome({keepFocus:true});
+  const f = el('nm'); if(f) f.focus();
+}
+
+function viewWelcome(o){
+  renderChrome();
+  if(UI.resume){ viewResume(o); return; }
+  const t = tt(), fix = UI.fix, v = fix ? UI.draft : S;
+  setProgress(fix ? 99 : 2);
+  let notes = '';
+  if(!UI.storageOk) notes += `<div class="callout warn" id="storageNote">${t.storageNote}</div>`;
+  if(!fix && UI.notice==='updated') notes += `<div class="callout" id="updatedNote">${t.updatedNote}</div>`;
+  if(fix==='name') notes += `<div class="callout warn" id="errCard" role="alert" data-code="name_not_printable">${t.fixName} ${t.fixKept}</div>`;
+  if(fix==='edit') notes += `<div class="callout" id="fixNote">${t.fixKept}</div>`;
+  const head = fix
+    ? `<div class="modtag">${t.ackTag}</div><h1>${t.stageNames[0]}</h1>`
+    : `<img class="welcome-logo" src="lifeline_logo.png" alt="Lifeline Wellness Institute" />
+    <h1 class="center">${t.welcomeTitle}</h1>
+    <p class="lead center">${t.welcomeLead}</p>
+    <div class="facts" id="facts"></div>`;
+  app.innerHTML = `
+  ${stagesHtml(fix ? 4 : 1)}
+  <div class="card">
+    ${head}
+    ${notes}
+    <form novalidate id="welcomeForm">
+      <div class="field"><label for="nm">${t.nameLabel}</label>
+        <input id="nm" type="text" autocomplete="name" maxlength="80" enterkeyhint="next" placeholder="${t.namePh}" value="${esc(v.name)}" aria-describedby="nmErr" />
+        <div class="ferr" id="nmErr"></div></div>
+      <div class="field"><label for="em">${t.emailLabel}</label>
+        <input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="${esc(v.email)}" aria-describedby="emErr" />
+        <div class="ferr" id="emErr"></div></div>
+      <div class="field"><label for="em2">${t.email2Label}</label>
+        <input id="em2" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="${esc(v.email2)}" aria-describedby="em2Err" />
+        <div class="ferr" id="em2Err" aria-live="polite"></div></div>
+      <div class="field"><label for="rl">${t.roleLabel}</label>
+        <select id="rl" aria-describedby="rlErr ${fix?'roleNote':'trackNote'}">${ROLES.map(r=>`<option value="${esc(r.v)}" ${r.v===v.role?'selected':''}>${esc(r[S.lang])}</option>`).join('')}</select>
+        <div class="ferr" id="rlErr"></div></div>
+      ${fix ? `<div class="callout warn" id="roleNote" hidden>${t.roleRestart}</div>` : `<div class="callout" id="trackNote"></div>`}
+      <div class="btnrow">
+        <span class="small">${fix ? '' : t.privacy}</span>
+        <button class="btn" id="startBtn" type="submit">${fix ? t.fixSave : t.begin}</button>
+      </div>
+    </form>
+    ${fix ? '' : resendHtml()}
+  </div>`;
+  const nm = el('nm'), em = el('em'), em2 = el('em2'), rl = el('rl');
+  const clearErr = id=>{ el(id+'Err').textContent = ''; el(id).removeAttribute('aria-invalid'); };
+  function paintRole(){
+    const r = roleOf(rl.value), isH = !!(r && r.handler===true), t2 = tt();
+    if(fix){ el('roleNote').hidden = !(r && r.v !== S.role); return; }
+    el('trackNote').innerHTML = r ? (isH ? t2.trackHandler : t2.trackCore) : t2.trackDefault;
+    el('facts').innerHTML = [t2.factMin(trackMinutes(isH)), t2.factModules(modulesFor(isH).length), t2.factPass, t2.factCert].map(x=>`<span>${x}</span>`).join('');
+  }
+  /* The mismatch shows on blur of the confirm field, or once it is as long as the first field. */
+  function checkMatch(onBlur){
+    const a = em.value.trim().toLowerCase(), b = em2.value.trim().toLowerCase(), box = el('em2Err');
+    if(a === b || !b){ if(box.textContent === tt().errEmailMatch) clearErr('em2'); return; }
+    if(onBlur || b.length >= a.length){ box.textContent = tt().errEmailMatch; em2.setAttribute('aria-invalid','true'); }
+  }
+  nm.addEventListener('input', ()=>{ v.name = nm.value; clearErr('nm'); });
+  em.addEventListener('input', ()=>{ v.email = em.value; clearErr('em'); if(em.value.trim().toLowerCase() === em2.value.trim().toLowerCase()) clearErr('em2'); });
+  em2.addEventListener('input', ()=>{ v.email2 = em2.value; if(el('em2Err').textContent !== tt().errEmailMatch) clearErr('em2'); checkMatch(false); });
+  em2.addEventListener('blur', ()=>checkMatch(true));
+  rl.addEventListener('change', ()=>{ v.role = rl.value; clearErr('rl'); paintRole(); });
+  paintRole();
+  el('welcomeForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const r = validateDetails({ name:nm.value, email:em.value, email2:em2.value, role:rl.value });
+    let first = null;
+    ['nm','em','em2','rl'].forEach(id=>{
+      const msg = r.errs[id] || '';
+      el(id+'Err').textContent = msg;
+      if(msg){ el(id).setAttribute('aria-invalid','true'); if(!first) first = el(id); } else el(id).removeAttribute('aria-invalid');
+    });
+    if(first){ first.focus(); return; }
+    if(fix) saveDetails(r); else beginTraining(r);
+  });
+  wireResend();
+  afterRender(o);
+}
+
+function viewResume(o){
+  const t = tt(), kind = UI.resume, nm = esc(firstName());
+  let msg;
+  if(kind==='cert') msg = t.certIssued(esc(shortName()), esc(fmtDate(S.completedOn)));
+  else if(S.phase==='module') msg = t.resumeModule(nm, S.step+1, modulesFor(S.isHandler).length);
+  else if(S.phase==='assessment') msg = t.resumeAssess(nm);
+  else msg = S.passed ? t.resumePassed(nm) : t.resumeFailed(nm);
+  setProgress(phaseProgress());
+  app.innerHTML = `
+  ${stagesHtml(phaseStage())}
+  <div class="card">
+    <img class="welcome-logo" src="lifeline_logo.png" alt="Lifeline Wellness Institute" />
+    <h1 class="center">${t.welcomeTitle}</h1>
+    <div class="resume" id="resumeCard" data-kind="${kind==='cert'?'cert':'progress'}" data-phase="${esc(S.phase)}">
+      ${UI.resumeAsk ? `
+      <p class="resume-msg" id="resumeAskMsg">${t.resumeAsk(nm)}</p>
+      <div class="btnrow">
+        <button class="btn secondary" type="button" id="resumeCancel" aria-describedby="resumeAskMsg">${t.cancel}</button>
+        <button class="btn danger" type="button" id="resumeConfirm">${t.resumeErase}</button>
+      </div>` : `
+      <p class="resume-msg" id="resumeMsg">${msg}</p>
+      <div class="btnrow">
+        <button class="linkbtn" type="button" id="resumeNotMe">${kind==='cert' ? t.someoneElse : t.resumeNotMe(nm)}</button>
+        <button class="btn" type="button" id="resumeContinue">${kind==='cert' ? t.showCert : t.resumeContinue}</button>
+      </div>`}
+    </div>
+  </div>`;
+  if(UI.resumeAsk){
+    el('resumeCancel').addEventListener('click', ()=>{ UI.resumeAsk = false; viewWelcome({keepFocus:true, keepScroll:true}); el('resumeNotMe').focus(); });
+    el('resumeConfirm').addEventListener('click', startOver);
+  } else {
+    el('resumeNotMe').addEventListener('click', ()=>{ UI.resumeAsk = true; viewWelcome({keepFocus:true, keepScroll:true}); el('resumeCancel').focus(); });
+    el('resumeContinue').addEventListener('click', ()=>{ UI.resume = ""; UI.resumeAsk = false; renderCurrent(); });
+  }
+  afterRender(o);
+}
+
+/* Resend panel. The honeypot field exists only in this form. */
+function resendInner(){
+  const t = tt();
+  if(UI.resendDone) return `<p class="callout" id="resendMsg" tabindex="-1">${t.resendDone(esc(UI.resendDone))}</p>`;
+  const err = UI.resendErr==='busy' ? t.resendBusy : UI.resendErr==='net' ? t.netError : '';
+  return `
+      <form novalidate id="resendForm">
+        <div class="field"><label for="resendEmail">${t.resendLabel}</label>
+          <input id="resendEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" value="${esc(UI.resendEmail)}" aria-describedby="resendEmailErr resendNote" />
+          <div class="ferr" id="resendEmailErr"></div></div>
+        <div class="hp" aria-hidden="true">
+          <label for="hp_field">Leave this field empty</label>
+          <input id="hp_field" name="lwi_training_ref" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
+        </div>
+        <button class="btn secondary" id="resendBtn" type="submit"${UI.resendBusy?' disabled':''}>${UI.resendBusy ? t.sending : t.resendBtn}</button>
+        <p class="small" id="resendNote">${t.resendNote(esc(fmtDate(LAUNCH_DATE)))}</p>
+      </form>
+      <p class="ferr" id="resendMsg" role="alert" tabindex="-1">${err}</p>`;
+}
+function resendHtml(){
+  return `
+    <div class="resend">
+      <button type="button" class="linkbtn" id="resendToggle" aria-expanded="${UI.resendOpen?'true':'false'}" aria-controls="resendPanel">${tt().resendToggle}</button>
+      <div id="resendPanel"${UI.resendOpen?'':' hidden'}>${resendInner()}</div>
+    </div>`;
+}
+async function sendResend(email, honeypot){
+  const ctrl = new AbortController(), timer = setTimeout(()=>ctrl.abort(), 30000);
+  try{
+    const headers = {'Content-Type':'application/json'}; if(IS_STAGING) headers['x-staging-mode'] = 'true';
+    const res = await fetch(API_URL + "/resend", { method:'POST', headers, body: JSON.stringify({ email, honeypot }), signal: ctrl.signal, cache:'no-store' });
+    return res.status === 202 ? 'done' : 'busy';
+  }catch(e){ return 'net'; }
+  finally{ clearTimeout(timer); }
+}
+function wireResendForm(){
+  const form = el('resendForm'); if(!form) return;
+  const f = el('resendEmail');
+  f.addEventListener('input', ()=>{ UI.resendEmail = f.value; el('resendEmailErr').textContent = ''; f.removeAttribute('aria-invalid'); });
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    if(UI.resendBusy) return;
+    const email = f.value.trim().toLowerCase();
+    if(!emailOk(email)){ el('resendEmailErr').textContent = tt().errEmail; f.setAttribute('aria-invalid','true'); f.focus(); return; }
+    const hp = el('hp_field').value, run = RUN;
+    const hadFocus = document.activeElement === el('resendBtn');   // read before disabling: a disabled button drops focus
+    UI.resendBusy = true; UI.resendErr = "";
+    el('resendBtn').disabled = true; el('resendBtn').textContent = tt().sending; el('resendMsg').textContent = '';
+    announce(tt().sending);
+    const out = await sendResend(email, hp);
+    if(run !== RUN) return;
+    UI.resendBusy = false;
+    if(out === 'done'){ UI.resendDone = email; UI.resendEmail = ""; } else UI.resendErr = out;
+    const panel = el('resendPanel'); if(!panel) return;
+    if(out === 'done'){ panel.innerHTML = resendInner(); el('resendMsg').focus(); return; }
+    const btn = el('resendBtn'), msg = el('resendMsg');
+    if(btn){ btn.disabled = false; btn.textContent = tt().resendBtn; if(hadFocus) btn.focus(); }
+    if(msg) msg.textContent = out==='busy' ? tt().resendBusy : tt().netError;
+  });
+}
+function wireResend(){
+  const tg = el('resendToggle'); if(!tg) return;
+  tg.addEventListener('click', ()=>{
+    UI.resendOpen = !UI.resendOpen;
+    tg.setAttribute('aria-expanded', UI.resendOpen ? 'true' : 'false');
+    el('resendPanel').hidden = !UI.resendOpen;
+    if(UI.resendOpen){ const f = el('resendEmail') || el('resendMsg'); if(f) f.focus(); }
+  });
+  wireResendForm();
+}
+
+/* ---------- MODULE ---------- */
+function renderModule(o){
+  renderChrome();
+  const t = tt(); const m = S.modules[S.step]; const n = S.modules.length;
+  setProgress( 4 + (S.step/(n+1))*88 );
+  const dots = S.modules.map((_,i)=>`<i class="${i<S.step?'done':(i===S.step?'now':'')}"></i>`).join('');
+  app.innerHTML = `
+  ${stagesHtml(2)}
+  <div class="card">
+    <div class="modtag">${t.modTag(S.step+1, n, moduleMinutes(m))}</div>
+    <h1>${m.title}</h1>
+    <div class="stepdots" aria-hidden="true">${dots}</div>
+    <div style="margin-top:18px">${renderModuleBody(m.body)}</div>
+    <div class="btnrow">
+      <div class="left">${S.step>0?`<button class="btn secondary" type="button" id="prev">${t.back}</button>`:''}</div>
+      <button class="btn" type="button" id="next">${S.step < n-1 ? t.next : t.toAssessment}</button>
+    </div>
+  </div>`;
+  el('next').addEventListener('click', ()=>{
+    S.savedAt = Date.now();
+    if(S.step < n-1){ S.step++; renderModule(); }
+    else { S.phase="assessment"; S.answers={}; renderAssessment(); }
+  });
+  const prev = el('prev');
+  if(prev) prev.addEventListener('click', ()=>{ S.step--; S.savedAt = Date.now(); renderModule(); });
+  afterRender(o);
+}
+
+/* ---------- ASSESSMENT ---------- */
+function answeredCount(){ return activeQuiz().filter((_,i)=>S.answers['q'+i]!=null).length; }
+function quizHtml(quiz, graded){
+  const t = tt();
+  return quiz.map((item,qi)=>{
+    const chosen = S.answers['q'+qi], pre = graded ? 'g' : 'q';
+    return `
+        <div class="q" data-q="${qi}" role="radiogroup" aria-labelledby="${pre}t${qi}">
+          <div class="qtext" id="${pre}t${qi}">${qi+1}. ${item.q}</div>
+          ${item.o.map((opt,oi)=>{
+            const right = graded && oi===item.a, miss = graded && oi===chosen && chosen!==item.a;
+            const tag = right ? `<em class="otag">${t.tagCorrect}</em>` : (miss ? `<em class="otag">${t.tagYours}</em>` : '');
+            return `<label class="opt${right?' correct':''}${miss?' wrong':''}"><input type="radio" name="${pre}${qi}" value="${oi}" ${chosen===oi?'checked':''} ${graded?'disabled':''}><span>${opt}${tag}</span></label>`;
+          }).join('')}
+          ${graded ? `<div class="feedback show ${chosen===item.a?'good':'bad'}">${esc((chosen===item.a ? t.correct : t.wrong) + item.e)}</div>` : ''}
+        </div>`;
+  }).join('');
+}
+function renderAssessment(o){
+  renderChrome(); setProgress(94);
+  const t = tt(); const quiz = activeQuiz();
+  app.innerHTML = `
+  ${stagesHtml(3)}
+  <div class="card">
+    <div class="modtag">${t.assessTag}</div>
+    <h1>${t.assessTitle}</h1>
+    <p class="lead">${t.assessLead(quiz.length)}</p>
+    <div class="quiz" id="quiz">${quizHtml(quiz, false)}
+    </div>
+    <div class="btnrow">
+      <span class="small" id="acount">${t.answered(answeredCount(), quiz.length)}</span>
+      <button class="btn" type="button" id="grade" aria-describedby="acount" ${answeredCount()<quiz.length?'disabled':''}>${t.submit}</button>
+    </div>
+  </div>`;
+  const grade = el('grade');
+  el('quiz').addEventListener('change', e=>{
+    const nm = e.target && e.target.name;
+    if(!nm || !/^q\d+$/.test(nm)) return;
+    S.answers[nm] = parseInt(e.target.value,10); S.savedAt = Date.now(); persist();
+    const answered = answeredCount();
+    el('acount').textContent = tt().answered(answered, quiz.length);
+    grade.disabled = answered < quiz.length;
+  });
+  grade.addEventListener('click', ()=>{
+    /* Shown to the trainee at once. The server grades the same answers again and its result is the record. */
+    const correct = quiz.filter((item,qi)=>S.answers['q'+qi]===item.a).length;
+    S.score = correct; S.pct = Math.round((correct/quiz.length)*100); S.passed = S.pct >= 80;
+    S.phase = "result"; S.savedAt = Date.now();
+    renderResult();
+    announce(`${S.passed ? tt().passedTag : tt().failTag}. ${S.pct}%.`);
+  });
+  afterRender(o);
+}
+
+/* ---------- RESULT ---------- */
+function renderResult(o){
+  renderChrome(); setProgress(97);
+  const t = tt(); const quiz = activeQuiz(); const total = quiz.length;
+  if(S.passed){
+    app.innerHTML = `
+    ${stagesHtml(3)}
+    <div class="card center">
+      <div class="modtag" id="resTag" style="color:var(--ok)">${t.passedTag}</div>
+      <h1 class="scorebig" id="resScore" aria-labelledby="resTag resScore" style="color:var(--ok)">${S.pct}%</h1>
+      <p class="lead">${t.passedLead(S.score, total, esc(firstName()))}</p>
+      <p>${t.oneLast}</p>
+      <div class="btnrow mid"><button class="btn" type="button" id="toAck">${t.continueAck}</button></div>
+    </div>`;
+    el('toAck').addEventListener('click', ()=>{ S.phase="ack"; S.savedAt = Date.now(); renderAck(); });
+  } else {
+    app.innerHTML = `
+    ${stagesHtml(3)}
+    <div class="card center">
+      <div class="modtag" id="resTag" style="color:var(--danger)">${t.failTag}</div>
+      <h1 class="scorebig" id="resScore" aria-labelledby="resTag resScore" style="color:var(--danger)">${S.pct}%</h1>
+      <p class="lead">${t.failLead(S.score, total)}</p>
+      <div class="btnrow mid">
+        <button class="btn secondary" type="button" id="review">${t.reviewModules}</button>
+        <button class="btn" type="button" id="retry">${t.retake}</button>
+      </div>
+    </div>
+    <div class="card graded" id="gradedQuiz">
+      <h2>${t.yourAnswers}</h2>
+      <div class="quiz">${quizHtml(quiz, true)}
+      </div>
+      <div class="btnrow mid"><button class="btn" type="button" id="retryBottom">${t.retake}</button></div>
+    </div>`;
+    const retake = ()=>{ S.answers={}; S.score=0; S.pct=0; S.passed=false; S.phase="assessment"; S.savedAt = Date.now(); renderAssessment(); };
+    el('retry').addEventListener('click', retake);
+    el('retryBottom').addEventListener('click', retake);
+    el('review').addEventListener('click', ()=>{ S.answers={}; S.score=0; S.pct=0; S.passed=false; S.step=0; S.phase="module"; S.savedAt = Date.now(); S.modules = curModules(); renderModule(); });
+  }
+  afterRender(o);
+}
+
+/* ---------- ACKNOWLEDGMENT ---------- */
+function renderAck(o){
+  renderChrome(); setProgress(99);
+  if(UI.errCode){ renderError(o); return; }
+  const t = tt();
+  const track = S.isHandler ? t.ackTrackHandler : t.ackTrackCore;
+  app.innerHTML = `
+  ${stagesHtml(4)}
+  <div class="card">
+    <div class="modtag">${t.ackTag}</div>
+    <h1>${t.ackTitle}</h1>
+    <div class="ack">
+      <p>${t.ackStmt(esc(S.name), esc(S.role), track)}</p>
+      <p>${t.ackStmt2}</p>
+      <p class="small">${t.ackStmt3}</p>
+    </div>
+    <p class="ackmail"><span id="ackEmail">${t.ackEmail(esc(S.email))}</span> <button class="linkbtn" type="button" id="editDetails">${t.editDetails}</button></p>
+    <label class="checkrow"><input type="checkbox" id="ackbox" /><span id="ackConfirmTxt">${t.ackConfirm}</span></label>
+    <div class="btnrow">
+      <span class="small">${t.scoreRecorded} <b>${S.pct}%</b></span>
+      <button class="btn" type="button" id="issue" aria-describedby="ackConfirmTxt" disabled>${t.issue}</button>
+    </div>
+  </div>`;
+  const box = el('ackbox'), issue = el('issue');
+  box.addEventListener('change', ()=>{ issue.disabled = !box.checked; });
+  issue.addEventListener('click', ()=>{ if(box.checked) submitCompletion(); });
+  el('editDetails').addEventListener('click', ()=>openFix('edit'));
+  afterRender(o);
+}
+
+/* ---------- RECORDING + ERRORS ---------- */
+function renderRecording(o){
+  renderChrome(); setProgress(99);
+  app.innerHTML = `
+  ${stagesHtml(4)}
+  <div class="card center" id="recording" aria-busy="true">
+    <div class="spinner" aria-hidden="true"></div>
+    <h1 class="rec" id="recMsg">${tt().recording}</h1>
+  </div>`;
+  afterRender(o);
+}
+function showSlow(){
+  const m = el('recMsg'); if(!m || S.phase !== 'recording') return;
+  if(m.textContent !== tt().recSlow){ m.textContent = tt().recSlow; announce(tt().recSlow); }
+}
+function renderError(o){
+  const t = tt(), code = UI.errCode, ref = esc(refCode());
+  const retry = `<button class="btn" type="button" id="retryBtn">${t.tryAgain}</button>`;
+  let msg, extra = '', btns = '';
+  if(code==='offline'){ msg = t.errOffline; btns = retry; }
+  else if(code==='unsupported_version'){ msg = t.errVersion; btns = `<button class="btn" type="button" id="reloadBtn">${t.reload}</button>`; }
+  else if(code==='rate_limited'){ msg = t.errRate; btns = retry; }
+  else if(code==='recipient_cap'){ msg = t.errCap; extra = `<div id="capBox" aria-live="off"></div>`; }   // spoken through #live, not twice
+  else if(DETAIL_CODES.has(code)){ msg = t.errDetails(ref); btns = `<button class="btn" type="button" id="editDetails">${t.editDetails}</button>`; }
+  else { msg = t.errRetry; btns = retry; if(UI.failCount >= 3) extra = `<p id="errStill">${t.errStill(ref)}</p>`; }
+  app.innerHTML = `
+  ${stagesHtml(4)}
+  <div class="card errcard" id="errCard" role="alert" data-code="${esc(code)}">
+    <div class="modtag" style="color:var(--danger)">${t.ackTag}</div>
+    <h1>${t.errTitle}</h1>
+    <p id="errMsg">${msg}</p>
+    ${extra}
+    ${btns ? `<div class="btnrow">${btns}</div>` : ''}
+  </div>`;
+  const rb = el('retryBtn'); if(rb) rb.addEventListener('click', ()=>submitCompletion());
+  const ed = el('editDetails'); if(ed) ed.addEventListener('click', ()=>openFix('edit'));
+  const rl = el('reloadBtn');
+  if(rl) rl.addEventListener('click', ()=>{ S.trainingVersion = ""; persist(); location.reload(); });   // the mismatch makes the reload start the modules again
+  paintCap();
+  afterRender(o);
+}
+/* The "already received 3 certificates" card offers the resend itself, so it is not a dead end. */
+function capHtml(){
+  const t = tt(), st = UI.capResend;
+  const msg = st==='done' ? t.resendDone(esc(S.email)) : st==='busy' ? t.resendBusy : st==='net' ? t.netError : '';
+  return (msg ? `<p class="${st==='done' ? 'callout' : 'ferr'}" id="capResendMsg" tabindex="-1">${msg}</p>` : '') +
+    (st==='done' ? '' : `<div class="btnrow"><button class="btn" type="button" id="capResend"${st==='sending'?' disabled':''}>${st==='sending' ? t.sending : t.capResend}</button></div>`);
+}
+function paintCap(){
+  const slot = el('capBox'); if(!slot) return;
+  slot.innerHTML = capHtml();
+  const b = el('capResend'); if(b) b.addEventListener('click', capResend);
+}
+async function capResend(){
+  if(UI.capResend === 'sending') return;
+  const run = RUN;
+  UI.capResend = 'sending';
+  const b = el('capResend');
+  const hadFocus = !!b && document.activeElement === b;      // read before disabling: a disabled button drops focus
+  if(b){ b.disabled = true; b.textContent = tt().sending; }
+  announce(tt().sending);
+  const out = await sendResend(S.email, "");
+  if(run !== RUN || UI.errCode !== 'recipient_cap') return;
+  UI.capResend = out;
+  paintCap();
+  announce(out==='done' ? tt().resendDone(S.email) : out==='busy' ? tt().resendBusy : tt().netError);
+  const f = out==='done' ? el('capResendMsg') : (hadFocus ? el('capResend') : null);
+  if(f) f.focus();
+}
+
+function completionBody(lang){
+  return {
+    submissionId: S.submissionId,
+    elapsedMs: Math.max(0, Date.now() - S.startedAt),
+    name: S.name, email: S.email, role: S.role, lang: lang,
+    answers: activeQuiz().map((_,i)=>S.answers['q'+i]),
+    acknowledged: true,
+    trainingVersion: S.trainingVersion
+  };
+}
+async function readResult(res){
+  let body = null;
+  try { if ((res.headers.get('content-type')||'').includes('application/json')) body = await res.json(); } catch(e){}
+  if(!body || typeof body !== 'object' || Array.isArray(body)) body = null;
+  /* A body that is not JSON (an HTML error page, a proxy page, a 404) is treated as "try again". */
+  const code = (body && typeof body.code === 'string' && body.code) || (res.status === 429 ? 'rate_limited' : (body && res.status >= 400 && res.status < 500 && res.status !== 404) ? 'invalid_request' : 'temporarily_unavailable');
+  return { ok: res.status === 200 || res.status === 201, status: res.status, code, body };
+}
+async function postJson(url, payload, timeoutMs){
+  const ctrl = new AbortController(), timer = setTimeout(()=>ctrl.abort(), timeoutMs);
+  try{
+    const headers = {'Content-Type':'application/json'}; if(IS_STAGING) headers['x-staging-mode'] = 'true';
+    const res = await fetch(url, { method:'POST', headers, body: JSON.stringify(payload), signal: ctrl.signal, cache:'no-store' });
+    return await readResult(res);
+  }catch(e){
+    const code = (e && e.name === 'AbortError') ? 'timeout' : (navigator.onLine === false ? 'offline' : 'network');
+    return { ok:false, status:0, code, body:null };
+  }finally{ clearTimeout(timer); }
+}
+/* Turns a raw result into { ok:true, body } or { ok:false, code } with a code this page knows. */
+function outcome(r){
+  if(r.ok){
+    const b = r.body;
+    const good = b && VERIFY_RE.test(String(b.verifyId||'')) && YMD_RE.test(String(b.completedOn||'')) && YMD_RE.test(String(b.validThroughOn||''));
+    return good ? { ok:true, body:b } : { ok:false, code:'temporarily_unavailable' };
+  }
+  let code = r.code;
+  if(!SERVER_CODES.has(code) && code!=='timeout' && code!=='network' && code!=='offline'){
+    code = r.status === 429 ? 'rate_limited' : (r.body && r.status >= 400 && r.status < 500 && r.status !== 404) ? 'invalid_request' : 'temporarily_unavailable';
+  }
+  return { ok:false, code };
+}
+function applySuccess(b, lang){
+  const sameCert = S.verifyId === b.verifyId;
+  S.verifyId = b.verifyId; S.completedOn = b.completedOn; S.validThroughOn = b.validThroughOn;
+  S.completedAtIso = (typeof b.completedAtIso==='string' && Number.isFinite(Date.parse(b.completedAtIso))) ? b.completedAtIso : (sameCert && S.completedAtIso) || new Date().toISOString();
+  if(typeof b.pdfBase64==='string' && B64_RE.test(b.pdfBase64)) S.pdfBase64 = b.pdfBase64; else if(!sameCert) S.pdfBase64 = "";
+  S.emailStatus = cleanStatus(b.emailStatus);
+  if(!sameCert || !S.certLang) S.certLang = lang;
+  if(!sameCert) S.downloaded = false;
+  S.acknowledged = true; S.phase = "cert"; S.savedAt = Date.now();
+}
+
+/* Sends the completion. The server grades the answers; no score is ever sent. */
+async function submitCompletion(){
+  if(UI.inFlight) return;
+  if(!S.passed || !UUID_RE.test(S.submissionId)){ S.phase = S.passed ? "ack" : "assessment"; renderCurrent(); return; }
+  const run = ++RUN, lang = S.lang;
+  UI.inFlight = true; UI.errCode = ""; UI.capResend = "";
+  if(!(S.startedAt > 0) || S.startedAt > Date.now()) S.startedAt = Date.now();   // a device clock set back must not stretch the wait below
+  S.acknowledged = true; S.phase = "recording"; S.savedAt = Date.now();
+  renderRecording(); announce(tt().recording);
+  TIMERS.slow = setTimeout(()=>{ if(run === RUN) showSlow(); }, 8000);
+  let out = null;
+  try{
+    /* Finishing quickly is never an error: wait out the server's minimum here, then send. The clock is
+       re-read every half second, and the 45 s abort only starts once the request is really sent. */
+    while(navigator.onLine !== false && Date.now() - S.startedAt < MIN_ELAPSED_MS){
+      await sleep(Math.max(1, Math.min(500, MIN_ELAPSED_MS - (Date.now() - S.startedAt))));
+      if(run !== RUN) return;
+    }
+    if(navigator.onLine === false) out = { ok:false, code:'offline' };
+    else {
+      for(let tries = 0; ; tries++){
+        out = outcome(await postJson(API_URL, completionBody(lang), 45000));
+        if(run !== RUN) return;
+        if(out.ok || out.code !== 'in_progress' || tries >= 6) break;
+        showSlow();                                   // another attempt holds the record: wait quietly and ask again
+        await sleep(5000);
+        if(run !== RUN) return;
+      }
+    }
+  } finally {
+    clearTimeout(TIMERS.slow);
+    if(run === RUN) UI.inFlight = false;
+  }
+  if(S.phase !== 'recording') return;                 // a late answer never replaces a screen the trainee has moved on from
+  if(out.ok){
+    applySuccess(out.body, lang);
+    renderCert();
+    announce(tt().certTitle + '. ' + statusText(S.email));
+    return;
+  }
+  S.phase = "ack";                                    // only a request that died mid-flight restores into "recording"
+  if(out.code === 'name_not_printable'){ openFix('name'); return; }
+  if(out.code !== 'offline') UI.failCount++;
+  UI.errCode = out.code;
+  renderAck();
+}
+
+/* ---------- CERTIFICATE ---------- */
+function statusKey(){
+  const es = S.emailStatus || {}, o = es.officer==='sent', tr = es.trainee==='sent';
+  if(o && tr) return 'both';
+  if(o) return 'officerOnly';
+  if(tr) return UI.autoReplayDone ? 'noOfficer' : 'traineeOnly';
+  return 'none';
+}
+function statusText(email){
+  const t = tt(), k = statusKey();
+  return k==='both' ? t.certBoth(email) : k==='officerOnly' ? t.certOfficerOnly(email) : k==='noOfficer' ? t.certNoOfficer(email) : k==='traineeOnly' ? t.certTraineeOnly(email) : t.certNone;
+}
+function paintEmailStatus(){
+  const box = el('emailStatus'); if(!box) return;
+  const t = tt(), k = statusKey();
+  box.innerHTML = statusText(esc(S.email)); box.setAttribute('data-status', k);
+  el('emailActions').innerHTML = (k==='officerOnly' || k==='none')
+    ? `<button class="btn secondary" type="button" id="retryEmail"${UI.replayBusy?' disabled':''}>${UI.replayBusy ? t.sending : t.retryEmail}</button>` : '';
+  const b = el('retryEmail'); if(b) b.addEventListener('click', ()=>replayEmails(false));
+}
+/* Replays the same submissionId: the server re-sends only the copies that failed. */
+async function replayEmails(auto){
+  if(S.phase !== 'cert') return;
+  if(UI.replayBusy || UI.inFlight){ if(auto) UI.autoPending = true; return; }
+  const run = RUN, lang = S.certLang || S.lang, hadPdf = !!S.pdfBase64;
+  const focused = document.activeElement && document.activeElement.id === 'retryEmail';
+  UI.replayBusy = true; paintEmailStatus();
+  if(!auto) announce(tt().sending);
+  const out = outcome(await postJson(API_URL, completionBody(lang), 45000));
+  if(run !== RUN || S.phase !== 'cert') return;
+  UI.replayBusy = false;
+  if(auto || UI.autoPending){ UI.autoReplayDone = true; UI.autoPending = false; }
+  if(out.ok) applySuccess(out.body, lang);
+  persist();
+  if(hadPdf !== !!S.pdfBase64){ renderCert({keepFocus:true, keepScroll:true}); }
+  else paintEmailStatus();
+  if(focused){ const f = el('retryEmail') || el('emailStatus'); if(f) f.focus(); }
+  if(!auto || out.ok) announce(statusText(S.email));
+}
+function certFileName(){
+  const safe = (S.name||'').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'') || 'Certificate';
+  return `HIPAA_Certificate_${safe}_${S.verifyId}.pdf`;
+}
+function certBlob(){
+  try{
+    const bin = atob(S.pdfBase64), u8 = new Uint8Array(bin.length);
+    for (let i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
+    return bin.length ? new Blob([u8], {type:'application/pdf'}) : null;
+  }catch(e){ return null; }
+}
+function lostPdf(){ S.pdfBase64 = ""; renderCert({keepFocus:true, keepScroll:true}); }
+async function saveCert(){
+  const blob = certBlob(); if(!blob){ lostPdf(); return; }
+  const fname = certFileName();
+  const file = (typeof File === 'function') ? new File([blob], fname, {type:'application/pdf'}) : null;
+  if (file && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], title:fname}); S.downloaded = true; persist(); return; } catch(e){ if (e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement('a'), {href:url, download:fname});
+  document.body.appendChild(a); a.click(); a.remove(); S.downloaded = true; persist();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function printCert(){
+  const blob = certBlob(); if(!blob){ lostPdf(); return; }
+  const url = URL.createObjectURL(blob);
+  const w = window.open(url, '_blank');               // opened inside the click, so pop-up blockers allow it
+  if(w){ try{ w.opener = null; }catch(e){} } else saveCert();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function paintCertResend(){
+  const b = el('resendBtn'), m = el('resendMsg'); if(!b || !m || S.phase !== 'cert') return;
+  const t = tt(), st = UI.certResend;
+  b.disabled = st==='sending'; b.textContent = st==='sending' ? t.sending : t.emailAgain; b.hidden = st==='done';
+  m.innerHTML = st==='done' ? t.resendDone(esc(S.email)) : st==='busy' ? t.resendBusy : st==='net' ? t.netError : '';
+}
+async function certResend(){
+  if(UI.certResend === 'sending') return;
+  const run = RUN;
+  UI.certResend = 'sending'; paintCertResend(); announce(tt().sending);
+  const out = await sendResend(S.email, "");
+  if(run !== RUN) return;
+  UI.certResend = out; paintCertResend();
+  const m = el('resendMsg'); if(m && S.phase === 'cert') m.focus();
+}
+function askBeforeClearing(){
+  el('againSlot').innerHTML = `
+    <div class="callout warn" id="againConfirm" role="alert">
+      <p id="againAskMsg">${tt().againAsk}</p>
+      <div class="btnrow">
+        <button class="btn secondary" type="button" id="againClear">${tt().againClear}</button>
+        <button class="btn" type="button" id="againDownload" aria-describedby="againAskMsg">${tt().againDownload}</button>
+      </div>
+    </div>`;
+  el('againClear').addEventListener('click', startOver);
+  el('againDownload').addEventListener('click', async ()=>{
+    await saveCert();
+    if(S.downloaded){ const slot = el('againSlot'); if(slot) slot.innerHTML = ''; const a = el('again'); if(a) a.focus(); }
+  });
+  el('againDownload').focus();
+}
+function renderCert(o){
+  renderChrome(); setProgress(100);
+  const t = tt(), hasPdf = !!S.pdfBase64;
+  const trackTxt = S.isHandler ? t.certTrackHandler : t.certTrackCore;
+  app.innerHTML = `
+  ${stagesHtml(4)}
+  <div class="card center" id="certScreen">
+    <div class="modtag">${t.certTag}</div>
+    <h1>${t.certTitle}</h1>
+    <p class="lead" id="emailStatus" tabindex="-1"></p>
+    <div id="emailActions" class="noprint"></div>
+    ${S.certLang && S.certLang !== S.lang ? `<p class="small" id="pdfLang">${S.certLang==='es' ? t.pdfInEs : t.pdfInEn}</p>` : ''}
+    <div class="certbox" id="certPreview"><div class="certbox-in">
+      <img src="lifeline_logo.png" alt="Lifeline Wellness Institute" />
+      <div class="cert-eyebrow">${t.certOfCompletion}</div>
+      <p class="cert-name">${esc(S.name)}</p>
+      <p class="cert-track">${esc(trackTxt)}</p>
+      <dl class="cert-meta">
+        <div><dt>${t.fScore}</dt><dd>${S.pct}%</dd></div>
+        <div><dt>${t.fCompleted}</dt><dd>${esc(fmtDate(S.completedOn))}</dd></div>
+        <div><dt>${t.fValid}</dt><dd>${esc(fmtDate(S.validThroughOn))}</dd></div>
+        <div class="wide"><dt>${t.fVerify}</dt><dd>${esc(S.verifyId)}</dd></div>
+        <div class="wide"><dt>${t.fVersion}</dt><dd>${esc(S.trainingVersion)}</dd></div>
+      </dl>
+    </div></div>
+    <p class="small" id="previewNote">${t.previewNote}</p>
+    <p class="print-note">${t.printNote}</p>
+    ${hasPdf ? `
+    <div class="btnrow mid">
+      <button class="btn secondary" type="button" id="printCert">${t.printCert}</button>
+      <button class="btn" type="button" id="dl">${t.dl}</button>
+    </div>
+    <p class="small hint noprint">${t.phoneHint}</p>` : `
+    <div class="callout warn noprint" id="noPdf">
+      <p>${t.certNoPdf(esc(fmtDate(S.completedOn)))}</p>
+      <button class="btn" type="button" id="resendBtn">${t.emailAgain}</button>
+      <p id="resendMsg" tabindex="-1" style="margin-top:10px"></p>
+    </div>`}
+    <p class="small noprint">${t.sharedHint}</p>
+    <div class="btnrow mid"><button class="btn ghost" type="button" id="again">${t.again}</button></div>
+    <div id="againSlot" class="noprint"></div>
+  </div>`;
+  paintEmailStatus();
+  if(hasPdf){
+    el('dl').addEventListener('click', ()=>saveCert());
+    el('printCert').addEventListener('click', printCert);
+  } else {
+    el('resendBtn').addEventListener('click', certResend);
+    paintCertResend();
+  }
+  el('again').addEventListener('click', ()=>{
+    const emailed = S.emailStatus && S.emailStatus.trainee === 'sent';
+    if(!!S.pdfBase64 && !S.downloaded && !emailed) askBeforeClearing(); else startOver();
+  });
+  /* One automatic replay, 30 s after an officer copy that did not go out. */
+  if((S.emailStatus||{}).officer !== 'sent' && !UI.autoReplayDone && !TIMERS.auto){
+    const run = RUN;
+    TIMERS.auto = setTimeout(()=>{ TIMERS.auto = 0; if(run === RUN && S.phase === 'cert') replayEmails(true); }, 30000);
+  }
+  afterRender(o);
+}
+
+/* ---------- language toggle + boot ---------- */
+function renderCurrent(o){
+  if(UI.resume || UI.fix || S.phase==='welcome') viewWelcome(o);
+  else if(S.phase==='module'){ S.modules = curModules(); renderModule(o); }
+  else if(S.phase==='assessment') renderAssessment(o);
+  else if(S.phase==='result') renderResult(o);
+  else if(S.phase==='ack') renderAck(o);
+  else if(S.phase==='cert') renderCert(o);
+  else if(S.phase==='recording'){ if(UI.inFlight) renderRecording(o); else submitCompletion(); }
+  else viewWelcome(o);
+}
+function setLang(lang){
+  if(lang===S.lang || S.phase==='recording') return;
+  S.lang = lang;
+  renderCurrent({keepFocus:true, keepScroll:true});    // the toggle keeps focus and the reading position
+}
+document.getElementById('langEn').addEventListener('click', ()=>setLang('en'));
+document.getElementById('langEs').addEventListener('click', ()=>setLang('es'));
+window.addEventListener('online', ()=>{ if(UI.errCode==='offline' && S.phase==='ack' && !UI.inFlight) submitCompletion(); });
+
+function boot(){
+  UI.storageOk = storageWorks();
+  const found = UI.storageOk ? restore() : 'none';
+  if(found==='resume') UI.resume = "progress";
+  else if(found==='cert') UI.resume = "cert";
+  else if(found==='updated') UI.notice = "updated";
+  viewWelcome({keepFocus:true, keepScroll:true});      // no focus move on first paint
+}
+if(!REDIRECTING) boot();
+</script>
+</body>
+</html>

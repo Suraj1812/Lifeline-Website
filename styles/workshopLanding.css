@@ -1,0 +1,388 @@
+/*
+ * Workshop landing-page design tokens, scoped to `.wk-page`.
+ *
+ * Tailwind is the CDN JIT build with no purge (index.html:298), so components use
+ * arbitrary values that reference these variables, e.g. `bg-[var(--wk-surface)]`.
+ * EVERY selector in this file must begin with `.wk-page` — the tokens are page-local
+ * and must not reach the rest of the site, which runs on the brand / dark Tailwind
+ * scale configured inline at index.html:302-347. Same pattern as styles/ontraport.css.
+ *
+ * Light is the pixel reference from the supplied design. `.dark .wk-page` is an
+ * adaptation — the design ships no dark theme. The `dark` class lives on <html>
+ * (components/ThemeContext.tsx), so `.dark .wk-page` resolves.
+ *
+ * The scoped class sets its own background-color and color. That is load-bearing:
+ * index.html:363-367 paints `html.dark body { background-color: #0F1419 }`, which
+ * would otherwise show through a cream page.
+ */
+
+/* Fraunces bold italic, used by the split host label only (`.wk-host-label`). It is
+   requested here and NOT added to the shared font link in index.html: one more weight
+   on that link makes Google serve a different italic file to every page, and that
+   re-renders the label on older workshop pages (measured: ~120 pixels shift by 1-2
+   levels). An @import must stay above every rule in this file. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700&display=swap");
+
+.wk-page {
+  /* --- the design's own 11 tokens --- */
+  --wk-turquoise:      #43BFB4;
+  --wk-turquoise-soft: #CFF1EC;
+  --wk-leaf:           #8FC97D;
+  --wk-leaf-soft:      #E3F4DC;
+  --wk-yellow:         #F4C24C;
+  --wk-yellow-soft:    #FDF0CE;
+  --wk-sky:            #EAF7F5;
+  --wk-cream:          #FFFCF5;
+  --wk-ink:            #204B44;
+  --wk-ink-soft:       #55685F;
+  --wk-line:           rgba(32, 75, 68, 0.14);
+
+  /* --- additions: the design hardcodes these outside its :root, and dark mode
+         cannot inherit them (a #fff card would be blinding) --- */
+  --wk-surface:        #FFFFFF;
+  --wk-accent-deep:    #23756C;
+
+  /* --- CTA. The design's #43BFB4 with white text is 2.25:1, which fails WCAG AA
+         for normal AND large text, on the primary conversion control of a health
+         site. #2A8A80 is the design's own deep turquoise at 4.16:1 — numerically
+         identical to the brand-primary button already shipped site-wide (4.17), so
+         this page is exactly as accessible as every other page. --- */
+  --wk-cta:            #2A8A80;
+  --wk-cta-hover:      #23756C;
+  --wk-cta-ink:        #FFFFFF;
+
+  background-color: var(--wk-cream);
+  color: var(--wk-ink);
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark .wk-page {
+  --wk-turquoise:      #4FC9BE;
+  --wk-turquoise-soft: #123832;
+  --wk-leaf:           #8FC97D;
+  --wk-leaf-soft:      #1B2E1B;
+  --wk-yellow:         #F0C25C;
+  --wk-yellow-soft:    #33280F;
+  --wk-sky:            #141B21;
+  --wk-cream:          #0F1419;   /* === index.html:365 html.dark body */
+  --wk-ink:            #E8ECEF;   /* === tailwind dark.text */
+  --wk-ink-soft:       #9BAAA6;
+  --wk-line:           rgba(232, 236, 239, 0.14);
+
+  --wk-surface:        #1A2027;   /* === tailwind dark.bgSecondary */
+  --wk-accent-deep:    #6FD8CC;
+
+  --wk-cta:            #35A99D;
+  --wk-cta-hover:      #45BDB0;
+  --wk-cta-ink:        #08120F;   /* dark ink on a light fill — standard inversion */
+}
+
+/* ── Typography ────────────────────────────────────────────────────────────
+   Applied here rather than in the Tailwind fontFamily block, so index.html's
+   site-wide `sans: Plus Jakarta Sans` / `serif: Playfair Display` are untouched.
+   Fallbacks degrade to a font already loaded on the page, which keeps the swap
+   visually small. */
+.wk-page h1,
+.wk-page h2,
+.wk-page h3,
+.wk-page h4,
+.wk-page .wk-display {
+  font-family: 'Fraunces', 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  color: var(--wk-ink);
+  /* Deliberately NO `margin: 0` here. This selector is 0,2,0 and would outrank a
+     Tailwind utility, so the reset silently defeated `mx-auto` on the register-band
+     heading and left it stuck against the wrap's left edge. Tailwind's preflight
+     already zeroes heading margins, so the reset was redundant anyway. Same trap as
+     the `padding` shorthand on .wk-wrap — never use a shorthand in this file for a
+     property a utility might set. */
+}
+.wk-page .wk-italic { font-style: italic; }
+.wk-page .wk-body   { font-family: 'Inter', 'Plus Jakarta Sans', sans-serif; }
+
+/* ── Host block, split layout ──────────────────────────────────────────────
+   For workshops dated from SPLIT_HOST_LAYOUT_FROM (utils/workshopStatus.ts). Older
+   pages keep the centred block and use none of these rules.
+
+   Sizes, weights and widths are set HERE, never with utilities: the heading rule
+   above and `.wk-page .wk-wrap` below both outrank a Tailwind class, so `font-bold`
+   on the label or `max-w-[760px]` on the wrap lose without any error. Keep this block
+   BELOW the heading rule — the label ties it on specificity and wins on order.
+   Longhand only, for the reason given at `.wk-wrap`. */
+.wk-page .wk-host-label {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  margin-bottom: 20px;
+}
+/* Shrinks to its content and stays centred, so a host with a short bio (or none) does
+   not sit left of centre under the centred label. */
+.wk-page .wk-host-list {
+  display: grid;
+  row-gap: 40px;
+  width: fit-content;
+  max-width: 760px;
+  margin-inline: auto;
+}
+/* Phone: small photo left, name and title beside it, bio underneath at full width. */
+.wk-page .wk-host-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "photo head"
+    "bio   bio";
+  column-gap: 14px;
+  row-gap: 16px;
+  align-items: center;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.wk-page .wk-host-row-nobio { grid-template-areas: "photo head"; }
+.wk-page .wk-host-photo {
+  grid-area: photo;
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  border-width: 3px;
+  border-style: solid;
+  border-color: var(--wk-turquoise-soft);
+  object-fit: cover;
+}
+.wk-page .wk-host-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--wk-turquoise-soft);
+  font-size: 40px;
+}
+.wk-page .wk-host-head  { grid-area: head; }
+.wk-page .wk-host-name  { font-size: 24px; font-weight: 600; line-height: 1.2; }
+.wk-page .wk-host-title { margin-top: 4px; font-size: 15px; color: var(--wk-ink-soft); }
+.wk-page .wk-host-bio   { grid-area: bio; font-size: 16px; color: var(--wk-ink-soft); white-space: pre-line; }
+@media (min-width: 720px) {
+  .wk-page .wk-host-label { margin-bottom: 28px; }
+  /* Photo left, spanning both rows; name and title top right, bio under them. */
+  .wk-page .wk-host-row {
+    grid-template-areas:
+      "photo head"
+      "photo bio";
+    grid-template-rows: auto 1fr;
+    column-gap: 36px;
+    row-gap: 14px;
+    align-items: start;
+  }
+  /* No bio: centre the name against the photo instead of pinning it to the top. */
+  .wk-page .wk-host-row-nobio {
+    grid-template-areas: "photo head";
+    grid-template-rows: auto;
+    align-items: center;
+  }
+  .wk-page .wk-host-photo   { width: 200px; height: 200px; border-radius: 18px; }
+  .wk-page .wk-host-initial { width: 96px; height: 96px; border-radius: 14px; }
+  .wk-page .wk-host-name    { font-size: 30px; }
+}
+
+/* ── Layout: the design's four breakpoints (900/860/720/600) are not Tailwind
+      defaults. Kept as plain media queries so this can be diffed against the
+      source HTML, rather than betting structural layout on arbitrary variants
+      from an unpinned CDN. Mobile-first. ───────────────────────────────────── */
+/* padding-INLINE, never the `padding` shorthand: `.wk-page .wk-wrap` has higher
+   specificity than a Tailwind utility, so a shorthand here would silently reset
+   padding-top and defeat `pt-24` on the hero — putting the breadcrumb underneath
+   the fixed Navbar. */
+.wk-page .wk-wrap    { max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+.wk-page .wk-section { padding: 60px 0; }
+@media (min-width: 720px) {
+  .wk-page .wk-wrap      { padding-inline: 32px; }
+  .wk-page .wk-section   { padding: 96px 0; }
+}
+
+/* Single column: badge, then poster, then copy. The poster leads so it is not
+   stranded below the CTAs; DOM order stays badge -> media -> copy with the h1 inside
+   the copy block, so a screen reader still meets the title before the body text.
+   No padding-bottom here — the hero rule below already provides the tail space, and
+   having both stacked 110px of empty gradient under the buttons. */
+.wk-page .wk-hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+.wk-page .wk-hero-badges { order: -2; }
+.wk-page .wk-hero-media  { order: -1; }
+.wk-page .wk-hero-copy   { order: 0; }
+@media (min-width: 900px) {
+  /* Two columns: badge above the copy in column one, poster spanning both rows in
+     column two. row-gap is separate from column-gap — a 56px row gap would shove the
+     badge miles above the h1. */
+  .wk-page .wk-hero-grid { grid-template-columns: 1.05fr 0.95fr; column-gap: 56px; row-gap: 16px; }
+  .wk-page .wk-hero-badges { grid-column: 1; grid-row: 1; order: 0; }
+  .wk-page .wk-hero-copy   { grid-column: 1; grid-row: 2; order: 0; }
+  .wk-page .wk-hero-media  { grid-column: 2; grid-row: 1 / span 2; order: 0; align-self: center; }
+  /* The hero gets a wider wrap than the body sections. Widening it — rather than
+     re-weighting the columns — makes the poster bigger WITHOUT squeezing the
+     headline: a long workshop title wrapped to six lines and stacked the meta pills
+     when the text column lost width. */
+  .wk-page .wk-hero .wk-wrap { max-width: 1240px; }
+  .wk-page .wk-hero-media { order: 0; }
+}
+
+.wk-page .wk-journey-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+@media (min-width: 860px) {
+  .wk-page .wk-journey-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+}
+
+.wk-page .wk-duo         { display: grid; grid-template-columns: 1fr; }
+.wk-page .wk-trio        { display: grid; grid-template-columns: 1fr; }
+/* Deliberate deviation from the design, which keeps a fixed 88px 1fr at every
+   width — at 320px that leaves ~190px for the body text. */
+.wk-page .wk-agenda-item { display: grid; grid-template-columns: 1fr; gap: 4px; }
+@media (min-width: 600px) {
+  .wk-page .wk-duo         { grid-template-columns: 1fr 1fr; }
+  .wk-page .wk-trio        { grid-template-columns: repeat(3, 1fr); }
+  .wk-page .wk-agenda-item { grid-template-columns: 88px 1fr; gap: 22px; }
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────────── */
+.wk-page .wk-hero {
+  background: linear-gradient(135deg, var(--wk-turquoise-soft) 0%, var(--wk-sky) 45%, var(--wk-yellow-soft) 100%);
+  position: relative;
+  overflow: hidden;
+}
+/*
+ * Logo-legibility scrim. Navbar.tsx:203 shows the WHITE logo whenever
+ * `isOverHero || isDark`, and isOverHero is a naive global `scrollY < 400`
+ * (Navbar.tsx:88-90) reset on every route change. Every other public page has a
+ * dark hero, so that assumption has always held — this near-white hero breaks it,
+ * leaving a white logo invisible for the first 400px in light mode. This keeps a
+ * dark backdrop over exactly the range the Navbar assumes. Page-scoped on purpose:
+ * fixing isOverHero properly touches a component on every public route.
+ */
+.wk-page .wk-hero-scrim {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  /* Just tall enough to sit behind the fixed Navbar (~88px) and fade out ABOVE the
+     breadcrumb, which uses ink tokens and must read against the pale hero itself. */
+  height: 100px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(32, 75, 68, 0.66) 0%,
+    rgba(32, 75, 68, 0.30) 62%,
+    rgba(32, 75, 68, 0) 100%
+  );
+}
+.wk-page .wk-hero-rule {
+  height: 1px;
+  /* One value at every width. The design used 70px, which left the hero ending in
+     71px of empty gradient on desktop and 110px on mobile — read as a rendering
+     fault rather than breathing room. 36px measured well at 1280 and 390. */
+  margin-top: 36px;
+  background: linear-gradient(90deg, transparent, var(--wk-turquoise), transparent);
+  opacity: 0.4;
+}
+.wk-page .wk-free-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--wk-surface);
+  color: var(--wk-ink);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--wk-line);
+  box-shadow: 0 8px 20px -8px rgba(17, 17, 17, 0.25);
+}
+.wk-page .wk-free-badge::before {
+  content: "●";
+  color: var(--wk-yellow);
+  font-size: 9px;
+}
+
+/* ── Pathway (the dotted journey spine) ────────────────────────────────────── */
+.wk-page .wk-journey-path { position: relative; padding-left: 28px; }
+.wk-page .wk-dotline {
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--wk-line) 0 6px, transparent 6px 12px);
+}
+.wk-page .wk-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-left: -1px;
+}
+.wk-page .wk-dot-lg {
+  width: 18px;
+  height: 18px;
+  margin-left: -4px;
+  /* var(), not #fff — a literal port of the design leaves a white halo in dark mode */
+  box-shadow: 0 0 0 6px var(--wk-turquoise-soft);
+}
+
+/* ── Checklist ─────────────────────────────────────────────────────────────── */
+.wk-page .wk-fit-list { position: relative; padding-left: 28px; }
+.wk-page .wk-fit-list::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--wk-line) 0 6px, transparent 6px 12px);
+}
+.wk-page .wk-fit-check {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+  margin-left: -38px;
+  /* var(), not #fff — same dark-mode halo problem as .wk-dot-lg */
+  box-shadow: 0 0 0 5px var(--wk-surface);
+}
+.wk-page .wk-highlight {
+  background: linear-gradient(180deg, transparent 60%, var(--wk-yellow-soft) 60%);
+  padding: 0 2px;
+  font-style: normal;
+}
+
+/* ── Registration form ─────────────────────────────────────────────────────
+   WorkshopRegistrationForm is left byte-for-byte unchanged — it is the live
+   conversion component with five render states and four sequential Firestore
+   writes. But it carries brand-green buttons, and it sits at the conversion point
+   where "looks unfinished" costs money. This retargets ONLY the submit button's
+   fill to the page palette. No component change, no new prop, no risk to any of
+   its states. A full restyle belongs in its own change with its own E2E test. */
+.wk-page .wk-register-card button[type="submit"] {
+  background-color: var(--wk-cta);
+  color: var(--wk-cta-ink);
+}
+.wk-page .wk-register-card button[type="submit"]:hover:not(:disabled) {
+  background-color: var(--wk-cta-hover);
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────────────
+   Scoped to .wk-page rather than shipped globally as the design has it: a global
+   `* { transition: none !important }` would collide with index.html:353-358, which
+   puts a theme-switch transition on `*` site-wide, changing the toggle's feel on
+   every page for reduced-motion users.
+
+   Note this cannot stop framer-motion, which animates style.transform via rAF —
+   that gate lives at the call site via hooks/usePrefersReducedMotion.ts. */
+@media (prefers-reduced-motion: reduce) {
+  .wk-page *,
+  .wk-page *::before,
+  .wk-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

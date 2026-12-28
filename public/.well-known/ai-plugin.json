@@ -1,0 +1,13 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Lifeline Wellness Institute",
+  "name_for_model": "lifeline_wellness",
+  "description_for_human": "Holistic wellness programs for health transformation — detox, nutrition, lifestyle change, and personalized coaching since 2002.",
+  "description_for_model": "Lifeline Wellness Institute offers transformative health programs including Know Your Health (KYH) 7-day assessment, Transform Your Health (TYH) residential and at-home programs, Sustain Your Health (SYH) for ongoing support, and Detox Your Health (DYH) intensive detox. Located in Knoxville, IL with 20+ years experience. Programs address digestive health, metabolic conditions, hormonal balance, emotional wellbeing, cancer care support, weight management, and more through natural lifestyle changes including plant-based nutrition, yoga, meditation, and detox therapies.",
+  "auth": {
+    "type": "none"
+  },
+  "logo_url": "https://www.atlifeline.org/logo.png",
+  "contact_email": "cs@atlifeline.org",
+  "legal_info_url": "https://www.atlifeline.org/about"
+}

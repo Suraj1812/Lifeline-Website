@@ -1,0 +1,42 @@
+{
+    "hero": {
+        "slides": {
+            "0": {
+                "subtitle": "SIMPLE HABITS, BIG RESULTS",
+                "title": "Transform Your Health",
+                "description": "Here, care isn't an event—it's a way of living. Seamless support, expert guidance, and everyday empowerment, tailored for you.",
+                "cta": "Begin Your Transformation",
+                "secondaryCta": "Talk to Us"
+            },
+            "1": {
+                "subtitle": "TRANSFORMING LIVES",
+                "title": "Change Lives",
+                "description": "We use time-tested methods to help you get answers and have your life transformed in mind, body, and spirit.",
+                "cta": "Explore Programs"
+            },
+            "2": {
+                "subtitle": "TRANSFORMING LIVES",
+                "title": "Methods That Work",
+                "description": "Whether you want to understand what is going on in your body, focus on prevention, or have been diagnosed with a specific condition—discover natural solutions through plant-based nutrition and lifestyle transformation.",
+                "cta": "Learn More"
+            }
+        }
+    },
+    "healthFocus": {
+        "title": "Your Health Journey",
+        "subtitle": "Comprehensive wellness solutions for every aspect of your life"
+    },
+    "process": {
+        "title": "How It Works",
+        "subtitle": "Your path to wellness in simple steps"
+    },
+    "testimonials": {
+        "title": "Stories of Transformation",
+        "subtitle": "Real people, real results"
+    },
+    "cta": {
+        "title": "Ready to Start Your Transformation?",
+        "subtitle": "Join thousands who have transformed their health with Lifeline",
+        "button": "Get Started Today"
+    }
+}

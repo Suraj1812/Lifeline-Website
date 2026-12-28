@@ -1,0 +1,82 @@
+/*
+ * The website's Navbar and Footer on server-rendered blog pages.
+ * `#lifeline-chrome-scope` is a placeholder: postcss-scope.cjs turns it into
+ * :is(#lifeline-site-nav,#lifeline-site-footer), scopes Tailwind's preflight to it, converts rem to px
+ * and renames keyframes, so nothing here can style the article and the article can't restyle the chrome.
+ */
+
+/* 1. Isolation: undo whatever the host page (article CSS or an imported design) applies to these elements.
+      SVGs are skipped because `revert` would also drop their presentation attributes (icon strokes). */
+#lifeline-chrome-scope { all: revert; }
+#lifeline-chrome-scope :where(:not(svg, svg *)) { all: revert; }
+
+/* 2. Tailwind preflight, scoped. */
+@tailwind base;
+
+/* 3. What the SPA's html/body give every page (index.html inline styles + the Tailwind CDN preflight). */
+#lifeline-chrome-scope {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  font-stretch: normal;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  font-kerning: auto;
+  line-height: 1.5;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: left;
+  text-indent: 0;
+  text-transform: none;
+  text-shadow: none;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: manual;
+  list-style: outside none disc;
+  cursor: auto;
+  visibility: visible;
+  color: #1A2F35;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  tab-size: 4;
+}
+html.dark #lifeline-chrome-scope { color: #E8ECEF; }
+
+/* 4. index.html's global helpers the Navbar uses, and its theme transition on every element. */
+#lifeline-chrome-scope .glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.dark #lifeline-chrome-scope .glass {
+  background: rgba(26, 32, 39, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+#lifeline-chrome-scope *,
+#lifeline-chrome-scope *::before,
+#lifeline-chrome-scope *::after {
+  transition: background-color 0.3s ease, color 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* The static fallback is a light-mode render; in dark mode show the white logo, as the React Navbar does. */
+.dark #lifeline-chrome-scope [data-lsc-fallback] img[src="/logo.png"] { opacity: 1 !important; }
+.dark #lifeline-chrome-scope [data-lsc-fallback] img[src="/logo-dark.png"] { opacity: 0 !important; }
+
+/* The fallback's theme toggle carries both icons; show the one the React toggle would. */
+html:not(.dark) #lifeline-chrome-scope [data-lsc-fallback] .lsc-dark-only,
+.dark #lifeline-chrome-scope [data-lsc-fallback] .lsc-light-only { display: none; }
+
+/* No-JS menus in the fallback: <details> with the same look as the React buttons. */
+#lifeline-chrome-scope details > summary { list-style: none; cursor: pointer; }
+#lifeline-chrome-scope details > summary::-webkit-details-marker { display: none; }
+#lifeline-chrome-scope details:not([open]) .lsc-when-open,
+#lifeline-chrome-scope details[open] .lsc-when-closed { display: none; }
+
+@tailwind components;
+@tailwind utilities;

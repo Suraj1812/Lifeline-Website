@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- One web address: the bare domain moves to www before any tracker below runs. Hosting serves the home page
+       file itself, so the server's redirect (functions/src/seo/renderSEO.ts) never sees a visit to "/", and the
+       app then kept the visitor on the bare domain for every page they opened next. Must stay the first script.
+       stop() ends the loading of this copy, so nothing below it starts while the browser moves. -->
+  <script>
+    if (location.hostname === 'atlifeline.org') {
+      window.stop();
+      location.replace('https://www.atlifeline.org' + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <!-- Contact page links carry a one-time code in the #fragment (/i/#… and /cp/…#p=…). Save it for the app and
+       remove it from the address before any tracker below can see the URL. -->
+  <script>
+    (function () {
+      try {
+        var p = location.pathname, h = location.hash;
+        if (h && (p === '/i' || p.indexOf('/i/') === 0 || (p.indexOf('/cp/') === 0 && h.indexOf('#p=') === 0))) {
+          window.__llFragment = h.slice(1);
+          history.replaceState(null, '', p + location.search);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natural Wellness Center | Lifeline Wellness Institute</title>
+  <meta name="description"
+    content="Discover Lifeline, a natural wellness center offering whole-food, natural and plant-based wellness programs at home and through residential stays.">
+  <meta name="keywords"
+    content="wellness, health transformation, detox, lifestyle change, holistic health, Lifeline Wellness">
+  <meta name="lifeline-sale" content="thanks10-v1">
+  <meta name="lifeline-autosale" content="bf2026-v1">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- The share card of "/" (a static file that never reaches the page server). The page server takes everything
+       between the two markers out of every other page and writes that page's own (functions/src/seo/crawlerBody.ts). -->
+  <!-- home-share -->
+  <meta property="og:title" content="Natural Wellness Center | Lifeline Wellness Institute" />
+  <meta property="og:description" content="Discover Lifeline, a natural wellness center offering whole-food, natural and plant-based wellness programs at home and through residential stays." />
+  <meta property="og:url" content="https://www.atlifeline.org/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://www.atlifeline.org/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Lifeline Wellness Institute" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Natural Wellness Center | Lifeline Wellness Institute" />
+  <meta name="twitter:description" content="Discover Lifeline, a natural wellness center offering whole-food, natural and plant-based wellness programs at home and through residential stays." />
+  <meta name="twitter:image" content="https://www.atlifeline.org/og-image.jpg" />
+  <!-- /home-share -->
+  <link rel="canonical" href="https://www.atlifeline.org/" />
+
+  <!-- Preconnect to third-party origins (saves ~100-300ms per on cold visits) -->
+  <link rel="preconnect" href="https://js.stripe.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <!-- No crossorigin: fbevents.js is a normal script request, so only this kind of connection is reused. -->
+  <link rel="preconnect" href="https://connect.facebook.net">
+  <link rel="preconnect" href="https://analytics.tiktok.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://embed.tawk.to" crossorigin>
+  <link rel="preconnect" href="https://va.tawk.to" crossorigin>
+  <!-- Page data (Firestore, a CORS request) and workshop posters/host photos (plain image requests). -->
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://firebasestorage.googleapis.com">
+
+  <!-- Google Consent Mode v2 defaults — MUST BE FIRST, before any gtag('js') or pixel.
+       All ad + analytics storage denied by default. ConsentContext updates to 'granted'
+       when user clicks Accept on the CCPA banner. See contexts/ConsentContext.tsx. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+
+  <!-- Google Analytics 4 (loaded directly — DO NOT add G-D4W0QXSDZT inside
+       the GTM container or pageviews will double-count). GA4 has deep React
+       integration via services/analytics/ga4.ts + AnalyticsContext + custom
+       events in landing components; managing it outside GTM keeps that path
+       intact. GTM is reserved for marketing pixels (Google Ads, Meta, TikTok).
+
+       MANUAL PAGEVIEWS + DISABLED ENHANCED MEASUREMENT:
+       - send_page_view is set to false in services/analytics/ga4.ts initialize().
+         page_view is fired manually from hooks/usePageTracking.ts, which also
+         applies the HIPAA PHI route gate (admin / account / pos / cp* / book).
+       - Enhanced Measurement is OFF in GA4 Admin for: scroll, outbound clicks,
+         file_download, video_engagement, form_interactions. We fire those
+         manually with sanitized properties. Leaving them on would double-count.
+       - If you re-enable any Enhanced Measurement event in GA4 Admin, remove
+         the matching manual call site OR you will get duplicate events. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D4W0QXSDZT"></script>
+  <script>
+    gtag('js', new Date());
+    // Config happens in AnalyticsContext after React hydration.
+
+    // HIPAA — multi-layer defense for PHI routes.
+    //
+    // Layer 1: synchronous gtag('set') on every navigation, so any future
+    //   event uses sanitized page_location / page_path / page_title /
+    //   page_referrer.
+    // Layer 2: synchronous gtag('consent', 'update', ...) — on PHI routes
+    //   force-deny analytics + ad storage; on non-PHI routes restore the
+    //   user's stored choice (from contexts/ConsentContext.tsx localStorage).
+    // Layer 3 (last line of defense): network-level block. Patch fetch /
+    //   XMLHttpRequest / navigator.sendBeacon to silently drop any request to
+    //   google-analytics.com or googletagmanager.com WHILE the current
+    //   pathname is a PHI route. gtag.js fires session/engagement heartbeat
+    //   pings that bypass consent-mode timing AND ignore gtag('set') defaults
+    //   — the only reliable way to guarantee no data exfiltration is to drop
+    //   the request itself.
+    //
+    // Keep PHI prefix list in sync with services/analytics/pageView.ts.
+    (function () {
+      var PHI = ['/admin', '/account', '/pos', '/cp/', '/cp-crm', '/book/', '/i/', '/pay/'];
+      function isPhi(p) {
+        // The bare /i (contact-page request form) is private too, not only /i/...
+        if (p === '/i') return true;
+        for (var i = 0; i < PHI.length; i++) {
+          if (p.indexOf(PHI[i]) === 0) return true;
+        }
+        return false;
+      }
+      var BLOCKED_HOSTS = /(^|\.)(google-analytics\.com|analytics\.google\.com|googletagmanager\.com)\b/i;
+      function shouldBlock(url) {
+        if (!url) return false;
+        if (!isPhi(window.location.pathname || '/')) return false;
+        // Allow gtag.js script itself to load (initial bootstrap; safe).
+        // Block only data-collection endpoints: /g/collect, /r/collect, /j/collect, /gtag/destination.
+        if (url.indexOf('/collect') === -1 && url.indexOf('/destination') === -1) return false;
+        try {
+          var u = new URL(url, window.location.href);
+          return BLOCKED_HOSTS.test(u.hostname);
+        } catch (e) {
+          return BLOCKED_HOSTS.test(url);
+        }
+      }
+      // Patch fetch. Synthetic responses use status 599 (non-standard, easy to
+      // distinguish from Google's real responses in network logs / debugging).
+      if (typeof window.fetch === 'function') {
+        var _fetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          var url = (typeof input === 'string') ? input : (input && input.url) || '';
+          if (shouldBlock(url)) {
+            return Promise.resolve(new Response(null, { status: 599, statusText: 'HIPAA-blocked' }));
+          }
+          return _fetch(input, init);
+        };
+      }
+      // Patch XHR
+      if (typeof XMLHttpRequest !== 'undefined') {
+        var _open = XMLHttpRequest.prototype.open;
+        var _send = XMLHttpRequest.prototype.send;
+        XMLHttpRequest.prototype.open = function (method, url) {
+          this.__hipaaBlocked = shouldBlock(url);
+          return _open.apply(this, arguments);
+        };
+        XMLHttpRequest.prototype.send = function () {
+          if (this.__hipaaBlocked) return; // silently drop
+          return _send.apply(this, arguments);
+        };
+      }
+      // Patch sendBeacon
+      if (navigator && typeof navigator.sendBeacon === 'function') {
+        var _beacon = navigator.sendBeacon.bind(navigator);
+        navigator.sendBeacon = function (url, data) {
+          if (shouldBlock(url)) return true; // pretend success
+          return _beacon(url, data);
+        };
+      }
+      function sanitizeReferrerSync(ref) {
+        if (!ref) return '';
+        try {
+          var u = new URL(ref);
+          return isPhi(u.pathname) ? (u.origin + '/') : (u.origin + u.pathname);
+        } catch (e) { return ''; }
+      }
+      // Read the user's stored consent choice (set by contexts/ConsentContext.tsx).
+      // Used to re-grant analytics_storage when leaving a PHI route.
+      function getStoredConsent() {
+        try {
+          var raw = localStorage.getItem('ll_lp_consent');
+          if (raw === 'accepted') {
+            return { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' };
+          }
+          if (raw === 'essential-only') {
+            return { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' };
+          }
+          // An old "Do Not Sell" choice: ads stay off. Analytics counts everyone (owner, 29 Oct 2026).
+          if (raw === 'do-not-sell') {
+            return { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' };
+          }
+          // The old main-site sheet's "Accept and continue": now the same as everyone else (all on, see below).
+          if (raw === 'analytics-only') {
+            return { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' };
+          }
+        } catch (e) {}
+        return null;
+      }
+      function applyDefaults() {
+        if (typeof window.gtag !== 'function') return;
+        var p = window.location.pathname || '/';
+        var origin = window.location.origin;
+        var phi = isPhi(p);
+        // Campaign tags of the landing address, kept by services/analytics/campaignParams.ts until the
+        // first page view has gone out. The value was checked there; only a '?...' string is used.
+        var landing = window.__llLandingTags;
+        var landingQuery = (!phi && landing && landing.pending && typeof landing.query === 'string' && landing.query.charAt(0) === '?') ? landing.query : '';
+        // 1. Sanitize page-level defaults so any future event uses safe values.
+        window.gtag('set', {
+          page_location: phi ? (origin + '/') : (origin + p + landingQuery),
+          page_path: phi ? '/[REDACTED-PHI-ROUTE]' : p,
+          page_title: phi ? 'Lifeline Wellness' : (document.title || 'Lifeline Wellness'),
+          page_referrer: phi ? '' : sanitizeReferrerSync(document.referrer)
+        });
+        // 2. Toggle analytics_storage consent per route. PHI routes ALWAYS deny so
+        //    gtag.js cannot emit session/engagement heartbeat pings that read the
+        //    raw URL. On non-PHI routes restore the user's actual choice.
+        //    ad_storage/ad_user_data/ad_personalization are managed only when the
+        //    user has stored a choice — otherwise we leave them at the page-load
+        //    default (denied via gtag('consent', 'default', ...)).
+        if (phi) {
+          window.gtag('consent', 'update', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
+        } else {
+          // No stored choice: analytics and Google Ads cookies on. There is no cookie sheet any more; every
+          // visitor outside PHI routes is measured (owner, 29 Oct and 6 Nov 2026). An old explicit ad refusal
+          // ("Do Not Sell", "Essential only") keeps ads off, as it does for Meta.
+          var stored = getStoredConsent();
+          window.gtag('consent', 'update', stored || { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        }
+      }
+      applyDefaults();
+      var _push = history.pushState;
+      history.pushState = function () {
+        var ret = _push.apply(this, arguments);
+        applyDefaults();
+        return ret;
+      };
+      var _replace = history.replaceState;
+      history.replaceState = function () {
+        var ret = _replace.apply(this, arguments);
+        applyDefaults();
+        return ret;
+      };
+      window.addEventListener('popstate', applyDefaults);
+    })();
+  </script>
+
+  <!-- Google Ads (AW-18146918985) — production only. Added per Hariom (paid ads).
+       NOTE: intentionally NOT added to the PHI network blocklist above; this tag
+       fires on all routes. gtag.js, dataLayer, and Consent Mode v2 defaults are
+       already established in the GA4 block above and are shared. -->
+  <script>
+    (function () {
+      var h = window.location.hostname;
+      var isProd = (h === 'www.atlifeline.org' || h === 'atlifeline.org' ||
+                    h === 'lifelineinstitute.web.app' || h === 'lifelineinstitute.firebaseapp.com');
+      if (!isProd) return;
+      if (window.location.pathname.indexOf('/i/') === 0 || window.location.pathname === '/i') return; // private form page
+      if (window.location.pathname.indexOf('/pay/') === 0) return; // invoice pay pages: private
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18146918985';
+      document.head.appendChild(s);
+      gtag('config', 'AW-18146918985');
+    })();
+  </script>
+  <!-- End Google Ads -->
+
+  <!-- Tawk.to live chat — landing pages (/lp/*) only, production only.
+       Loaded HERE (not from React) so the bubble appears fast on mobile: it
+       downloads in parallel with the app bundle instead of waiting for React to
+       hydrate (~4.9MB) before injecting. Welly (the AI bot) is suppressed on
+       /lp/* in pages/landing/LandingPageLayout.tsx, so /lp/* shows one bubble.
+       customStyle yOffset raises it above the CCPA ConsentBanner. -->
+  <script>
+    (function () {
+      var p = window.location.pathname || '';
+      if (p.indexOf('/lp/') !== 0) return; // landing pages only
+      var h = window.location.hostname;
+      var isProd = (h === 'www.atlifeline.org' || h === 'atlifeline.org' ||
+                    h === 'lifelineinstitute.web.app' || h === 'lifelineinstitute.firebaseapp.com');
+      if (!isProd) return; // production only — staging/dev get no chat
+      window.Tawk_API = window.Tawk_API || {};
+      // Raise the bubble so it clears the full-width CCPA consent banner at bottom.
+      window.Tawk_API.customStyle = {
+        visibility: {
+          desktop: { position: 'br', xOffset: 20, yOffset: 100 },
+          mobile: { position: 'br', xOffset: 10, yOffset: 120 }
+        }
+      };
+      window.Tawk_LoadStart = new Date();
+      var s1 = document.createElement('script'), s0 = document.getElementsByTagName('script')[0];
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/6a2b6bcea8c3ca1c2fbfd4e1/1jqspq87a';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+  <!-- End Tawk.to -->
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      if (location.hostname !== 'www.atlifeline.org') return; // live site only: test-site visits were mixed in
+      if (location.pathname === '/i' || location.pathname.indexOf('/i/') === 0) return; // private form page: no session recording
+      if (location.pathname.indexOf('/pay/') === 0) return; // invoice pay pages: no session recording
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "v6z5difh77");
+  </script>
+
+  <!-- Google Tag Manager — HIPAA-gated. Tags inside GTM should respect the
+       dataLayer flag `phi_page` (set by hooks/usePhiPageGate.ts on SPA route
+       changes). This snippet also blocks GTM from loading at all if the user
+       lands directly on a PHI route, so historic page-view tracking can't
+       capture admin URLs.
+       NOTE: GA4 (G-D4W0QXSDZT) is loaded directly via gtag above. Do NOT
+       configure the same GA4 measurement ID inside the GTM container or
+       pageviews will fire twice. -->
+  <script>
+    (function(w,d,s,l,i){
+      try {
+        var p = w.location.pathname || '';
+        // PHI routes — admin, account, POS, care-partner, booking surfaces.
+        // Keep in sync with hooks/usePhiPageGate.ts.
+        if (p.indexOf('/admin') === 0 ||
+            p.indexOf('/account') === 0 ||
+            p.indexOf('/pos') === 0 ||
+            p.indexOf('/cp/') === 0 ||
+            p.indexOf('/cp-crm') === 0 ||
+            p.indexOf('/book/') === 0 ||
+            p.indexOf('/i/') === 0 ||
+            p.indexOf('/pay/') === 0 ||
+            p === '/i') {
+          return; // never load GTM on entry to PHI pages
+        }
+      } catch (e) { /* fall through to normal load */ }
+      w[l]=w[l]||[];
+      w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),
+          dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WH6CNN8F');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Meta Pixel Code (1335465578462633). Live site only; not on admin/staff pages; not for a stored
+       "Do Not Sell" / "Essential only" choice or Global Privacy Control. ViewContent, CompleteRegistration,
+       InitiateCheckout and Purchase are sent by services/analytics/metaPixel.ts. Do NOT also add this pixel in
+       Google Tag Manager (double count). -->
+  <script>
+    (function () {
+      try {
+        var h = location.hostname, p = location.pathname || '';
+        if (h !== 'www.atlifeline.org' && h !== 'atlifeline.org') return;
+        // Global Privacy Control: the browser says "do not sell or share" (California treats it as an opt-out).
+        if (navigator.globalPrivacyControl === true) return;
+        if (p.indexOf('/admin') === 0 || p.indexOf('/account') === 0 || p.indexOf('/pos') === 0 ||
+            p.indexOf('/cp/') === 0 || p.indexOf('/cp-crm') === 0 || p.indexOf('/book/') === 0 || p.indexOf('/i/') === 0 ||
+            p.indexOf('/pay/') === 0) return;
+        try {
+          var c = localStorage.getItem('ll_lp_consent');
+          if (c === 'do-not-sell' || c === 'essential-only') return;
+        } catch (e) { /* storage blocked: load */ }
+      } catch (e) { return; }
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('set', 'autoConfig', false, '1335465578462633');
+      fbq('init', '1335465578462633');
+      fbq('track', 'PageView');
+    })();
+  </script>
+  <!-- End Meta Pixel Code (its noscript image is at the top of the body: Vite does not allow it in the head) -->
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Smooth theme transitions */
+    :where(html:not(.site)) *,
+    :where(html:not(.site)) *::before,
+    :where(html:not(.site)) *::after {
+      transition: background-color 0.3s ease, color 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    html, body {
+      background-color: #F7FAF8;
+      color: #1A2F35;
+      overflow-x: hidden;
+    }
+
+    .dark body,
+    html.dark body {
+      background-color: #0F1419;
+      color: #E8ECEF;
+    }
+
+    /* The loading screen (utils/pageCover.ts): the same dark green as the top of the pages, so a page grows out of it.
+       It lies over everything, the menu too. data-state is "up" or "leaving"; without it nothing shows.
+       data-whole: the first page, where it is there from the start and does not fade in. */
+    #ll-cover { display: none; position: fixed; inset: 0; z-index: 2147483000; background: #12332B; touch-action: none; }
+    #ll-cover[data-state] { display: block; animation: ll-cover-in .18s; }
+    #ll-cover[data-state="leaving"] { opacity: 0; transition: opacity .45s; pointer-events: none; }
+    .ll-cover-mark { position: absolute; top: 50%; left: 50%; width: 208px; margin: -55px 0 0 -104px; }
+    #ll-cover:not([data-whole]) .ll-cover-mark { animation: ll-cover-in .3s .4s both; }
+    #ll-cover[data-state="leaving"] .ll-cover-mark { animation-play-state: paused; }
+    .ll-cover-mark img { display: block; width: 100%; height: auto; }
+    .ll-cover-line { height: 2px; margin-top: 22px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+    .ll-cover-line::before { content: ""; display: block; height: 100%; background: #9AD6C4; transform: scaleX(var(--done, 0)); transform-origin: 0 50%; transition: transform .5s ease-out; }
+    /* With the plant (components/experience/cover): it stands on the logo and grows with the line. At the end the wind
+       takes its leaves (.95s) while the green behind them goes. */
+    #ll-cover[data-plant] .ll-cover-mark { top: 63%; margin-top: 0; }
+    .ll-cover-scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+    #ll-cover[data-scene] .ll-cover-scene { opacity: 1; }
+    #ll-cover[data-scene][data-state="leaving"] { opacity: 1; background: rgba(18, 51, 43, 0); transition: background-color .5s .16s; }
+    #ll-cover[data-scene][data-state="leaving"] .ll-cover-mark { opacity: 0; transition: opacity .28s; }
+    #ll-cover[data-scene][data-state="leaving"] .ll-cover-scene { opacity: 0; transition: opacity .25s .7s; }
+    @keyframes ll-cover-in { from { opacity: 0; } }
+    #ll-cover[data-whole], #ll-cover[data-whole] .ll-cover-mark { animation: none; }
+    @media (prefers-reduced-motion: reduce) { #ll-cover, #ll-cover * { animation: none !important; transition: none !important; } }
+    @media print { #ll-cover { display: none !important; } }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .dark .glass {
+      background: rgba(26, 32, 39, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-dark {
+      background: rgba(26, 47, 53, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .dark .glass-dark {
+      background: rgba(15, 20, 25, 0.95);
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #2D8B6F 0%, #7BC7B3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gradient-border {
+      position: relative;
+    }
+
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+      background: linear-gradient(135deg, #2D8B6F, #7BC7B3);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    /* Hide Google Translate banner */
+    .goog-te-banner-frame,
+    .skiptranslate,
+    .goog-te-gadget,
+    #goog-gt-tt,
+    .goog-te-balloon-frame,
+    .goog-tooltip,
+    .goog-tooltip:hover {
+      display: none !important;
+    }
+    
+    body {
+      top: 0 !important;
+    }
+    
+    .goog-text-highlight {
+      background: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Sale strip above the navbar (components/promos/PromoTicker.tsx). Its height is 0px when it is
+       not showing, so every offset that adds it is unchanged outside the sale. */
+    :root {
+      --promo-ticker-h: 0px;
+    }
+
+    html {
+      scroll-padding-top: var(--promo-ticker-h, 0px);
+    }
+
+    /* The strip's layout is plain CSS, not Tailwind classes: the Tailwind CDN generates classes a
+       moment after elements appear, and the strip measures itself as soon as it renders. */
+    .promo-ticker {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      height: 32px;
+      background-color: #1F6B55;
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
+    @media (min-width: 768px) {
+      .promo-ticker {
+        height: 36px;
+      }
+    }
+
+    .promo-ticker-link {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .promo-ticker-link:focus-visible,
+    .promo-ticker-pause:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: -2px;
+    }
+
+    .promo-ticker-viewport {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .promo-ticker-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+    }
+
+    .promo-ticker-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .promo-ticker-static {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .promo-ticker-dot {
+      display: inline-block;
+      flex-shrink: 0;
+      width: 4px;
+      height: 4px;
+      margin: 0 10px;
+      border-radius: 9999px;
+      background-color: #E8B44D;
+      vertical-align: middle;
+    }
+
+    @media (min-width: 768px) {
+      .promo-ticker-dot {
+        margin: 0 16px;
+      }
+    }
+
+    .promo-ticker-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .promo-ticker-preview {
+      flex-shrink: 0;
+      margin-left: 8px;
+      margin-right: 8px;
+      padding: 0 6px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 16px;
+    }
+
+    .promo-ticker-pause {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      margin-right: 4px;
+      border-radius: 4px;
+      color: rgba(255, 255, 255, 0.85);
+      background: transparent;
+    }
+
+    .promo-ticker-pause:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    @keyframes promo-ticker-scroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .promo-ticker-run {
+      animation: promo-ticker-scroll 30s linear infinite;
+      will-change: transform;
+    }
+
+    .promo-ticker[data-paused="true"] .promo-ticker-run,
+    .promo-ticker:hover .promo-ticker-run,
+    .promo-ticker a:focus-visible .promo-ticker-run {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .promo-ticker-run {
+        animation: none;
+      }
+    }
+
+    /* Black Friday / Cyber Monday bar (BlackFridayBar in components/promos/PromoTicker.tsx). It takes
+       the strip's place on 27–30 Nov and sets the same --promo-ticker-h. Static: nothing moves.
+       Phones: two lines (pill + offer, then the link). Desktop: one 36px line. */
+    .bf-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 12px;
+      background-color: #0B0B0B;
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: normal;
+      text-transform: none;
+      text-align: center;
+    }
+
+    .bf-bar-offer {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .bf-bar-pill {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 0 8px;
+      border-radius: 9999px;
+      background-color: #D4FF3A;
+      color: #0B0B0B;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 18px;
+      white-space: nowrap;
+    }
+
+    .bf-bar-preview {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 0 6px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 16px;
+    }
+
+    .bf-bar-link {
+      flex-shrink: 0;
+      color: #D4FF3A;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .bf-bar a.bf-bar-link:hover {
+      color: #ffffff;
+    }
+
+    .bf-bar a.bf-bar-link:focus-visible {
+      outline: 2px solid #D4FF3A;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    /* 36px whenever the line fits (it does from 768px); a narrower window wraps it rather than cut
+       off the countdown, and the bar's height follows. */
+    @media (min-width: 768px) {
+      .bf-bar {
+        flex-direction: row;
+        gap: 16px;
+        min-height: 36px;
+        padding: 4px 16px;
+        font-size: 13px;
+      }
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "framer-motion": "https://esm.sh/framer-motion@^12.24.10",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+  <!-- Organization + WebSite structured data for crawlers that read "/" without running JavaScript ("/" is a static
+       file and never reaches seoRenderer). Same output as generateOrganizationSchema() / generateWebsiteSchema() in
+       functions/src/seo/schemaGenerators.ts: change both together. -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.atlifeline.org/#organization","name":"Lifeline Wellness Institute","legalName":"Lifeline Wellness Institute LLC","url":"https://www.atlifeline.org","logo":{"@type":"ImageObject","url":"https://www.atlifeline.org/logo-dark.png","width":600,"height":273},"image":"https://www.atlifeline.org/logo-dark.png","description":"A leading wellness institution providing transformative health programs for over 20 years. We offer personalized programs including Know Your Health (KYH), Transform Your Health (TYH at home), Sustain Your Health (SYH), and Detox Your Health (DYH).","foundingDate":"2002","email":"cs@atlifeline.org","telephone":"+1-309-289-2150","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"407 N Hebard St","addressLocality":"Knoxville","addressRegion":"IL","postalCode":"61448","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":40.9129,"longitude":-90.2815},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"}],"sameAs":["https://www.facebook.com/lifelinewellnessinstitute","https://www.instagram.com/lifelinewellnessinstitute","https://www.youtube.com/@lifelinewellnessinstitute","https://www.linkedin.com/company/lifeline-wellness-institute-knoxville","https://www.wikidata.org/wiki/Q142083815"],"areaServed":[{"@type":"Country","name":"United States"},{"@type":"GeoCircle","geoMidpoint":{"@type":"GeoCoordinates","latitude":40.9129,"longitude":-90.2815},"geoRadius":"100 mi"}],"knowsAbout":["Detoxification","Holistic Wellness","Nutrition Therapy","Lifestyle Medicine","Plant-Based Nutrition","Yoga and Meditation","Digestive Health","Metabolic Health","Weight Management","Cancer Care Support","Hormonal Balance","Emotional Well-Being","Stress Management"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Wellness Programs","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Course","name":"Know Your Health (KYH)","description":"A clear snapshot of your health: a 60-75 minute health assessment.","url":"https://www.atlifeline.org/programs/kyh"}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"Detox Your Health (DYH)","description":"A safe, seasonal 7-day reset you follow at home.","url":"https://www.atlifeline.org/programs/dyh"}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"Transform Your Health (TYH)","description":"A focused 14-day program you follow at home to change how you eat, move, sleep and handle stress.","url":"https://www.atlifeline.org/programs/tyh"}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"Sustain Your Health (SYH)","description":"A 12-week program that turns plant-based eating and daily health habits into routines that last.","url":"https://www.atlifeline.org/programs/syh"}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"Life Transformation Program","description":"A 14-day residential stay at the Knoxville, Illinois campus.","url":"https://www.atlifeline.org/programs/tyh-residential"}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"4-Day Boost","description":"A 4-day health reset at the Knoxville, Illinois campus.","url":"https://www.atlifeline.org/programs/4-day-boost"}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"Cancer Wellness Package","description":"A 14-day residential lifestyle program for people living with cancer, alongside medical care.","url":"https://www.atlifeline.org/programs/cancer-wellness"}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"Life Refresh Program","description":"A 7-day campus stay for people who have completed a Lifeline residential program.","url":"https://www.atlifeline.org/programs/life-refresh"}}]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.atlifeline.org/#website","url":"https://www.atlifeline.org","name":"Lifeline Wellness Institute","description":"A leading wellness institution providing transformative health programs for over 20 years. We offer personalized programs including Know Your Health (KYH), Transform Your Health (TYH at home), Sustain Your Health (SYH), and Detox Your Health (DYH).","publisher":{"@id":"https://www.atlifeline.org/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.atlifeline.org/store?search={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+</head>
+
+<body>
+  <!-- The loading screen: up from the first paint on the public pages until everything on the page is there
+       (components/experience/PageGate.tsx lifts it). Not shown without JavaScript, on the pages listed below (keep in
+       step with isSpecialRoute in Root.tsx), or when the page server already painted a workshop. -->
+  <div id="ll-cover" role="status" aria-label="Loading">
+    <div class="ll-cover-mark"><img src="/logo.png" width="454" height="176" alt=""><div class="ll-cover-line"></div></div>
+  </div>
+  <script>
+    (function () {
+      var cover = document.getElementById('ll-cover');
+      // The 3D plant: not for visitors who asked for less motion or less data, nor for a browser that cannot draw it.
+      var isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+      if (!isCalm && window.WebGL2RenderingContext && window.createImageBitmap) cover.setAttribute('data-plant', '');
+      var path = location.pathname;
+      var isWithout = /^\/(admin|pos|account)|^\/(blog|login|signup|register|i)\/?$|^\/(blog|book|cp|cp-crm|forms|lp|i|pay)\/|^\/workshops\/[^\/]+\/register/.test(path);
+      if (isWithout || document.getElementById('ll-workshop-preload')) return;
+      cover.setAttribute('data-whole', '');
+      cover.setAttribute('data-state', 'up');
+      setTimeout(function () { cover.style.setProperty('--done', '0.12'); }, 30);
+      // The site's code never arrived: do not leave the visitor in front of a loading screen. On a slow connection it
+      // may still be on its way, and without the loading screen the page would only be blank: then look again.
+      (function giveUp(ms) {
+        setTimeout(function () {
+          if (cover.hasAttribute('data-app')) return;
+          if (document.readyState === 'complete') cover.removeAttribute('data-state'); else giveUp(1000);
+        }, ms);
+      })(16000);
+    })();
+  </script>
+  <!-- Google Tag Manager (noscript) — fallback for users with JS disabled.
+       This loads even on PHI routes (no JS = no path check), but with no
+       JavaScript on the page there's no PHI rendered anyway. -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WH6CNN8F"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <!-- Meta Pixel (noscript) -->
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1335465578462633&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel (noscript) -->
+
+  <!-- Home page summary for crawlers that do not run JavaScript: "/" is this static file and never reaches the
+       page server. People with JavaScript never see a noscript block. The page server takes this
+       block out of every other page (functions/src/seo/crawlerBody.ts). The first headings match the hero slides
+       (HERO_SLIDES in constants.tsx); the rest matches ORG_DATA in functions/src/seo/schemaGenerators.ts and the published program and health pages. -->
+  <noscript id="ll-crawler-home">
+    <main>
+      <h1>Natural Wellness Center</h1>
+      <h2>At-Home and Residential Wellness Programs</h2>
+      <p>Discover Lifeline's whole-food, natural and plant-based wellness programs, offering guided support to help you build healthier habits at home or through residential stays.</p>
+      <h2>Backed by Experience</h2>
+      <h3>A More Guided Approach to Better Living</h3>
+      <p>Benefit from time-tested wellness approaches, knowledgeable guidance and practical support to help you make meaningful changes in your everyday life.</p>
+      <h2>A Return to Natural Health</h2>
+      <h3>Discover the Power of Plant-Based Nutrition</h3>
+      <p>Explore how whole-food nutrition and thoughtful lifestyle choices can support your journey towards better wellbeing.</p>
+      <h2>Lifeline Wellness Institute</h2>
+      <p>A leading wellness institution providing transformative health programs for over 20 years. We offer personalized programs including Know Your Health (KYH), Transform Your Health (TYH at home), Sustain Your Health (SYH), and Detox Your Health (DYH).</p>
+      <p>407 N Hebard St, Knoxville, IL 61448. Phone: +1-309-289-2150.</p>
+      <!-- The questions of the home page (admin: site content, FAQs). -->
+      <h2>Frequently Asked Questions</h2>
+      <h3>Who is Lifeline Wellness for?</h3>
+      <p>Lifeline Wellness is for anyone who wants to better understand their body, build healthier habits, and feel more supported in their wellbeing—whether you’re focused on prevention, recovery, or everyday wellness.</p>
+      <h3>Are your programs medical treatments?</h3>
+      <p>No. Lifeline Wellness programs are educational and wellness-focused. They’re designed to support healthy lifestyle changes and self-care practices and are not a substitute for medical care or professional diagnosis.</p>
+      <h3>How do I know which program is right for me?</h3>
+      <p>You can start by selecting your main focus area or completing one of our assessments. Based on your responses, we’ll guide you toward programs and resources that best fit your goals.</p>
+      <h3>What kind of support will I receive?</h3>
+      <p>You’ll receive structured guidance, educational resources, practical tools, and ongoing encouragement to help you build habits that support your wellbeing over time.</p>
+      <h3>Can I use Lifeline Wellness alongside my current care?</h3>
+      <p>Yes. Many people use Lifeline Wellness alongside their existing healthcare or wellness routines. Our programs are designed to complement—not replace—your current care and healthy lifestyle choices.</p>
+      <h3>Is my data private?</h3>
+      <p>Yes. Your results are secure in the Lifeline App, visible only to you and your chosen Care Partner. We take data privacy very seriously.</p>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="/programs">Programs</a></li>
+          <li><a href="/programs/dyh">Detox Your Health</a></li>
+          <li><a href="/programs/kyh">Know Your Health</a></li>
+          <li><a href="/programs/tyh">Transform Your Health</a></li>
+          <li><a href="/programs/syh">Sustain Your Health</a></li>
+          <li><a href="/programs/tyh-residential">Life Transformation Program</a></li>
+          <li><a href="/programs/4-day-boost">4-Day Boost</a></li>
+          <li><a href="/programs/cancer-wellness">Cancer Wellness Package</a></li>
+          <li><a href="/programs/life-refresh">Life Refresh Program</a></li>
+          <li><a href="/workshops">Workshops</a></li>
+          <li><a href="/health/digestive-gut-health">Digestive &amp; Gut Health</a></li>
+          <li><a href="/health/metabolic-heart-health">Metabolic &amp; Heart Health</a></li>
+          <li><a href="/health/hormonal-reproductive">Hormonal &amp; Reproductive</a></li>
+          <li><a href="/health/emotional-wellbeing">Emotional Well-Being</a></li>
+          <li><a href="/health/liver-kidney-detox">Liver, Kidney &amp; Detox</a></li>
+          <li><a href="/health/cancer-care">Cancer Care &amp; Recovery</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/store">Store</a></li>
+          <li><a href="/care-partners">Care Partners</a></li>
+        </ul>
+      </nav>
+    </main>
+  </noscript>
+
+  <div id="root"></div>
+  <!-- Tailwind runs here, not in the head: a blocking script in the head stops the browser from painting
+       anything, including the workshop hero the page server puts into #root. Classic scripts at the
+       end of the body still run before the deferred module script, so every React screen is styled.
+       Served from our own site (Tailwind Play CDN 3.4.17, copied as is): a visitor whose network cannot
+       reach cdn.tailwindcss.com got a page with no styling at all (21 Nov 2026). -->
+  <script src="/vendor/tailwindcss-play-3.4.17.js"></script>
+  <script>
+    // The file did not arrive (a dropped connection): the page had no styling and the next script failed with
+    // "tailwind is not defined". Hold the settings in a stand-in and ask for the file once more.
+    if (!window.tailwind) {
+      (function (standIn) {
+        window.tailwind = standIn;
+        var retry = document.createElement('script');
+        retry.src = '/vendor/tailwindcss-play-3.4.17.js?retry=1';
+        retry.onload = function () {
+          if (window.tailwind !== standIn) window.tailwind.config = standIn.config;
+        };
+        document.head.appendChild(retry);
+      })({});
+    }
+  </script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F7FAF8',
+              primary: '#2D8B6F',
+              primaryDark: '#1F6B55',
+              primaryLight: '#E8F5F0',
+              secondary: '#E8B44D',
+              secondaryLight: '#FFF8E7',
+              text: '#1A2F35',
+              textLight: '#5F7A7D',
+              card: '#FFFFFF',
+              accent: '#7BC7B3',
+            },
+            dark: {
+              bg: '#0F1419',
+              bgSecondary: '#1A2027',
+              bgTertiary: '#242D35',
+              text: '#E8ECEF',
+              textLight: '#8B9BAB',
+              card: '#1F2937',
+              border: '#2D3748',
+              primaryLight: '#1F3D35',
+              secondaryLight: '#3D3525',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            ethiopic: ['"Noto Sans Ethiopic"', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

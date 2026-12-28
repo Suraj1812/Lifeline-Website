@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+.DS_Store
+*.log
+
+# Settings and keys stay out of the repository
+.env
+.env.*
+!.env.example

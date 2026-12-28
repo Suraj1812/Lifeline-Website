@@ -1,0 +1,65 @@
+/*
+ * Ontraport-clone design tokens, scoped to `.on-crm`.
+ *
+ * Tailwind is loaded via CDN (no purge), so components use Tailwind arbitrary
+ * values referencing these CSS variables, e.g. `bg-[var(--on-nav-bg)]`. Scoping
+ * everything under `.on-crm` keeps the Ontraport blue/white palette inside the new
+ * CRM and prevents it leaking into the green-branded Lifeline admin.
+ *
+ * Light is the pixel-exact Ontraport reference; the `.dark .on-crm` block is an
+ * adaptation (Ontraport has no dark theme).
+ */
+
+.on-crm {
+  --on-blue: #2d8cff;
+  --on-blue-strong: #1f6fe5;
+  --on-blue-soft: #e8f1ff;
+  --on-nav-bg: #ffffff;
+  --on-page-bg: #f3f4f6;
+  --on-surface: #ffffff;
+  --on-border: #e5e7eb;
+  --on-text: #1f2937;
+  --on-text-muted: #6b7280;
+  --on-row-hover: #f7f9fc;
+  --on-header-text: #6b7280;
+  /* Status colours for the contact page (done / active / not yet / stopped / needs attention), AA on their soft
+     backgrounds. Amber is a clear orange-amber, never tan. */
+  --on-success: #15803d;
+  --on-success-soft: #dcfce7;
+  --on-warning: #b45309;
+  --on-warning-soft: #fef3c7;
+  --on-danger: #b91c1c;
+  --on-danger-soft: #fee2e2;
+  --on-muted-soft: #f3f4f6;
+  --on-focus: #1f6fe5;
+  /* Filled active tab: darker than --on-blue so white text passes AA (5.7:1). */
+  --on-tab-active: #1a5fd0;
+
+  background-color: var(--on-page-bg);
+  color: var(--on-text);
+}
+
+.dark .on-crm {
+  --on-blue: #4d9bff;
+  --on-blue-strong: #2d8cff;
+  --on-blue-soft: #16243a;
+  --on-nav-bg: #1b202a;
+  --on-page-bg: #11151c;
+  --on-surface: #1b202a;
+  --on-border: #2b313c;
+  --on-text: #e5e7eb;
+  --on-text-muted: #9aa3b2;
+  --on-row-hover: #1a1f29;
+  --on-header-text: #9aa3b2;
+  --on-success: #4ade80;
+  --on-success-soft: #12301f;
+  --on-warning: #fbbf24;
+  --on-warning-soft: #3a2a0b;
+  --on-danger: #f87171;
+  --on-danger-soft: #3b1414;
+  --on-muted-soft: #1f2530;
+  --on-focus: #4d9bff;
+  --on-tab-active: #1f6fe5;
+  /* Native controls (checkboxes, scrollbars, date pickers) follow the dark theme too. */
+  color-scheme: dark;
+}

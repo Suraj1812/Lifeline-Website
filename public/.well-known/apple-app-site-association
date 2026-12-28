@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "782H9Z65Q5.com.wellm.lifeline",
+        "paths": ["/post/*", "/cpChat/*", "/profile/*", "/rituals", "/story-program", "/workshops/*"]
+      }
+    ]
+  }
+}

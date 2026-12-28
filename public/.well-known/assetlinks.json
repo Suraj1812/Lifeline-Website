@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wellm.lifeline",
+      "sha256_cert_fingerprints": ["FC:BD:23:D4:41:F2:79:5D:79:23:BA:A2:52:6A:B9:3D:E6:66:DB:D4:56:E5:0D:BA:59:2B:2F:A0:C7:91:91:75"]
+    }
+  }
+]
