@@ -6,9 +6,9 @@ import ProductCard, { CardSale } from '@/components/store/ProductCard';
 import StoreCategories, { StoreCategory } from '@/components/store/StoreCategories';
 import { Product, firestoreProductsApi, computeBundleStock } from '../services/firestoreProducts';
 import { firestoreFavoritesApi } from '../services/firestoreFavorites';
-import { useCart } from '../contexts/CartContext';
+import { useCardCart } from '@/hooks/useCardCart';
 import { useAuth } from '../contexts/AuthContext';
-import { trackViewItemList, trackAddToCart, trackRemoveFromCart, trackCartQuantityChange, trackSearch, trackFavoriteToggle } from '@/services/analytics';
+import { trackViewItemList, trackSearch, trackFavoriteToggle } from '@/services/analytics';
 import {
   trackStoreSearch,
   trackStoreFilterApplied,
@@ -51,7 +51,7 @@ const StorePage: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const [categoryOrder, setCategoryOrder] = useState<string[]>([]);
 
-    const { items: cartItems, addItem, removeItem, updateQuantity, getItemQuantity } = useCart();
+    const { addOne, takeOne, countOf } = useCardCart(products);
     // Store sale: a line on top names the sale and its code while it is on (shopper's local dates).
     const sale = usePromoSale();
     const saleEnds = formatDateKey(sale.endsOn, 'long');
@@ -283,59 +283,6 @@ const StorePage: React.FC = () => {
         };
     };
 
-    const handleAddToCart = (product: Product) => {
-        if (product.isBundle && product.bundleItems) {
-            trackAddToCart(product, 1);
-            addItem(product, 1, undefined, undefined, undefined, {
-                isBundle: true,
-                bundleComponents: product.bundleItems.map(bi => ({
-                    productId: bi.productId,
-                    name: bi.name,
-                    quantity: bi.quantity,
-                    image: bi.image,
-                })),
-                maxStock: computeBundleStock(product.bundleItems, products),
-            });
-        } else if (product.hasVariants && product.variants?.length) {
-            const firstVariant = product.variants.find((v) => v.stockQuantity > 0) || product.variants[0];
-
-            // Track add_to_cart with variant
-            trackAddToCart(product, 1, {
-                id: firstVariant.id,
-                size: firstVariant.size,
-                color: firstVariant.color,
-                price: firstVariant.price,
-            });
-
-            addItem(product, 1, firstVariant.id, {
-                size: firstVariant.size,
-                color: firstVariant.color,
-                price: firstVariant.price,
-                stockQuantity: firstVariant.stockQuantity,
-                barcode: firstVariant.barcode,
-                images: firstVariant.images,
-                weight: firstVariant.weight,
-            });
-        } else {
-            // Track add_to_cart without variant
-            trackAddToCart(product, 1);
-            addItem(product);
-        }
-    };
-
-    // The minus on a card. The last one leaves the cart.
-    const handleTakeOne = (product: Product) => {
-        const line = cartItems.find((item) => item.productId === product.id && !item.variantId && !item.isSubscription);
-        if (!line) return;
-        if (line.quantity <= 1) {
-            trackRemoveFromCart(line);
-            removeItem(product.id);
-            return;
-        }
-        trackCartQuantityChange(line.productId, line.name, line.quantity, line.quantity - 1);
-        updateQuantity(product.id, line.quantity - 1);
-    };
-
     // Only while a sale is on: its name, how much it takes off and until when.
     const saleNews = storeSalePhase
         ? {
@@ -350,10 +297,10 @@ const StorePage: React.FC = () => {
         product,
         isLiked: likedProducts.includes(product.id),
         onToggleLike: () => { void toggleLike(product.id); },
-        onAddToCart: () => handleAddToCart(product),
-        onTakeOne: () => handleTakeOne(product),
+        onAddToCart: () => addOne(product),
+        onTakeOne: () => takeOne(product),
         onOpen: () => handleProductCardClick(product, position),
-        cartQuantity: getItemQuantity(product.id),
+        cartQuantity: countOf(product),
         sale: cardSaleOf(product),
         ...getBundleProps(product),
     });

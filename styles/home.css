@@ -197,10 +197,8 @@ html.site .good-flag { margin-bottom: 14px; padding: 2px 9px; border-radius: 4px
 html.site .good h3 { font-size: 1.06rem; font-weight: 600; line-height: 1.35; }
 html.site .good-kind { margin-top: 6px; color: var(--ink-soft); }
 html.site .good-left { margin-top: 4px; color: #A3480F; font-weight: 600; }
-html.site .good-buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: auto; padding-top: 22px; }
-html.site .good-price { margin: 0; font-size: 1.19rem; font-weight: 600; }
-html.site .good-buy > button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: var(--r); background: var(--pine); color: #fff; cursor: pointer; }
-html.site .good-buy > button:hover { background: var(--pine-dark); }
+html.site .good-text > .good-price { margin-top: auto; padding-top: 20px; font-size: 1.19rem; font-weight: 600; }
+html.site .good-text > .ware-buy { width: 100%; margin-top: 12px; }
 html.site.dark .good-left { color: var(--gold); }
 @media (max-width: 900px) { html.site .shelf-row { grid-template-columns: 1fr 1fr; } html.site .good-text { padding: 18px 16px; } }
 

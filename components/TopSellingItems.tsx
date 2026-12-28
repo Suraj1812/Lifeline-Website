@@ -1,19 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { ShoppingCart, ArrowRight, Package, Loader } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowRight, Package, Loader } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { AnimatedText, premiumEase } from './AnimatedText';
 import SwipeDots from '@/components/common/SwipeDots';
+import AddOrCount from '@/components/store/AddOrCount';
 import MotionInView from './MotionInView';
 import { firestoreProductsApi, Product } from '../services/firestoreProducts';
-import { useCart } from '../contexts/CartContext';
+import { useCardCart } from '@/hooks/useCardCart';
 import { useHoldPage } from '@/hooks/usePageLoading';
 import { lightPhoto } from '@/utils/lightPhoto';
 
 const TopSellingItems: React.FC = () => {
-    const [products, setProducts] = useState<Product[]>([]);
+    // Every product in stock. A bundle's stock is worked out from its parts.
+    const [inStock, setInStock] = useState<Product[]>([]);
+    // Featured products (marked as isFeatured in admin), without the inactive ones: they must not appear on the store.
+    const products = inStock.filter((p) => p.isFeatured && p.isActive).slice(0, 4);
     const [loading, setLoading] = useState(true);
     useHoldPage(loading);
-    const { addItem } = useCart();
+    const navigate = useNavigate();
+    const { addOne, takeOne, stockOf, countOf } = useCardCart(inStock);
 
     useEffect(() => {
         fetchFeaturedProducts();
@@ -22,19 +27,13 @@ const TopSellingItems: React.FC = () => {
     const fetchFeaturedProducts = async () => {
         try {
             setLoading(true);
-            // Fetch featured products (marked as isFeatured in admin)
-            const data = await firestoreProductsApi.list({ featured: true, inStock: true });
-            // Take top 4 featured products (exclude inactive — they must not appear on the store)
-            setProducts((data?.products || []).filter((p) => p.isActive).slice(0, 4));
+            const data = await firestoreProductsApi.list({ inStock: true });
+            setInStock(data?.products || []);
         } catch (error) {
             console.error('Failed to fetch featured products:', error);
         } finally {
             setLoading(false);
         }
-    };
-
-    const handleAddToCart = (product: Product) => {
-        addItem(product);
     };
 
     // Show nothing if no featured products
@@ -80,11 +79,19 @@ const TopSellingItems: React.FC = () => {
                                 {product.stockQuantity <= 5 && product.stockQuantity > 0 && (
                                     <p className="good-left">Only {product.stockQuantity} left!</p>
                                 )}
-                                <div className="good-buy">
-                                    <p className="good-price">${product.price.toFixed(2)}</p>
-                                    <button type="button" onClick={() => handleAddToCart(product)} aria-label={`Add ${product.name} to cart`}>
-                                        <ShoppingCart size={20} aria-hidden="true" />
-                                    </button>
+                                <p className="good-price">${product.price.toFixed(2)}</p>
+                                <div className="ware-buy">
+                                    {product.hasVariants && product.variants?.length ? (
+                                        <button type="button" onClick={() => navigate(`/store/product/${product.id}`)}>View Options</button>
+                                    ) : (
+                                        <AddOrCount
+                                            name={product.name}
+                                            count={countOf(product)}
+                                            stock={stockOf(product)}
+                                            onAdd={() => addOne(product)}
+                                            onTakeOne={() => takeOne(product)}
+                                        />
+                                    )}
                                 </div>
                             </div>
                         </MotionInView>
